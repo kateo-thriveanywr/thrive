@@ -46,7 +46,6 @@ export const POST = async (request: Request) => {
     "svix-timestamp": header.get("svix-timestamp"),
     "svix-signature": header.get("svix-signature"),
   };
-
   // Activate Webhook in the Clerk Dashboard.
   // After adding the endpoint, you'll see the secret on the right side.
   const wh = new Webhook(process.env.NEXT_CLERK_WEBHOOK_SECRET || "");
@@ -59,33 +58,31 @@ export const POST = async (request: Request) => {
       heads as IncomingHttpHeaders & WebhookRequiredHeaders
     ) as Event;
   } catch (err) {
+    console.log(err, payload);
     return NextResponse.json({ message: err }, { status: 400 });
   }
 
   const eventType: EventType = evnt?.type!;
 
   if (eventType === "user.created") {
-    const { id, first_name, last_name } = evnt?.data ?? {};
+    const { id, first_name, last_name, email_addresses } = evnt?.data ?? {};
 
     try {
       // @ts-ignore
       await createUser(
         // @ts-ignore
         id,
-        first_name + " " + last_name
+        first_name + " " + last_name, email_addresses[0].email_address
       );
 
       return NextResponse.json({ message: "User created" }, { status: 201 });
     } catch (err) {
-      console.log(err);
+      console.log('error 81:',err);
       return NextResponse.json(
         { message: "Internal Server Error" },
         { status: 500 }
       );
     }
-  }
-
-  if (eventType === "user.updated") {
   }
 
   // Listen organization creation event

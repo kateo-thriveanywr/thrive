@@ -57,11 +57,14 @@ export const updateUserResetPasswordToken = async (
 
 export const createUser = async (
   clerkId: string,
-  fullName: string
+  fullName: string,
+  email: string,
 ): Promise<any> => {
   const user = await User.create({
     clerkId,
+    role: 'Regular',
     fullName,
+    email
   });
   return user;
 };
