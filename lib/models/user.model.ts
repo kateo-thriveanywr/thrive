@@ -1,5 +1,4 @@
 import mongoose, { Document, Schema } from "mongoose";
-import bcrypt from "bcrypt";
 import { UserRole } from "../constants/types";
 
 const UserSchema = new Schema(
@@ -31,9 +30,6 @@ const UserSchema = new Schema(
       type: Boolean,
       default: false,
     },
-    // password: {
-    //   type: String,
-    // },
     username: {
       type: String,
       lowercase: true,
@@ -77,7 +73,6 @@ export interface IUser extends Document {
   email: string;
   emailVerified: boolean;
   banned: boolean;
-  // password: string;
   username: string;
   resetPasswordToken: string;
   facebookId: string;
@@ -97,23 +92,6 @@ export interface IUser extends Document {
   following: string[];
   notifications: string[];
   messages: string[];
-  // isValidPassword: (password: string) => Promise<boolean>;
 }
-
-// UserSchema.pre<IUser>("save", async function (next) {
-//   if (this.password) {
-//     const hash = await bcrypt.hash(this.password, 10);
-
-//     this.password = hash;
-//   }
-//   next();
-// });
-
-// UserSchema.methods.isValidPassword = async function (password: string) {
-//   const user = this as IUser;
-//   const compare = await bcrypt.compare(password, user.password);
-
-//   return compare;
-// };
 
 export default mongoose.models?.User || mongoose.model("User", UserSchema);
