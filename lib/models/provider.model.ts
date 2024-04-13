@@ -1,0 +1,44 @@
+import mongoose, { Schema } from "mongoose";
+
+const ProviderSchema = new Schema(
+  {
+    providerName: String,
+    address1: String,
+    address2: String,
+    city: String,
+    province: String,
+    postal: String,
+    keywords: String,
+    about: String,
+    licenseInfo: String,
+    backgroundCheck: Boolean,
+    active: Boolean,
+    website: String,
+    image: String,
+    imagePublicId: String,
+    coverImage: String,
+    coverImagePublicId: String,
+    user: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+    },
+    amenities: [
+      {
+        type: String,
+        ref: "Amenity",
+      },
+    ],
+    conditions: [
+      {
+        type: String,
+        ref: "Condition",
+      },
+    ],
+  },
+  {
+    timestamps: true,
+  }
+);
+
+export default mongoose.models.Provider ||
+  mongoose.model("Provider", ProviderSchema);
