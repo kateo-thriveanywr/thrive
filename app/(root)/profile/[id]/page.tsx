@@ -20,7 +20,7 @@ async function Page({ params }: { params: { id: string } }) {
 
   return (
     <section>
-      <ProfileHeader
+      {/* <ProfileHeader
         accountId={userInfo.id}
         authUserId={user.id}
         name={userInfo.name}
@@ -57,7 +57,6 @@ async function Page({ params }: { params: { id: string } }) {
               value={tab.value}
               className="w-full text-light-1"
             >
-              {/* @ts-ignore */}
               <ThreadsTab
                 currentUserId={user.id}
                 accountId={userInfo.id}
@@ -66,7 +65,7 @@ async function Page({ params }: { params: { id: string } }) {
             </TabsContent>
           ))}
         </Tabs>
-      </div>
+      </div> */}
     </section>
   );
 }
