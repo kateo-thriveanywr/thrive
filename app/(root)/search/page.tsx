@@ -5,6 +5,7 @@ import Searchbar from "@/components/shared/Searchbar";
 import Pagination from "@/components/shared/Pagination";
 
 import { fetchProviders } from "@/lib/actions/provider.actions";
+import { fetchUser } from "@/lib/actions/user.actions";
 import ProviderCard from "@/app/components/cards/ProviderCard";
 
 async function Page({
@@ -13,10 +14,10 @@ async function Page({
   searchParams: { [key: string]: string | undefined };
 }) {
   const user = await currentUser();
-  // if (!user) return null;
+  if (!user) return null;
 
-  // const userInfo = await fetchUser(user.id);
-  // if (!userInfo?.onboarded) redirect("/onboarding");
+  const userInfo = await fetchUser(user.id);
+  if (!userInfo?.onboarded) redirect("/onboarding");
 
   const result = await fetchProviders({
     searchString: searchParams.q,

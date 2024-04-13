@@ -5,6 +5,7 @@ import { UserRole } from "../constants/types";
 const UserSchema = new Schema(
   {
     id: { type: String, required: true },
+    clerkId: { type: String, required: true },
     role: {
       type: String,
       required: true,
@@ -30,9 +31,9 @@ const UserSchema = new Schema(
       type: Boolean,
       default: false,
     },
-    password: {
-      type: String,
-    },
+    // password: {
+    //   type: String,
+    // },
     username: {
       type: String,
       lowercase: true,
@@ -76,7 +77,7 @@ export interface IUser extends Document {
   email: string;
   emailVerified: boolean;
   banned: boolean;
-  password: string;
+  // password: string;
   username: string;
   resetPasswordToken: string;
   facebookId: string;
@@ -96,23 +97,23 @@ export interface IUser extends Document {
   following: string[];
   notifications: string[];
   messages: string[];
-  isValidPassword: (password: string) => Promise<boolean>;
+  // isValidPassword: (password: string) => Promise<boolean>;
 }
 
-UserSchema.pre<IUser>("save", async function (next) {
-  if (this.password) {
-    const hash = await bcrypt.hash(this.password, 10);
+// UserSchema.pre<IUser>("save", async function (next) {
+//   if (this.password) {
+//     const hash = await bcrypt.hash(this.password, 10);
 
-    this.password = hash;
-  }
-  next();
-});
+//     this.password = hash;
+//   }
+//   next();
+// });
 
-UserSchema.methods.isValidPassword = async function (password: string) {
-  const user = this as IUser;
-  const compare = await bcrypt.compare(password, user.password);
+// UserSchema.methods.isValidPassword = async function (password: string) {
+//   const user = this as IUser;
+//   const compare = await bcrypt.compare(password, user.password);
 
-  return compare;
-};
+//   return compare;
+// };
 
-export default mongoose.models.User || mongoose.model("User", UserSchema);
+export default mongoose.models?.User || mongoose.model("User", UserSchema);

@@ -1,4 +1,6 @@
+"use server";
 import mongoose from "mongoose";
+import { connectToDB } from "../mongoose";
 import User from "../models/user.model";
 
 export const getAuthUser = async (id: string): Promise<any> => {
@@ -9,6 +11,15 @@ export const getAuthUser = async (id: string): Promise<any> => {
 
   return user;
 };
+
+export async function fetchUser(userId: string) {
+  try {
+    connectToDB();
+    return await User.findOne({ id: userId });
+  } catch (error: any) {
+    throw new Error(`Failed to fetch user: ${error.message}`);
+  }
+}
 
 // export const getUserById = async (id: string): Promise<any> => {
 //   const user = await User.findOne({ _id: id }).select("-password");
@@ -45,18 +56,12 @@ export const updateUserResetPasswordToken = async (
 };
 
 export const createUser = async (
-  fullName: string,
-  username: string,
-  email: string,
-  password: string,
-  isOnline?: boolean
+  clerkId: string,
+  fullName: string
 ): Promise<any> => {
   const user = await User.create({
+    clerkId,
     fullName,
-    username,
-    email,
-    password,
-    isOnline,
   });
   return user;
 };
@@ -119,10 +124,13 @@ export const updateUser = async (
   id: string,
   fieldsToUpdate: any
 ): Promise<any> => {
+  console.log("id", id);
+  console.log("fields to update", fieldsToUpdate);
+  connectToDB();
   const user = await User.findOneAndUpdate(
     { _id: id },
     { ...fieldsToUpdate },
-    { new: true }
+    { new: true, onboarded: true }
   );
   return user;
 };

@@ -10,17 +10,19 @@ import { headers } from "next/headers";
 import { IncomingHttpHeaders } from "http";
 
 import { NextResponse } from "next/server";
-import {
-  addMemberToCommunity,
-  createCommunity,
-  deleteCommunity,
-  removeUserFromCommunity,
-  updateCommunityInfo,
-} from "@/lib/actions/community.actions";
-
+// import {
+//   addMemberToCommunity,
+//   createCommunity,
+//   deleteCommunity,
+//   removeUserFromCommunity,
+//   updateCommunityInfo,
+// } from "@/lib/actions/community.actions";
+import { createUser, updateUser } from "@/lib/actions/user.actions";
 // Resource: https://clerk.com/docs/integration/webhooks#supported-events
 // Above document lists the supported events
 type EventType =
+  | "user.created"
+  | "user.updated"
   | "organization.created"
   | "organizationInvitation.created"
   | "organizationMembership.created"
@@ -44,7 +46,7 @@ export const POST = async (request: Request) => {
     "svix-signature": header.get("svix-signature"),
   };
 
-  // Activitate Webhook in the Clerk Dashboard.
+  // Activate Webhook in the Clerk Dashboard.
   // After adding the endpoint, you'll see the secret on the right side.
   const wh = new Webhook(process.env.NEXT_CLERK_WEBHOOK_SECRET || "");
 
@@ -60,6 +62,30 @@ export const POST = async (request: Request) => {
   }
 
   const eventType: EventType = evnt?.type!;
+
+  if (eventType === "user.created") {
+    const { id, first_name, last_name } = evnt?.data ?? {};
+
+    try {
+      // @ts-ignore
+      await createUser(
+        // @ts-ignore
+        id,
+        first_name + " " + last_name
+      );
+
+      return NextResponse.json({ message: "User created" }, { status: 201 });
+    } catch (err) {
+      console.log(err);
+      return NextResponse.json(
+        { message: "Internal Server Error" },
+        { status: 500 }
+      );
+    }
+  }
+
+  if (eventType === "user.updated") {
+  }
 
   // Listen organization creation event
   if (eventType === "organization.created") {
