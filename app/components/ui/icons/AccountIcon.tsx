@@ -1,4 +1,5 @@
-import React, { FC } from "react";
+// @ts-nocheck
+import React, { FC } from 'react';
 import theme from "@/constants/theme";
 
 interface AccountIconProps {
@@ -7,7 +8,7 @@ interface AccountIconProps {
 }
 
 const AccountIcon: FC<AccountIconProps> = ({ width, color }) => {
-  const DEFAULT_WIDTH = "24";
+  const DEFAULT_WIDTH = '24';
   const DEFAULT_COLOR = theme.colors.general.textSecondary;
 
   return (

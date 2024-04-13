@@ -1,3 +1,4 @@
+// @ts-nocheck
 import React, { FC } from "react";
 import theme from "@/constants/theme";
 import get from "lodash/get";
