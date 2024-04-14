@@ -41,39 +41,39 @@ export const POST = async (request: Request) => {
   const payload = await request.json();
   const header = headers();
 
-  const heads = {
-    "svix-id": header.get("svix-id"),
-    "svix-timestamp": header.get("svix-timestamp"),
-    "svix-signature": header.get("svix-signature"),
-  };
-  // Activate Webhook in the Clerk Dashboard.
-  // After adding the endpoint, you'll see the secret on the right side.
-  const wh = new Webhook(process.env.NEXT_CLERK_WEBHOOK_SECRET || "");
+    const heads = {
+      "svix-id": header.get("svix-id"),
+      "svix-timestamp": header.get("svix-timestamp"),
+      "svix-signature": header.get("svix-signature"),
+    };
+    // Activate Webhook in the Clerk Dashboard.
+    // After adding the endpoint, you'll see the secret on the right side.
+    const wh = new Webhook(process.env.NEXT_CLERK_WEBHOOK_SECRET || "");
 
-  let evnt: Event | null = null;
+    let evnt: Event | null = null;
 
-  try {
-    evnt = wh.verify(
-      JSON.stringify(payload),
-      heads as IncomingHttpHeaders & WebhookRequiredHeaders
-    ) as Event;
-  } catch (err) {
-    console.log(err, payload);
-    return NextResponse.json({ message: err }, { status: 400 });
-  }
+    try {
+      evnt = wh.verify(
+        JSON.stringify(payload),
+        heads as IncomingHttpHeaders & WebhookRequiredHeaders
+      ) as Event;
+    } catch (err) {
+      console.log(err, payload);
+      return NextResponse.json({ message: err }, { status: 400 });
+    }
 
-  const eventType: EventType = evnt?.type!;
+    const eventType: EventType = evnt?.type!;
 
   if (eventType === "user.created") {
     const { id, first_name, last_name, email_addresses } = evnt?.data ?? {};
-
+    const newUser = {
+      clerkId: id,
+      fullName: first_name + " " + last_name,
+      email: email_addresses[0].email_address
+    }
+    console.log('new user:', newUser);
     try {
-      // @ts-ignore
-      await createUser(
-        // @ts-ignore
-        id,
-        first_name + " " + last_name, email_addresses[0].email_address
-      );
+      await createUser(newUser.clerkId, newUser.fullName, newUser.email);
 
       return NextResponse.json({ message: "User created" }, { status: 201 });
     } catch (err) {
@@ -183,7 +183,7 @@ export const POST = async (request: Request) => {
     }
   }
 
-  // Listen organization updation event
+  // Listen organization update event
   if (eventType === "organization.updated") {
     try {
       // Resource: https://clerk.com/docs/reference/backend-api/tag/Organizations#operation/UpdateOrganization

@@ -30,26 +30,7 @@ const UserSchema = new Schema(
       type: Boolean,
       default: false,
     },
-    username: {
-      type: String,
-      lowercase: true,
-      trim: true,
-      unique: true,
-      sparse: true,
-    },
     resetPasswordToken: String,
-    facebookId: {
-      type: String,
-      default: "",
-    },
-    googleId: {
-      type: String,
-      default: "",
-    },
-    githubId: {
-      type: String,
-      default: "",
-    },
     image: String,
     imagePublicId: String,
     about: String,
@@ -73,11 +54,7 @@ export interface IUser extends Document {
   email: string;
   emailVerified: boolean;
   banned: boolean;
-  username: string;
   resetPasswordToken: string;
-  facebookId: string;
-  googleId: string;
-  githubId: string;
   image: string;
   imagePublicId: string;
   about: string;
@@ -85,13 +62,7 @@ export interface IUser extends Document {
   coverImage: string;
   coverImagePublicId: string;
   isOnline: boolean;
-  posts: string[];
-  likes: string[];
-  comments: string[];
-  followers: string[];
-  following: string[];
-  notifications: string[];
-  messages: string[];
+  isProvider: boolean;
 }
 
 export default mongoose.models?.User || mongoose.model("User", UserSchema);
