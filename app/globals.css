@@ -49,9 +49,8 @@
   .user-card_btn {
     @apply h-auto min-w-[74px] rounded-lg bg-primary-500 text-[12px] text-light-1 !important;
   }
-
   .searchbar {
-    @apply flex gap-1 rounded-lg bg-dark-3 px-4 py-2;
+    @apply flex border border-light-5 gap-1 rounded-lg bg-dark-3 px-4 py-2;
   }
 
   .searchbar_input {
@@ -148,7 +147,10 @@
 }
 
 .account-form_input {
-  @apply border border-dark-4 bg-dark-3 text-light-1 !important;
+  @apply border border-dark-5 bg-dark-4 text-light-2 !important;
+}
+.account-form_input:focus {
+  @apply border border-light-4 !important;
 }
 
 /* Comment Form */

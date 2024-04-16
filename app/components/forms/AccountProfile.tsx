@@ -55,6 +55,8 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
     const blob = values.image;
 
     const hasImageChanged = isBase64Image(blob);
+    console.log('values image', values.image);
+    console.log('blob', blob.length, hasImageChanged);
     if (hasImageChanged) {
       const imgRes = await startUpload(files);
 

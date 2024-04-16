@@ -33,7 +33,7 @@ async function ProviderPage({ params }: { params: { id: string } }) {
       <Seo title={provider.name} image={provider.image} />
       {/* <ProviderHeader authUserId={user?.id} provider={provider} /> */}
       <div className="flex w-full flex-col justify-start">
-        <Image src={provider.coverImage} alt="cover image" width="600" height="400" />
+        {provider.coverImage && <Image src={provider.coverImage} alt="cover image" width="600" height="400" />}
         <ProviderCard provider={provider} />
         <p className="mt-6 max-w-lg text-base-regular text-light-2">{provider.about}</p>
       </div>

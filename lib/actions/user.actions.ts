@@ -40,7 +40,7 @@ export const subscribeAsProvider = async (userId: string): Promise<any> => {
           customer: subscription.stripeCustomerId,
           return_url: settingsUrl,
         });
-        // console.log('have sub and customer id, getting new session', stripeSession);
+        console.log('have sub and customer id, getting new session', stripeSession);
         return stripeSession.url;
       }
 
@@ -72,7 +72,7 @@ export const subscribeAsProvider = async (userId: string): Promise<any> => {
           userId: userId,
         },
       });
-      // console.log('creating new session', stripeSession);
+      console.log('creating new session', stripeSession);
       return stripeSession.url;
     } catch (error) {
       console.log('[STRIPE_ERROR]', error);

@@ -78,15 +78,8 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
       // backgroundCheck: provider?.backgroundCheck || false,
       // active: provider?.active || false,
       website: provider?.website || '',
-      // amenities: provider?.amenities || emptyOptionArray,
-      // conditions: provider?.conditions || emptyOptionArray,
     },
-    // hidden: {['user']},
-    // values:{{ user: 'abc123' }}
   });
-
-  // const result = ProviderValidation.safeParse(form);
-  // const errors = result.success ? {} : result.error.format();
 
   const onSubmit = async (values: z.infer<typeof ProviderValidation>) => {
     const blob = values.image as string;
@@ -101,10 +94,8 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
     }
     // @ts-ignore
     values.amenities = providerAmenities?.map(option => option.label);
-    // values.amenities = providerAmenities;
     // @ts-ignore
     values.conditions = providerConditions?.map(option => option.label);
-    // values.conditions = providerConditions;
 
     if (provider?._id) {
       await updateProvider(provider._id, values);
@@ -142,15 +133,8 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
     }
   };
 
-  // const shortValue = (selected) => {
-  //   const amenitiesString = selected.join(', ');
-  //   return amenitiesString.length > 30 ? amenitiesString.substring(0, 27) + '...' : amenitiesString;
-  // };
-
-  return (
+   return (
     <Form {...form}
-    // hiddenFields={['user']}
-    // values={{ user: 'abc123' }}
     >
       <form
         className="flex flex-col justify-start gap-10"
@@ -199,12 +183,9 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
           name="user"
           render={({ field }) => (
             <FormItem className="flex w-full flex-col gap-3">
-              <FormLabel className="text-base-semibold text-light-2">
-                User
-              </FormLabel>
               <FormControl>
                 <Input
-                  type="text"
+                  type="hidden"
                   className="account-form_input no-focus"
                   {...field}
                 />

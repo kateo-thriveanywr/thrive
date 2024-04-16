@@ -31,12 +31,12 @@ function ProviderCard({ provider }: Props) {
     <article className="user-card">
       <div className="user-card_avatar">
         <div className="relative h-12 w-12">
-          <Image
+          {image && <Image
             src={image}
             alt={`${providerName}_logo`}
             fill
             className="rounded-full object-cover"
-          />
+          />}
         </div>
 
         <div className="flex-1 text-ellipsis">
@@ -48,10 +48,10 @@ function ProviderCard({ provider }: Props) {
           <p className="text-small-medium text-gray-1">
             {city}, {province} {postal}
           </p>
-          <p className="text-small-medium text-gray-1">{website}</p>
-          <p className="text-small-medium text-gray-1">
+          {website && <p className="text-small-medium text-gray-1">{website}</p>}
+          {licenseInfo && <p className="text-small-medium text-gray-1">
             License: {licenseInfo}
-          </p>
+          </p>}
           {backgroundCheck && (
             <TooltipProvider>
               <Tooltip>
