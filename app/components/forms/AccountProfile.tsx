@@ -28,9 +28,7 @@ import { updateUser } from "@/lib/actions/user.actions";
 interface Props {
   user: {
     id: string;
-    objectId: string;
-    username: string;
-    name: string;
+    fullName: string;
     bio: string;
     image: string;
   };
@@ -47,39 +45,36 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
   const form = useForm<z.infer<typeof UserValidation>>({
     resolver: zodResolver(UserValidation),
     defaultValues: {
-      profile_photo: user?.image ? user.image : "",
-      name: user?.name ? user.name : "",
-      username: user?.username ? user.username : "",
+      image: user?.image ? user.image : "",
+      fullName: user?.fullName ? user.fullName : "",
       bio: user?.bio ? user.bio : "",
     },
   });
-
+  
   const onSubmit = async (values: z.infer<typeof UserValidation>) => {
-    const blob = values.profile_photo;
+    const blob = values.image;
 
     const hasImageChanged = isBase64Image(blob);
     if (hasImageChanged) {
       const imgRes = await startUpload(files);
 
-      if (imgRes && imgRes[0].fileUrl) {
-        values.profile_photo = imgRes[0].fileUrl;
+      if (imgRes && imgRes[0].url) {
+        values.image = imgRes[0].url;
       }
     }
 
     await updateUser(user.id, {
-      name: values.name,
-      path: pathname,
-      username: values.username,
-      userId: user.id,
+      fullName: values.fullName,
       bio: values.bio,
-      image: values.profile_photo,
+      image: values.image,
     });
 
-    if (pathname === "/profile/edit") {
-      router.back();
-    } else {
-      router.push("/");
-    }
+    router.push(`/profile/${user.id}`);
+    // if (pathname === "/profile/edit") {
+    //   router.back();
+    // } else {
+    //   router.push("/");
+    // }
   };
 
   const handleImage = (
@@ -113,7 +108,7 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
       >
         <FormField
           control={form.control}
-          name="profile_photo"
+          name="image"
           render={({ field }) => (
             <FormItem className="flex items-center gap-4">
               <FormLabel className="account-form_image-label">
@@ -140,7 +135,7 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
                 <Input
                   type="file"
                   accept="image/*"
-                  placeholder="Add profile photo"
+                  placeholder="Add profile image"
                   className="account-form_image-input"
                   onChange={(e) => handleImage(e, field.onChange)}
                 />
@@ -151,31 +146,11 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
 
         <FormField
           control={form.control}
-          name="name"
+          name="fullName"
           render={({ field }) => (
             <FormItem className="flex w-full flex-col gap-3">
               <FormLabel className="text-base-semibold text-light-2">
                 Name
-              </FormLabel>
-              <FormControl>
-                <Input
-                  type="text"
-                  className="account-form_input no-focus"
-                  {...field}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="username"
-          render={({ field }) => (
-            <FormItem className="flex w-full flex-col gap-3">
-              <FormLabel className="text-base-semibold text-light-2">
-                Username
               </FormLabel>
               <FormControl>
                 <Input

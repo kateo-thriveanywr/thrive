@@ -16,9 +16,8 @@ import { sidebarLinks } from "@/constants";
 const LeftSidebar = () => {
   const router = useRouter();
   const pathname = usePathname();
-
   const { userId } = useAuth();
-  console.log(userId);
+  
   const filteredLinks = sidebarLinks.filter((link) => {
     if (link.route === "/profile" && !userId) {
       return false;

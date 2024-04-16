@@ -11,6 +11,36 @@ export interface AuthUser {
   fullName?: string;
   email?: string;
   createdAt: Date;
-  about?: string;
+  bio?: string;
   website?: string;
+}
+
+export interface Provider {
+  _id?: string;
+  providerName: string;
+  address1: string;
+  address2: string;
+  city: string;
+  province: string;
+  postal: string;
+  user: AuthUser;
+  amenities: [];
+  conditions: [];
+  keywords?: string;
+  about?: string;
+  licenseInfo?: string;
+  backgroundCheck?: boolean;
+  active?: boolean;
+  website?: string;
+  image?: string;
+  imagePublicId?: string;
+  coverImage?: string;
+  coverImagePublicId?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Option {
+  readonly value: string;
+  readonly label: string;
 }

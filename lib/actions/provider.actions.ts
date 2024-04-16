@@ -14,6 +14,15 @@ export const fetchProvider = async (providerId: string) => {
   }
 };
 
+export const fetchProviderByUser = async (userId: string) => {
+  try {
+    const provider = await Provider.findOne({ user: userId });
+    if (provider) return provider;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
 export async function fetchProviders({
   searchString = "",
   pageNumber = 1,
@@ -38,18 +47,18 @@ export async function fetchProviders({
     // Create an initial query object to filter.
     const query: FilterQuery<typeof Provider> = {};
 
-    // If the search string is not empty, add the $or operator to match either username or name fields.
+    // If the search string is not empty, add the $or operator to match data in variety of fields.
     if (searchString.trim() !== "") {
       query.$or = [
         { providerName: { $regex: regex } },
         { keywords: { $regex: regex } },
+        { about: { $regex: regex } },
         { amenities: { $regex: regex } },
         { conditions: { $regex: regex } },
       ];
     }
 
     const sortOptions = { createdAt: sortBy };
-
     const providerQuery = Provider.find(query)
       .sort(sortOptions)
       .skip(skipAmount)
@@ -60,10 +69,38 @@ export async function fetchProviders({
 
     // Check if there are more providers beyond the current page.
     const isNext = totalProvidersCount > skipAmount + providers.length;
-
     return { providers, isNext };
   } catch (error) {
-    console.error("Error fetching users:", error);
+    console.error("Error fetching providers:", error);
     throw error;
   }
 }
+
+export const createProvider = async (
+  fieldsToUpdate: any
+): Promise<any> => {
+  try {
+    connectToDB();
+    const provider = await Provider.create({...fieldsToUpdate });
+  } catch (error) {
+    console.error("Error creating provider:", error);
+    throw error;
+  }
+};
+
+export const updateProvider = async (
+  id: string,
+  fieldsToUpdate: any
+): Promise<any> => {
+  try {
+    connectToDB();
+    const provider = await Provider.findOneAndUpdate(
+      { _id: id },
+      { ...fieldsToUpdate }
+    );
+  } catch (error) {
+    console.error("Error updating provider:", error);
+    throw error;
+  }
+};
+

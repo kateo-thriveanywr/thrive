@@ -1,36 +1,80 @@
+import Link from "next/link";
 import Image from "next/image";
 import { currentUser } from "@clerk/nextjs";
 import { redirect } from "next/navigation";
-
+import { fetchUser } from "@/lib/actions/user.actions";
+import { fetchProviderByUser } from "@/lib/actions/provider.actions";
 import { profileTabs } from "@/constants";
 
 // import ThreadsTab from "@/components/shared/ThreadsTab";
 import ProfileHeader from "@/components/shared/ProfileHeader";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-// import { getUserById } from "@/lib/actions/user.actions";
+
 
 async function Page({ params }: { params: { id: string } }) {
   const user = await currentUser();
-  console.log("user", user);
   if (!user) return null;
-
-  // const userInfo = await getUserById(params.id);
+  const userInfo = await fetchUser(params.id);
+  if (!userInfo) return <section><h1>No User Found.</h1></section>;
   // if (!userInfo?.onboarded) redirect("/onboarding");
 
-  return (
+  let provider = null;
+  if (userInfo.isProvider) { //get provider id 
+    provider = await fetchProviderByUser(userInfo._id);
+  }
+  return (  
     <section>
-      {/* <ProfileHeader
-        accountId={userInfo.id}
+      <ProfileHeader
         authUserId={user.id}
-        name={userInfo.name}
-        username={userInfo.username}
-        imgUrl={userInfo.image}
-        bio={userInfo.bio}
+        profile={userInfo}
       />
 
       <div className="mt-9">
-        <Tabs defaultValue="threads" className="w-full">
+        {userInfo.id === user.id && !userInfo.isProvider && (
+          <Link href={`/provider/sign-up/${user.id}`}>
+            <div className='flex cursor-pointer gap-3 rounded-lg bg-dark-3 px-4 py-2'>
+              <Image
+                src='/assets/edit.svg'
+                alt='logout'
+                width={16}
+                height={16}
+              />
+              <p className='text-light-2 max-sm:hidden'>Add A Provider</p>
+            </div>
+          </Link>
+        )}
+
+        {userInfo.id === user.id && userInfo.isProvider && !provider && (
+          <Link href='/provider/create'>
+            <div className='flex cursor-pointer gap-3 rounded-lg bg-dark-3 px-4 py-2'>
+              <Image
+                src='/assets/edit.svg'
+                alt='logout'
+                width={16}
+                height={16}
+              />
+              <p className='text-light-2 max-sm:hidden'>Create Provider</p>
+            </div>
+          </Link>
+        )}
+
+        {userInfo.id === user.id && userInfo.isProvider && provider && (
+          <Link href={`/provider/${provider._id}`}>
+            <div className='flex cursor-pointer gap-3 rounded-lg bg-dark-3 px-4 py-2'>
+              <Image
+                src='/assets/edit.svg'
+                alt='logout'
+                width={16}
+                height={16}
+              />
+              <p className='text-light-2 max-sm:hidden'>Provider View</p>
+            </div>
+          </Link>
+        )}
+
+
+        {/* <Tabs defaultValue="threads" className="w-full">
           <TabsList className="tab">
             {profileTabs.map((tab) => (
               <TabsTrigger key={tab.label} value={tab.value} className="tab">
@@ -64,8 +108,8 @@ async function Page({ params }: { params: { id: string } }) {
               />
             </TabsContent>
           ))}
-        </Tabs>
-      </div> */}
+        </Tabs> */}
+      </div>
     </section>
   );
 }

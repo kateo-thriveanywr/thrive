@@ -1,0 +1,50 @@
+"use server";
+import mongoose from "mongoose";
+import { connectToDB } from "../mongoose";
+import Subscription from "../models/subscription.model";
+import { updateUser } from "./user.actions";
+
+export const getSubscription = async (id: string): Promise<any> => {
+  try {
+  connectToDB();
+  const subscription = await Subscription.find({userId: id});
+  return subscription;
+  } catch (error: any) {
+    throw new Error(`Failed to get Subscription: ${error.message}`);
+  }
+};
+
+export const createSubscription = async (userId: string, subscription: any): Promise<any> => {
+  try {
+    connectToDB();
+    const newSubscription = await new Subscription({
+      userId: userId,
+      stripeSubscriptionId: subscription.id,
+      stripeCustomerId: subscription.customer as string,
+      stripePriceId: subscription.items.data[0].price.id,
+      stripeCurrentPeriodEnd: new Date(subscription.current_period_end * 1000),
+    }).save();
+
+    updateUser(userId, { isProvider: true });
+
+    return newSubscription;
+  } catch (error: any) {
+      throw new Error(`Failed to create Subscription: ${error.message}`);
+  }
+};
+
+export const updateSubscription = async (subscription: any): Promise<any> => {
+  try {
+    connectToDB();
+    const updatedSubscription = await Subscription.findOneAndUpdate(
+      { stripeSubscriptionId: subscription.id },
+      {
+        stripePriceId: subscription.items.data[0].price.id,
+        stripeCurrentPeriodEnd: new Date(subscription.current_period_end * 1000),
+      }
+    );
+    return updatedSubscription;
+  } catch (error: any) {
+    throw new Error(`Failed to update Subscription: ${error.message}`);
+  }
+};

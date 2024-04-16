@@ -1,8 +1,5 @@
-"use client";
-
+import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-
 import { Button } from "@/components/ui/button";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Tooltip } from "@/components/ui/tooltip";
@@ -15,7 +12,6 @@ interface Props {
 }
 
 function ProviderCard({ provider }: Props) {
-  const router = useRouter();
   const {
     _id,
     providerName,
@@ -104,14 +100,13 @@ function ProviderCard({ provider }: Props) {
         </div>
       </div>
 
-      <Button
-        className="user-card_btn"
-        onClick={() => {
-          router.push(`/provider/${_id}`);
-        }}
-      >
-        View
-      </Button>
+      <Link href={`/provider/${_id}`}>
+        <Button
+          className="user-card_btn"
+        >
+          View
+        </Button>
+      </Link>
     </article>
   );
 }

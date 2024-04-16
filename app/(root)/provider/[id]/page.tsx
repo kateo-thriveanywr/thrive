@@ -1,16 +1,23 @@
+import Link from "next/link";
 import { currentUser } from "@clerk/nextjs";
-import { redirect } from "next/navigation";
+// import { redirect } from "next/navigation";
 import Image from "next/image";
 // import Provider from "../../components/Provider";
 // import ProviderEdit from "../../components/Provider/ProviderEdit";
 // import { Container, Empty, Spacing } from "../../components/ui";
 import Seo from "@/components/shared/Seo";
 import { fetchProvider } from "@/lib/actions/provider.actions";
-import ProviderHeader from "@/app/components/shared/ProviderHeader";
+import { fetchUser } from "@/lib/actions/user.actions";
+// import ProviderHeader from "@/app/components/shared/ProviderHeader";
 import { Button } from "@/app/components/ui/button";
+import ProviderCard from "@/app/components/cards/ProviderCard";
 
 async function ProviderPage({ params }: { params: { id: string } }) {
   const user = await currentUser();
+  if (!user) return null;
+  const userInfo = await fetchUser(user.id);
+  if (!userInfo) return <section><h1>No User Found.</h1></section>;
+
   // const router = useRouter();
   const provider = await fetchProvider(params.id);
   if (!provider) {
@@ -24,22 +31,32 @@ async function ProviderPage({ params }: { params: { id: string } }) {
   return (
     <section>
       <Seo title={provider.name} image={provider.image} />
-      <ProviderHeader authUserId={user?.id} provider={provider} />
-      {/* <Provider provider={provider} />
-      {provider && (
-        <Container maxWidth="sm" padding="none">
-          <ProviderEdit provider={provider} />
-        </Container>
-      )} */}
-      {user?.id === provider.user && (
-        <Button
-          className="user-card_btn"
-          onClick={() => {
-            redirect(`/provider/${params.id}/edit`);
-          }}
-        >
-          View
-        </Button>
+      {/* <ProviderHeader authUserId={user?.id} provider={provider} /> */}
+      <div className="flex w-full flex-col justify-start">
+        <Image src={provider.coverImage} alt="cover image" width="600" height="400" />
+        <ProviderCard provider={provider} />
+        <p className="mt-6 max-w-lg text-base-regular text-light-2">{provider.about}</p>
+      </div>
+      {provider.user.equals(userInfo?._id) && (
+        <Link href={`/provider/${provider._id}/edit`}>
+          <div className='flex cursor-pointer gap-3 rounded-lg bg-dark-3 px-4 py-2'>
+            <Image
+              src='/assets/edit.svg'
+              alt='logout'
+              width={16}
+              height={16}
+            />
+            <p className='text-light-2 max-sm:hidden'>Edit</p>
+          </div>
+        </Link>
+        // <Button
+        //   className="user-card_btn"
+        //   onClick={() => {
+        //     redirect(`/provider/${params.id}/edit`);
+        //   }}
+        // >
+        //   Edit
+        // </Button>
       )}
     </section>
   );

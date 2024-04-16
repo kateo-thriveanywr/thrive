@@ -2,6 +2,8 @@
 import mongoose from "mongoose";
 import { connectToDB } from "../mongoose";
 import User from "../models/user.model";
+import { getSubscription } from "./subscription.actions";
+import { stripe } from "../utils";
 
 export const getAuthUser = async (id: string): Promise<any> => {
   const user = await User.findOneAndUpdate(
@@ -15,11 +17,69 @@ export const getAuthUser = async (id: string): Promise<any> => {
 export async function fetchUser(userId: string) {
   try {
     connectToDB();
-    return await User.findOne({ id: userId });
+    const user = await User.findOne({ id: userId });
+    return user;
   } catch (error: any) {
     throw new Error(`Failed to fetch user: ${error.message}`);
   }
 }
+
+export const subscribeAsProvider = async (userId: string): Promise<any> => {
+    try {
+      // connectToDB();
+      if (!userId) {
+        // return res.status(ErrorCodes.Un_Authorized).send(ErrorMessages.Generic);
+        throw new Error(`No user to connect to stripe.`);
+      }
+      const user = await fetchUser(userId);
+      const settingsUrl = `${process.env.PUBLIC_APP_URL}/profile/${userId}`;
+      const subscription = await getSubscription(userId);
+
+      if (subscription && subscription.stripeCustomerId) {
+        const stripeSession = await stripe.billingPortal.sessions.create({
+          customer: subscription.stripeCustomerId,
+          return_url: settingsUrl,
+        });
+        // console.log('have sub and customer id, getting new session', stripeSession);
+        return stripeSession.url;
+      }
+
+      const stripeSession = await stripe.checkout.sessions.create({
+        success_url: settingsUrl,
+        cancel_url: settingsUrl,
+        payment_method_types: ['card'],
+        mode: 'subscription',
+        billing_address_collection: 'auto',
+        customer_email: user.email,
+        client_reference_id: userId,
+        line_items: [
+          {
+            price_data: {
+              currency: 'USD',
+              product_data: {
+                name: 'Thrive',
+                description: 'Thrive Provider Subscription',
+              },
+              unit_amount: 649,
+              recurring: {
+                interval: 'month',
+              },
+            },
+            quantity: 1,
+          },
+        ],
+        metadata: {
+          userId: userId,
+        },
+      });
+      // console.log('creating new session', stripeSession);
+      return stripeSession.url;
+    } catch (error) {
+      console.log('[STRIPE_ERROR]', error);
+      // return res.status(ErrorCodes.Internal).send(ErrorMessages.Generic);
+    }
+  }
+
 
 // export const getUserById = async (id: string): Promise<any> => {
 //   const user = await User.findOne({ _id: id }).select("-password");
@@ -61,7 +121,6 @@ export const createUser = async (
   email: string
 ): Promise<any> => {
   connectToDB();
-  console.log('createUser', clerkId, fullName, email);
   const user = await User.create({
     id: clerkId,
     clerkId,
@@ -130,15 +189,12 @@ export const updateUser = async (
   id: string,
   fieldsToUpdate: any
 ): Promise<any> => {
-  console.log("id", id);
-  console.log("fields to update", fieldsToUpdate);
   connectToDB();
   const user = await User.findOneAndUpdate(
-    { _id: id },
+    { id: id },
     { ...fieldsToUpdate },
     { new: true, onboarded: true }
   );
-  return user;
 };
 
 export const deleteUser = async (id: string): Promise<any> => {

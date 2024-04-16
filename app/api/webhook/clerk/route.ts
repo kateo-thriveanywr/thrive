@@ -37,7 +37,7 @@ type Event = {
   type: EventType;
 };
 
-export const POST = async (request: Request) => {
+export const POST = async (request: Request, response: Response) => {
   const payload = await request.json();
   const header = headers();
 
@@ -71,13 +71,12 @@ export const POST = async (request: Request) => {
       fullName: first_name + " " + last_name,
       email: email_addresses[0].email_address
     }
-    console.log('new user:', newUser);
     try {
       await createUser(newUser.clerkId, newUser.fullName, newUser.email);
 
       return NextResponse.json({ message: "User created" }, { status: 201 });
     } catch (err) {
-      console.log('error 81:',err);
+      console.log(err);
       return NextResponse.json(
         { message: "Internal Server Error" },
         { status: 500 }
