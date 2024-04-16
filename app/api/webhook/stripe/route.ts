@@ -46,11 +46,11 @@ export const POST = async (req: Request) => {
   return NextResponse.json({ error: `Stripe Webhook Error: event.type not handled.`, status: 400 })
 }
 
-export const config = {
-  api: {
-    bodyParser: false,
-  },
-};
+// export const config = {
+//   api: {
+//     bodyParser: false,
+//   },
+// };
 
 const buffer = (req: NextApiRequest) => {
   return new Promise<Buffer>((resolve, reject) => {
