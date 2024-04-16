@@ -4,7 +4,6 @@ import { UserRole } from "../constants/types";
 const UserSchema = new Schema(
   {
     id: { type: String, required: true },
-    clerkId: { type: String, required: true },
     role: {
       type: String,
       required: true,
@@ -33,7 +32,7 @@ const UserSchema = new Schema(
     resetPasswordToken: String,
     image: String,
     imagePublicId: String,
-    about: String,
+    bio: String,
     website: String,
     coverImage: String,
     coverImagePublicId: String,
@@ -57,7 +56,7 @@ export interface IUser extends Document {
   resetPasswordToken: string;
   image: string;
   imagePublicId: string;
-  about: string;
+  bio: string;
   website: string;
   coverImage: string;
   coverImagePublicId: string;
