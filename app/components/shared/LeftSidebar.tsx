@@ -35,6 +35,8 @@ const LeftSidebar = () => {
     if (link.route === "/provider" && !provider) {
       return false;
     }
+    console.log(userId);
+    console.log('provider',provider);
     return true;
   });
 
