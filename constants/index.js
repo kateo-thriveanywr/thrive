@@ -14,15 +14,14 @@ export const sidebarLinks = [
     route: "/profile",
     label: "Profile",
   },
-  {
-    imgURL: "/assets/user.svg",
-    route: "/provider",
-    label: "Provider",
-  },
+  // {
+  //   imgURL: "/assets/user.svg",
+  //   route: "/provider",
+  //   label: "Provider",
+  // },
 ];
 
 export const profileTabs = [
-  { value: "threads", label: "Threads", icon: "/assets/reply.svg" },
   { value: "replies", label: "Replies", icon: "/assets/members.svg" },
   { value: "tagged", label: "Tagged", icon: "/assets/tag.svg" },
 ];
