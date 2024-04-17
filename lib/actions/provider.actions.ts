@@ -26,11 +26,8 @@ export const fetchProviderByUser = async (userId: string) => {
 
 export const fetchProviderByAuthUser = async (userId: string) => {
   try {
-    // console.log('fetch provider auth user userId', userId);
     const user = await fetchUser(userId);
-    // console.log('fetch provider auth user user', user);
     const provider = await Provider.findOne({ user: user._id });
-    console.log('fetch provider auth user provider', provider._id);
     if (provider) return `${provider._id}`;
   } catch (error) {
     console.log(error);

@@ -46,7 +46,7 @@ async function ProviderPage({ params }: { params: { id: string } }) {
               width={16}
               height={16}
             />
-            <p className='text-light-2 max-sm:hidden'>Edit</p>
+            <p className='text-light-2 max-sm:hidden py-4'>Edit Your Provider Info</p>
           </div>
         </Link>
         // <Button

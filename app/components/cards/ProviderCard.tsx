@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { headers } from 'next/headers';
 import { Button } from "@/components/ui/button";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Tooltip } from "@/components/ui/tooltip";
@@ -27,6 +28,9 @@ function ProviderCard({ provider }: Props) {
     image,
     backgroundCheck,
   } = provider;
+  const headersList = headers();
+  const activePath = headersList.get("referer")
+
   return (
     <article className="user-card">
       <div className="user-card_avatar">
@@ -100,13 +104,13 @@ function ProviderCard({ provider }: Props) {
         </div>
       </div>
 
-      <Link href={`/provider/${_id}`}>
+      {!activePath?.includes('/provider/') && <Link href={`/provider/${_id}`}>
         <Button
           className="user-card_btn"
         >
           View
         </Button>
-      </Link>
+      </Link>}
     </article>
   );
 }
