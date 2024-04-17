@@ -102,11 +102,14 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
     } else {
       await createProvider(values)
     }
-    // TODO: fix this
     toast({
       title: "Success.",
       description: "Your changes have been made.",
     })
+    if (provider?._id) {
+      router.push(`/provider/${provider._id}`)
+      router.refresh()
+    }
     
   };
 

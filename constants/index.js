@@ -14,6 +14,11 @@ export const sidebarLinks = [
     route: "/profile",
     label: "Profile",
   },
+  {
+    imgURL: "/assets/user.svg",
+    route: "/provider",
+    label: "Provider",
+  },
 ];
 
 export const profileTabs = [

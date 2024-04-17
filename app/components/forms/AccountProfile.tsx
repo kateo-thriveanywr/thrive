@@ -18,6 +18,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/components/ui/use-toast"
 
 import { useUploadThing } from "@/lib/uploadthing";
 import { isBase64Image } from "@/lib/utils";
@@ -38,6 +39,7 @@ interface Props {
 const AccountProfile = ({ user, btnTitle }: Props) => {
   const router = useRouter();
   const pathname = usePathname();
+  const { toast } = useToast()
   const { startUpload } = useUploadThing("media");
 
   const [files, setFiles] = useState<File[]>([]);
@@ -55,8 +57,6 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
     const blob = values.image;
 
     const hasImageChanged = isBase64Image(blob);
-    console.log('values image', values.image);
-    console.log('blob', blob.length, hasImageChanged);
     if (hasImageChanged) {
       const imgRes = await startUpload(files);
 
@@ -70,13 +70,13 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
       bio: values.bio,
       image: values.image,
     });
-
-    router.push(`/profile/${user.id}`);
-    // if (pathname === "/profile/edit") {
-    //   router.back();
-    // } else {
-    //   router.push("/");
-    // }
+    
+    toast({
+      title: "Success.",
+      description: "Your changes have been made.",
+    })
+    router.push(`/profile/${user.id}`)
+    router.refresh()
   };
 
   const handleImage = (

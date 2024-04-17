@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   SignOutButton,
@@ -10,16 +11,28 @@ import {
   SignInButton,
   SignedOut,
 } from "@clerk/nextjs";
-
+import { fetchProviderByAuthUser } from "@/lib/actions/provider.actions";
 import { sidebarLinks } from "@/constants";
 
 const LeftSidebar = () => {
   const router = useRouter();
   const pathname = usePathname();
   const { userId } = useAuth();
+  const [provider, setProvider] = useState('');
+  
+  useEffect(() => {
+    return () => {
+      if (userId) {
+        fetchProviderByAuthUser(userId).then((value) => setProvider(value as string));
+      }
+    }
+  }, [userId])
   
   const filteredLinks = sidebarLinks.filter((link) => {
     if (link.route === "/profile" && !userId) {
+      return false;
+    }
+    if (link.route === "/provider" && !provider) {
       return false;
     }
     return true;
@@ -34,7 +47,8 @@ const LeftSidebar = () => {
             pathname === link.route;
 
           if (link.route === "/profile") link.route = `${link.route}/${userId}`;
-
+          if (link.route === "/provider") link.route = `${link.route}/${provider}`;
+          
           return (
             <Link
               href={link.route}

@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { connectToDB } from "../mongoose";
 import Provider from "../models/provider.model";
+import { fetchUser } from "./user.actions";
 
 export const fetchProvider = async (providerId: string) => {
   try {
@@ -18,6 +19,19 @@ export const fetchProviderByUser = async (userId: string) => {
   try {
     const provider = await Provider.findOne({ user: userId });
     if (provider) return provider;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const fetchProviderByAuthUser = async (userId: string) => {
+  try {
+    // console.log('fetch provider auth user userId', userId);
+    const user = await fetchUser(userId);
+    // console.log('fetch provider auth user user', user);
+    const provider = await Provider.findOne({ user: user._id });
+    console.log('fetch provider auth user provider', provider._id);
+    if (provider) return `${provider._id}`;
   } catch (error) {
     console.log(error);
   }

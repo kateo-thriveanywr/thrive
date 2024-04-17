@@ -13,7 +13,7 @@ interface SeoProps {
 const Seo: FC<SeoProps> = ({ title, image, url }) => {
   const metaTitle = title;
   const metaImage = image;
-  const metaUrl = url || window.location.href;
+  const metaUrl = url;
 
   return (
     <NextHead>

@@ -10,15 +10,6 @@ async function Page({ params }: { params: { id: string } }) {
   const userInfo = await fetchUser(params.id);
   if (!userInfo) return <section><h1>No User Found.</h1></section>;
 
-  // const userData = {
-  //   id: user.id,
-  //   objectId: userInfo?._id,
-  //   username: userInfo ? userInfo?.username : user.username,
-  //   name: userInfo ? userInfo?.name : user.firstName ?? "",
-  //   bio: userInfo ? userInfo?.bio : "",
-  //   image: userInfo ? userInfo?.image : user.imageUrl,
-  // };
-
   return (
     <>
       <h1 className='head-text'>Edit Profile</h1>
