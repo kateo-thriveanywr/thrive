@@ -32,21 +32,22 @@ export const subscribeAsProvider = async (userId: string): Promise<any> => {
         throw new Error(`No user to connect to stripe.`);
       }
       const user = await fetchUser(userId);
-      const settingsUrl = `${process.env.PUBLIC_APP_URL}/profile/${userId}`;
+      const successUrl = `${process.env.PUBLIC_APP_URL}/provider/create`;
+      const cancelUrl = `${process.env.PUBLIC_APP_URL}/profile/${userId}`;
       const subscription = await getSubscription(userId);
 
       if (subscription && subscription.stripeCustomerId) {
         const stripeSession = await stripe.billingPortal.sessions.create({
           customer: subscription.stripeCustomerId,
-          return_url: settingsUrl,
+          return_url: successUrl,
         });
         console.log('have sub and customer id, getting new session', stripeSession);
         return stripeSession.url;
       }
 
       const stripeSession = await stripe.checkout.sessions.create({
-        success_url: settingsUrl,
-        cancel_url: settingsUrl,
+        success_url: successUrl,
+        cancel_url: cancelUrl,
         payment_method_types: ['card'],
         mode: 'subscription',
         billing_address_collection: 'auto',

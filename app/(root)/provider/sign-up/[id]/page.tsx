@@ -45,14 +45,14 @@ const ProviderSignUp = ({params}: Props) => {
       </CardHeader>
       <CardContent>
         <p className="text-light-2">The monthly fee is only $6. Put some more good selling points here.</p>
-        <form>
+        {/* <form>
           <div className="grid w-full items-center gap-4">
             <div className="flex flex-col space-y-1.5">
               <Label htmlFor="name">Name</Label>
               <Input id="name" placeholder="Name your provider" />
             </div>
           </div>
-        </form>
+        </form> */}
       </CardContent>
       <CardFooter className="flex justify-between">
         <Button disabled={loading} color="primary" onClick={signUpAsProvider}>
