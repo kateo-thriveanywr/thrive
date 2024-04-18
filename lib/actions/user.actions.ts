@@ -195,6 +195,7 @@ export const updateUser = async (
     { ...fieldsToUpdate },
     { new: true, onboarded: true }
   );
+  return JSON.parse(JSON.stringify(user))
 };
 
 export const deleteUser = async (id: string): Promise<any> => {

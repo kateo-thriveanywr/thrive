@@ -65,7 +65,7 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
       }
     }
 
-    await updateUser(user.id, {
+    const updatedUser = await updateUser(user.id, {
       fullName: values.fullName,
       bio: values.bio,
       image: values.image,

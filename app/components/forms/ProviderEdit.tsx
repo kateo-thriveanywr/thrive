@@ -97,17 +97,18 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
     // @ts-ignore
     values.conditions = providerConditions?.map(option => option.label);
 
+    let newProvider = null;
     if (provider?._id) {
-      await updateProvider(provider._id, values);
+      newProvider = await updateProvider(provider._id, values);
     } else {
-      await createProvider(values)
+      newProvider = await createProvider(values)
     }
     toast({
       title: "Success.",
       description: "Your changes have been made.",
     })
-    if (provider?._id) {
-      router.push(`/provider/${provider._id}`)
+    if (newProvider?._id) {
+      router.push(`/provider/${newProvider._id}`)
       router.refresh()
     }
     

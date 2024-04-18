@@ -93,6 +93,7 @@ export const createProvider = async (
   try {
     connectToDB();
     const provider = await Provider.create({...fieldsToUpdate });
+    return JSON.parse(JSON.stringify(provider));
   } catch (error) {
     console.error("Error creating provider:", error);
     throw error;
@@ -109,6 +110,7 @@ export const updateProvider = async (
       { _id: id },
       { ...fieldsToUpdate }
     );
+    return JSON.parse(JSON.stringify(provider));
   } catch (error) {
     console.error("Error updating provider:", error);
     throw error;
