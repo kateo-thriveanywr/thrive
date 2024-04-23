@@ -15,7 +15,11 @@ import ProviderCard from "@/app/components/cards/ProviderCard";
 async function ProviderPage({ params }: { params: { id: string } }) {
   const user = await currentUser();
   // if (!user) return null;
-  const userInfo = await fetchUser(user?.id);
+  let userInfo = null;
+  if (user) {
+    userInfo = await fetchUser(user?.id);
+  }
+
   // if (!userInfo)
   //   return (
   //     <section>
