@@ -204,8 +204,9 @@ export const updateUser = async (
 };
 
 export const deleteUser = async (id: string): Promise<any> => {
-  const user = await User.findByIdAndRemove(id);
-  return user;
+  // const user = await User.findByIdAndRemove(id);
+  const user = await User.deleteOne({ id: id });
+  return JSON.parse(JSON.stringify(user));
 };
 
 export const updateUserBanned = async (
@@ -218,5 +219,5 @@ export const updateUserBanned = async (
     { new: true }
   );
 
-  return user;
+  return JSON.parse(JSON.stringify(user));
 };
