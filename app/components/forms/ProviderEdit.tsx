@@ -5,9 +5,9 @@ import { useForm } from "react-hook-form";
 import { usePathname, useRouter } from "next/navigation";
 import { ChangeEvent, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import CreatableSelect from 'react-select/creatable';
-import { kebabCase } from 'lodash';
-import { Provider, Option } from '@/lib/constants/types';
+import CreatableSelect from "react-select/creatable";
+import { kebabCase } from "lodash";
+import { Provider, Option } from "@/lib/constants/types";
 import {
   Form,
   FormControl,
@@ -22,9 +22,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { useUploadThing } from "@/lib/uploadthing";
 import { isBase64Image } from "@/lib/utils";
 import { createProvider, updateProvider } from "@/lib/actions/provider.actions";
-import { ProviderValidation } from '@/lib/validations/provider';
-import { amenities as allAmenities, conditions as allConditions } from "@/lib/constants/data";
-import { useToast } from "@/components/ui/use-toast"
+import { ProviderValidation } from "@/lib/validations/provider";
+import {
+  amenities as allAmenities,
+  conditions as allConditions,
+} from "@/lib/constants/data";
+import { useToast } from "@/components/ui/use-toast";
 
 const MenuProps = {
   PaperProps: {
@@ -37,11 +40,17 @@ const MenuProps = {
 
 function Errors(props: { errors?: string[] }) {
   if (!props.errors?.length) return null;
-  return <div>{props.errors.map((err, i) => <p key={i}>{err}</p>)}</div>
+  return (
+    <div>
+      {props.errors.map((err, i) => (
+        <p key={i}>{err}</p>
+      ))}
+    </div>
+  );
 }
 
 interface ProviderEditProps {
-  userId: string,
+  userId: string;
   provider: Provider | null;
   btnTitle: string;
 }
@@ -57,27 +66,32 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
   const { startUpload } = useUploadThing("media");
   const [files, setFiles] = useState<File[]>([]);
   // const emptyOptionArray: Option[] = [];
-  const { toast } = useToast()
+  const { toast } = useToast();
 
-  const [providerAmenities, setProviderAmenities] = useState<any>(provider?.amenities.map(value => createOption(value)));
-  const [providerConditions, setProviderConditions] = useState<any>(provider?.conditions.map(value => createOption(value)));
+  const [providerAmenities, setProviderAmenities] = useState<any>(
+    provider?.amenities.map((value) => createOption(value))
+  );
+  const [providerConditions, setProviderConditions] = useState<any>(
+    provider?.conditions.map((value) => createOption(value))
+  );
 
   const form = useForm<z.infer<typeof ProviderValidation>>({
     resolver: zodResolver(ProviderValidation),
     defaultValues: {
       user: userId,
-      providerName: provider?.providerName || '',
-      address1: provider?.address1 || '',
-      address2: provider?.address2 || '',
-      city: provider?.city || '',
-      province: provider?.province || '',
-      postal: provider?.postal || '',
-      keywords: provider?.keywords || '',
-      about: provider?.about || '',
-      licenseInfo: provider?.licenseInfo || '',
+      providerName: provider?.providerName || "",
+      address1: provider?.address1 || "",
+      address2: provider?.address2 || "",
+      city: provider?.city || "",
+      province: provider?.province || "",
+      postal: provider?.postal || "",
+      keywords: provider?.keywords || "",
+      about: provider?.about || "",
+      licenseInfo: provider?.licenseInfo || "",
+      image: provider?.image || "",
       // backgroundCheck: provider?.backgroundCheck || false,
       // active: provider?.active || false,
-      website: provider?.website || '',
+      website: provider?.website || "",
     },
   });
 
@@ -93,25 +107,24 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
       }
     }
     // @ts-ignore
-    values.amenities = providerAmenities?.map(option => option.label);
+    values.amenities = providerAmenities?.map((option) => option.label);
     // @ts-ignore
-    values.conditions = providerConditions?.map(option => option.label);
+    values.conditions = providerConditions?.map((option) => option.label);
 
     let newProvider = null;
     if (provider?._id) {
       newProvider = await updateProvider(provider._id, values);
     } else {
-      newProvider = await createProvider(values)
+      newProvider = await createProvider(values);
     }
     toast({
       title: "Success.",
       description: "Your changes have been made.",
-    })
+    });
     if (newProvider?._id) {
-      router.push(`/provider/${newProvider._id}`)
-      router.refresh()
+      router.push(`/provider/${newProvider._id}`);
+      router.refresh();
     }
-    
   };
 
   const handleImage = (
@@ -137,9 +150,8 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
     }
   };
 
-   return (
-    <Form {...form}
-    >
+  return (
+    <Form {...form}>
       <form
         className="flex flex-col justify-start gap-10"
         onSubmit={form.handleSubmit(onSubmit)}
@@ -153,7 +165,7 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
                 {field.value ? (
                   <Image
                     src={field.value}
-                    alt="profile_icon"
+                    alt="profile_image"
                     width={96}
                     height={96}
                     priority
@@ -162,7 +174,7 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
                 ) : (
                   <Image
                     src="/assets/profile.svg"
-                    alt="profile_icon"
+                    alt="profile_image"
                     width={24}
                     height={24}
                     className="object-contain"
@@ -219,29 +231,6 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
           )}
         />
 
-        {['address1', 'address2', 'city', 'province', 'postal', 'keywords', 'about', 'licenseInfo', 'website'].map((fieldName, i) => {
-          return <FormField key={i}
-            control={form.control}
-            // @ts-ignore We need to make sure that the array above is one of the form values
-            name={fieldName}
-            render={({ field }) => (
-              <FormItem className="flex w-full flex-col gap-3">
-                <FormLabel className="text-base-semibold text-light-2">
-                  {fieldName}
-                </FormLabel>
-                <FormControl>
-                  <Input
-                    type="text"
-                    className="account-form_input no-focus"
-                    {...field}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        })}
-
         <FormField
           control={form.control}
           name="amenities"
@@ -252,6 +241,8 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
               </FormLabel>
               <FormControl>
                 <CreatableSelect
+                  className="dark-select-container"
+                  classNamePrefix="dark-select"
                   instanceId={`react-select-amenities-19730126`}
                   isMulti
                   options={allAmenities}
@@ -269,10 +260,12 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
           render={({ field }) => (
             <FormItem className="flex w-full flex-col gap-3">
               <FormLabel className="text-base-semibold text-light-2">
-                Amenities
+                Conditions
               </FormLabel>
               <FormControl>
                 <CreatableSelect
+                  className="dark-select-container"
+                  classNamePrefix="dark-select"
                   instanceId={`react-select-conditions-19730126`}
                   isMulti
                   options={allConditions}
@@ -283,185 +276,57 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
             </FormItem>
           )}
         />
-        <Button type="submit" className="bg-primary-500">
+
+        {[
+          "address1",
+          "address2",
+          "city",
+          "province",
+          "postal",
+          "keywords",
+          "about",
+          "licenseInfo",
+          "website",
+        ].map((fieldName, i) => {
+          return (
+            <FormField
+              key={i}
+              control={form.control}
+              // @ts-ignore We need to make sure that the array above is one of the form values
+              name={fieldName}
+              render={({ field }) => (
+                <FormItem className="flex w-full flex-col gap-3">
+                  <FormLabel className="text-base-semibold text-light-2">
+                    {fieldName}
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      type="text"
+                      className="account-form_input no-focus"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          );
+        })}
+
+        {/* <Button type="submit" className="bg-primary-500">
           {btnTitle}
+        </Button> */}
+        <Button
+          type="submit"
+          size="lg"
+          disabled={form.formState.isSubmitting}
+          className="button col-span-2 w-full bg-primary-500"
+        >
+          {form.formState.isSubmitting ? "Submitting..." : btnTitle}
         </Button>
       </form>
     </Form>
-
   );
-
-  /*            
-  
-    return (
-      <form onSubmit={handleSubmit}>
-        <InputLabel id="amenities-label">Amenities: {formValues.amenities.join(', ')}</InputLabel>
-        <InputLabel id="conditions-label">Conditions: {formValues.conditions.join(', ')}</InputLabel>
-  
-        <Row>
-          <Column>
-            <Select
-              labelId="amenities-label"
-              id="amenities-checkbox"
-              name="amenities"
-              multiple
-              value={formValues.amenities}
-              onChange={(e) => handleChange(e)}
-              input={<OutlinedInput label="Tag" />}
-              renderValue={(selected) => shortValue(selected)}
-              MenuProps={MenuProps}
-              sx={{ background: 'white' }}
-            >
-              {allAmenities.map(({ name, id }) => (
-                <MenuItem key={id} value={name}>
-                  <Checkbox checked={formValues.amenities?.includes(name)} />
-                  <ListItemText primary={name} />
-                </MenuItem>
-              ))}
-            </Select>
-          </Column>
-          <Column>
-            <Select
-              labelId="conditions-label"
-              id="conditions-checkbox"
-              name="conditions"
-              multiple
-              value={formValues.conditions}
-              onChange={handleChange}
-              input={<OutlinedInput label="Tag" />}
-              renderValue={(selected) => shortValue(selected)}
-              MenuProps={MenuProps}
-              sx={{ background: 'white' }}
-            >
-              {allConditions.map(({ name, id }) => (
-                <MenuItem key={id} value={name}>
-                  <Checkbox checked={formValues.conditions?.includes(name)} />
-                  <ListItemText primary={name} />
-                </MenuItem>
-              ))}
-            </Select>
-          </Column>
-        </Row>
-        <Spacing top="sm" bottom="md">
-          <InputText
-            autoFocus
-            label="Provider Name"
-            onChange={handleChange}
-            value={formValues.providerName}
-            type="text"
-            name="providerName"
-            autoComplete="off"
-            placeholder="Choose a name for your clinic/provider"
-          />
-        </Spacing>
-  
-        {errorMessage && formValues.providerName.length > 0 && (
-          <Spacing bottom="sm">
-            <Text color="error">{errorMessage}</Text>
-          </Spacing>
-        )}
-        <h4 style={{ marginBottom: '.5em', fontWeight: 600 }}>Address Info</h4>
-        <Spacing bottom="xs">
-          <InputText
-            onChange={handleChange}
-            value={formValues.address1}
-            type="text"
-            name="address1"
-            placeholder="Address Line 1"
-          />
-        </Spacing>
-        <Spacing bottom="xs">
-          <InputText
-            onChange={handleChange}
-            value={formValues.address2}
-            type="text"
-            name="address2"
-            placeholder="Address Line 2"
-          />
-        </Spacing>
-        <Spacing bottom="xs">
-          <InputText onChange={handleChange} value={formValues.city} type="text" name="city" placeholder="City" />
-        </Spacing>
-        <Spacing bottom="xs">
-          <InputText
-            onChange={handleChange}
-            value={formValues.province}
-            type="text"
-            name="province"
-            placeholder="State"
-          />
-        </Spacing>
-        <Spacing bottom="xs">
-          <InputText onChange={handleChange} value={formValues.postal} type="text" name="postal" placeholder="Postal" />
-        </Spacing>
-  
-        <Spacing bottom="xs">
-          <h4 style={{ marginBottom: '.5em', fontWeight: 600 }}>{`Keywords - separated by a space`}</h4>
-          <TextAreaAutoSize
-            name="keywords"
-            onKeyDown={onEnterPress}
-            rowLength={3}
-            backgroundColorTone={1}
-            borderColor="dark"
-            onChange={handleChange}
-            autoFocus={false}
-            value={formValues.keywords}
-            placeholder="Enter Keywords you'd like to show up in searches for."
-          />
-        </Spacing>
-  
-        <Spacing bottom="xs">
-          <h4 style={{ marginBottom: '.5em', fontWeight: 600 }}>{`About Us`}</h4>
-          <TextAreaAutoSize
-            name="about"
-            onKeyDown={onEnterPress}
-            rowLength={3}
-            backgroundColorTone={1}
-            borderColor="dark"
-            onChange={handleChange}
-            autoFocus={false}
-            value={formValues.about}
-            placeholder="Enter an About Us description to show in search results."
-          />
-        </Spacing>
-  
-        <Spacing bottom="xs">
-          <h4 style={{ marginBottom: '.5em', fontWeight: 600 }}>{`License Info`}</h4>
-          <InputText
-            onChange={handleChange}
-            value={formValues.licenseInfo}
-            type="text"
-            name="licenseInfo"
-            placeholder="License Info"
-          />
-        </Spacing>
-  
-        <Spacing bottom="xs">
-          <h4 style={{ marginBottom: '.5em', fontWeight: 600 }}>{`Website`}</h4>
-          <InputText
-            onChange={handleChange}
-            value={formValues.website}
-            type="text"
-            name="website"
-            placeholder="Website"
-          />
-        </Spacing>
-  
-        {apiErrorMessage && (
-          <Spacing bottom="sm">
-            <Text color="error">{apiErrorMessage}</Text>
-          </Spacing>
-        )}
-  
-        <ButtonContainer>
-          <Button type="submit" color="primary" disabled={Boolean(errorMessage) || isLoading}>
-            Update
-          </Button>
-        </ButtonContainer>
-      </form>
-    );
-  
-  */
 };
 
 export default ProviderEdit;

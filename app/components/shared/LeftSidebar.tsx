@@ -17,7 +17,7 @@ const LeftSidebar = () => {
   const router = useRouter();
   const pathname = usePathname();
   const { userId } = useAuth();
-  
+
   const filteredLinks = sidebarLinks.filter((link) => {
     if (link.route === "/profile" && !userId) {
       return false;
@@ -72,6 +72,12 @@ const LeftSidebar = () => {
         <SignedOut>
           <SignInButton>
             <div className="flex cursor-pointer gap-4 p-4">
+              <Image
+                src={"/assets/logout.svg"} // TODO: new login button
+                alt={"Login"}
+                width={24}
+                height={24}
+              />
               <p className="text-light-2 max-lg:hidden">Login</p>
             </div>
           </SignInButton>

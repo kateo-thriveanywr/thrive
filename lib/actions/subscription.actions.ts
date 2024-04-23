@@ -6,15 +6,18 @@ import { updateUser } from "./user.actions";
 
 export const getSubscription = async (id: string): Promise<any> => {
   try {
-  connectToDB();
-  const subscription = await Subscription.find({userId: id});
-  return subscription;
+    connectToDB();
+    const subscription = await Subscription.find({ userId: id });
+    return JSON.parse(JSON.stringify(subscription));
   } catch (error: any) {
     throw new Error(`Failed to get Subscription: ${error.message}`);
   }
 };
 
-export const createSubscription = async (userId: string, subscription: any): Promise<any> => {
+export const createSubscription = async (
+  userId: string,
+  subscription: any
+): Promise<any> => {
   try {
     connectToDB();
     const newSubscription = await new Subscription({
@@ -25,11 +28,10 @@ export const createSubscription = async (userId: string, subscription: any): Pro
       stripeCurrentPeriodEnd: new Date(subscription.current_period_end * 1000),
     }).save();
 
-    updateUser(userId, { isProvider: true });
-
-    return newSubscription;
+    const updatedUser = await updateUser(userId, { isProvider: true });
+    return JSON.parse(JSON.stringify(newSubscription));
   } catch (error: any) {
-      throw new Error(`Failed to create Subscription: ${error.message}`);
+    throw new Error(`Failed to create Subscription: ${error.message}`);
   }
 };
 
@@ -40,10 +42,12 @@ export const updateSubscription = async (subscription: any): Promise<any> => {
       { stripeSubscriptionId: subscription.id },
       {
         stripePriceId: subscription.items.data[0].price.id,
-        stripeCurrentPeriodEnd: new Date(subscription.current_period_end * 1000),
+        stripeCurrentPeriodEnd: new Date(
+          subscription.current_period_end * 1000
+        ),
       }
     );
-    return updatedSubscription;
+    return JSON.parse(JSON.stringify(updatedSubscription));
   } catch (error: any) {
     throw new Error(`Failed to update Subscription: ${error.message}`);
   }

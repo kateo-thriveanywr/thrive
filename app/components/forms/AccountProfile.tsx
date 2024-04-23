@@ -18,7 +18,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/components/ui/use-toast"
+import { useToast } from "@/components/ui/use-toast";
 
 import { useUploadThing } from "@/lib/uploadthing";
 import { isBase64Image } from "@/lib/utils";
@@ -39,7 +39,7 @@ interface Props {
 const AccountProfile = ({ user, btnTitle }: Props) => {
   const router = useRouter();
   const pathname = usePathname();
-  const { toast } = useToast()
+  const { toast } = useToast();
   const { startUpload } = useUploadThing("media");
 
   const [files, setFiles] = useState<File[]>([]);
@@ -52,7 +52,7 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
       bio: user?.bio ? user.bio : "",
     },
   });
-  
+
   const onSubmit = async (values: z.infer<typeof UserValidation>) => {
     const blob = values.image;
 
@@ -70,13 +70,13 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
       bio: values.bio,
       image: values.image,
     });
-    
+
     toast({
       title: "Success.",
       description: "Your changes have been made.",
-    })
-    router.push(`/profile/${user.id}`)
-    router.refresh()
+    });
+    router.push(`/profile/${user.id}`);
+    router.refresh();
   };
 
   const handleImage = (
@@ -186,8 +186,13 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
           )}
         />
 
-        <Button type="submit" className="bg-primary-500">
-          {btnTitle}
+        <Button
+          type="submit"
+          size="lg"
+          disabled={form.formState.isSubmitting}
+          className="button col-span-2 w-full bg-primary-500"
+        >
+          {form.formState.isSubmitting ? "Submitting..." : btnTitle}
         </Button>
       </form>
     </Form>

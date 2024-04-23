@@ -9,7 +9,7 @@ import { fetchUser } from "./user.actions";
 export const fetchProvider = async (providerId: string) => {
   try {
     const provider = await Provider.findOne({ _id: providerId });
-    if (provider) return provider;
+    if (provider) return JSON.parse(JSON.stringify(provider));
   } catch (error) {
     console.error(error);
   }
@@ -18,17 +18,7 @@ export const fetchProvider = async (providerId: string) => {
 export const fetchProviderByUser = async (userId: string) => {
   try {
     const provider = await Provider.findOne({ user: userId });
-    if (provider) return provider;
-  } catch (error) {
-    console.log(error);
-  }
-};
-
-export const fetchProviderByAuthUser = async (userId: string) => {
-  try {
-    const user = await fetchUser(userId);
-    const provider = await Provider.findOne({ user: user._id });
-    if (provider) return `${provider._id}`;
+    if (provider) return JSON.parse(JSON.stringify(provider));
   } catch (error) {
     console.log(error);
   }
@@ -87,12 +77,10 @@ export async function fetchProviders({
   }
 }
 
-export const createProvider = async (
-  fieldsToUpdate: any
-): Promise<any> => {
+export const createProvider = async (fieldsToUpdate: any): Promise<any> => {
   try {
     connectToDB();
-    const provider = await Provider.create({...fieldsToUpdate });
+    const provider = await Provider.create({ ...fieldsToUpdate });
     return JSON.parse(JSON.stringify(provider));
   } catch (error) {
     console.error("Error creating provider:", error);
@@ -116,4 +104,3 @@ export const updateProvider = async (
     throw error;
   }
 };
-

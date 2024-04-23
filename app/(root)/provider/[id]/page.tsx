@@ -14,9 +14,14 @@ import ProviderCard from "@/app/components/cards/ProviderCard";
 
 async function ProviderPage({ params }: { params: { id: string } }) {
   const user = await currentUser();
-  if (!user) return null;
-  const userInfo = await fetchUser(user.id);
-  if (!userInfo) return <section><h1>No User Found.</h1></section>;
+  // if (!user) return null;
+  const userInfo = await fetchUser(user?.id);
+  // if (!userInfo)
+  //   return (
+  //     <section>
+  //       <h1>No User Found.</h1>
+  //     </section>
+  //   );
 
   // const router = useRouter();
   const provider = await fetchProvider(params.id);
@@ -33,20 +38,26 @@ async function ProviderPage({ params }: { params: { id: string } }) {
       <Seo title={provider.name} image={provider.image} />
       {/* <ProviderHeader authUserId={user?.id} provider={provider} /> */}
       <div className="flex w-full flex-col justify-start">
-        {provider.coverImage && <Image src={provider.coverImage} alt="cover image" width="600" height="400" />}
+        {provider.coverImage && (
+          <Image
+            src={provider.coverImage}
+            alt="cover image"
+            width="600"
+            height="400"
+          />
+        )}
         <ProviderCard provider={provider} />
-        <p className="mt-6 max-w-lg text-base-regular text-light-2">{provider.about}</p>
+        <p className="mt-6 max-w-lg text-base-regular text-light-2">
+          {provider.about}
+        </p>
       </div>
-      {provider.user.equals(userInfo?._id) && (
+      {userInfo && provider.user.toString() === userInfo?._id && (
         <Link href={`/provider/${provider._id}/edit`}>
-          <div className='flex cursor-pointer gap-3 rounded-lg bg-dark-3 px-4 py-2'>
-            <Image
-              src='/assets/edit.svg'
-              alt='logout'
-              width={16}
-              height={16}
-            />
-            <p className='text-light-2 max-sm:hidden py-4'>Edit Your Provider Info</p>
+          <div className="flex cursor-pointer gap-3 rounded-lg bg-dark-3 px-4 py-2">
+            <Image src="/assets/edit.svg" alt="logout" width={16} height={16} />
+            <p className="text-light-2 max-sm:hidden py-4">
+              Edit Your Provider Info
+            </p>
           </div>
         </Link>
         // <Button

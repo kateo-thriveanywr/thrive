@@ -11,76 +11,80 @@ export const getAuthUser = async (id: string): Promise<any> => {
     { isOnline: true }
   ).select("-password");
 
-  return user;
+  return JSON.parse(JSON.stringify(user));
 };
 
 export async function fetchUser(userId: string) {
   try {
-    connectToDB();
-    const user = await User.findOne({ id: userId });
-    return user;
+    if (userId) {
+      // this could be undefined, and then get a user with id: undefined.
+      connectToDB();
+      const user = await User.findOne({ id: userId });
+      return JSON.parse(JSON.stringify(user));
+    }
   } catch (error: any) {
     throw new Error(`Failed to fetch user: ${error.message}`);
   }
 }
 
 export const subscribeAsProvider = async (userId: string): Promise<any> => {
-    try {
-      // connectToDB();
-      if (!userId) {
-        // return res.status(ErrorCodes.Un_Authorized).send(ErrorMessages.Generic);
-        throw new Error(`No user to connect to stripe.`);
-      }
-      const user = await fetchUser(userId);
-      const successUrl = `${process.env.PUBLIC_APP_URL}/provider/create`;
-      const cancelUrl = `${process.env.PUBLIC_APP_URL}/profile/${userId}`;
-      const subscription = await getSubscription(userId);
-
-      if (subscription && subscription.stripeCustomerId) {
-        const stripeSession = await stripe.billingPortal.sessions.create({
-          customer: subscription.stripeCustomerId,
-          return_url: successUrl,
-        });
-        console.log('have sub and customer id, getting new session', stripeSession);
-        return stripeSession.url;
-      }
-
-      const stripeSession = await stripe.checkout.sessions.create({
-        success_url: successUrl,
-        cancel_url: cancelUrl,
-        payment_method_types: ['card'],
-        mode: 'subscription',
-        billing_address_collection: 'auto',
-        customer_email: user.email,
-        client_reference_id: userId,
-        line_items: [
-          {
-            price_data: {
-              currency: 'USD',
-              product_data: {
-                name: 'Thrive',
-                description: 'Thrive Provider Subscription',
-              },
-              unit_amount: 649,
-              recurring: {
-                interval: 'month',
-              },
-            },
-            quantity: 1,
-          },
-        ],
-        metadata: {
-          userId: userId,
-        },
-      });
-      console.log('creating new session', stripeSession);
-      return stripeSession.url;
-    } catch (error) {
-      console.log('[STRIPE_ERROR]', error);
-      // return res.status(ErrorCodes.Internal).send(ErrorMessages.Generic);
+  try {
+    // connectToDB();
+    if (!userId) {
+      // return res.status(ErrorCodes.Un_Authorized).send(ErrorMessages.Generic);
+      throw new Error(`No user to connect to stripe.`);
     }
-  }
+    const user = await fetchUser(userId);
+    const successUrl = `${process.env.PUBLIC_APP_URL}/provider/create`;
+    const cancelUrl = `${process.env.PUBLIC_APP_URL}/profile/${userId}`;
+    const subscription = await getSubscription(userId);
 
+    if (subscription && subscription.stripeCustomerId) {
+      const stripeSession = await stripe.billingPortal.sessions.create({
+        customer: subscription.stripeCustomerId,
+        return_url: successUrl,
+      });
+      console.log(
+        "have sub and customer id, getting new session",
+        stripeSession
+      );
+      return stripeSession.url;
+    }
+
+    const stripeSession = await stripe.checkout.sessions.create({
+      success_url: successUrl,
+      cancel_url: cancelUrl,
+      payment_method_types: ["card"],
+      mode: "subscription",
+      billing_address_collection: "auto",
+      customer_email: user.email,
+      client_reference_id: userId,
+      line_items: [
+        {
+          price_data: {
+            currency: "USD",
+            product_data: {
+              name: "Thrive",
+              description: "Thrive Provider Subscription",
+            },
+            unit_amount: 649,
+            recurring: {
+              interval: "month",
+            },
+          },
+          quantity: 1,
+        },
+      ],
+      metadata: {
+        userId: userId,
+      },
+    });
+    return stripeSession.url;
+  } catch (error) {
+    console.log("[STRIPE_ERROR]", error);
+    // return res.status(ErrorCodes.Internal).send(ErrorMessages.Generic);
+  }
+};
 
 // export const getUserById = async (id: string): Promise<any> => {
 //   const user = await User.findOne({ _id: id }).select("-password");
@@ -89,12 +93,12 @@ export const subscribeAsProvider = async (userId: string): Promise<any> => {
 
 export const getUserByEmail = async (email: string): Promise<any> => {
   const user = await User.findOne({ email });
-  return user;
+  return JSON.parse(JSON.stringify(user));
 };
 
 export const getUserByUsername = async (username: string): Promise<any> => {
   const user = await User.findOne({ username }).select("-password");
-  return user;
+  return JSON.parse(JSON.stringify(user));
 };
 
 export const updateUserIsOnline = async (
@@ -102,7 +106,7 @@ export const updateUserIsOnline = async (
   isOnline: boolean
 ): Promise<any> => {
   const user = await User.findOneAndUpdate({ _id: userId }, { isOnline });
-  return user;
+  return JSON.parse(JSON.stringify(user));
 };
 
 export const updateUserResetPasswordToken = async (
@@ -113,7 +117,7 @@ export const updateUserResetPasswordToken = async (
     { _id: userId },
     { resetPasswordToken: token }
   );
-  return user;
+  return JSON.parse(JSON.stringify(user));
 };
 
 export const createUser = async (
@@ -125,11 +129,11 @@ export const createUser = async (
   const user = await User.create({
     id: clerkId,
     clerkId,
-    role: 'Regular',
+    role: "Regular",
     fullName,
-    email
+    email,
   });
-  return user;
+  return JSON.parse(JSON.stringify(user));
 };
 
 // export const getUsers = async (
@@ -196,7 +200,7 @@ export const updateUser = async (
     { ...fieldsToUpdate },
     { new: true, onboarded: true }
   );
-  return JSON.parse(JSON.stringify(user))
+  return JSON.parse(JSON.stringify(user));
 };
 
 export const deleteUser = async (id: string): Promise<any> => {
