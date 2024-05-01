@@ -31,7 +31,7 @@ export const POST = async (req: Request) => {
   }
 
   const session = event.data.object as Stripe.Checkout.Session;
-
+  console.log("event type", event.type);
   if (event.type === "checkout.session.completed") {
     const subscription = await stripe.subscriptions.retrieve(
       session.subscription as string
@@ -49,7 +49,10 @@ export const POST = async (req: Request) => {
     return NextResponse.json({ message: "created Subscription" });
   }
 
-  if (event.type === "invoice.payment_succeeded") {
+  if (
+    event.type === "invoice.payment_succeeded" ||
+    event.type === "customer.subscription.updated"
+  ) {
     const subscription = await stripe.subscriptions.retrieve(
       session.subscription as string
     );

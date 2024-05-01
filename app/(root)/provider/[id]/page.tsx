@@ -2,17 +2,21 @@ import Link from "next/link";
 import { currentUser } from "@clerk/nextjs";
 // import { redirect } from "next/navigation";
 import Image from "next/image";
+import useRouter from "next/router";
 // import Provider from "../../components/Provider";
 // import ProviderEdit from "../../components/Provider/ProviderEdit";
 // import { Container, Empty, Spacing } from "../../components/ui";
 import Seo from "@/components/shared/Seo";
 import { fetchProvider } from "@/lib/actions/provider.actions";
 import { fetchUser } from "@/lib/actions/user.actions";
+import { getSubscription } from "@/lib/actions/subscription.actions";
 // import ProviderHeader from "@/app/components/shared/ProviderHeader";
 import { Button } from "@/app/components/ui/button";
 import ProviderCard from "@/app/components/cards/ProviderCard";
+import ManageSubscription from "@/app/components/shared/ManageSubscription";
 
 async function ProviderPage({ params }: { params: { id: string } }) {
+  // const [loading, setLoading] = useState(false);
   const user = await currentUser();
   // if (!user) return null;
   let userInfo = null;
@@ -36,6 +40,8 @@ async function ProviderPage({ params }: { params: { id: string } }) {
       </section>
     );
   }
+  const subscription = await getSubscription(userInfo.id);
+  // console.log(subscription);
 
   return (
     <section>
@@ -56,14 +62,27 @@ async function ProviderPage({ params }: { params: { id: string } }) {
         </p>
       </div>
       {userInfo && provider.user.toString() === userInfo?._id && (
-        <Link href={`/provider/${provider._id}/edit`}>
-          <div className="flex cursor-pointer gap-3 rounded-lg bg-dark-3 px-4 py-2">
-            <Image src="/assets/edit.svg" alt="logout" width={16} height={16} />
-            <p className="text-light-2 max-sm:hidden py-4">
-              Edit Your Provider Info
-            </p>
-          </div>
-        </Link>
+        <>
+          <Link href={`/provider/${provider._id}/edit`}>
+            <div className="flex cursor-pointer gap-3 rounded-lg bg-dark-3 px-4 py-2">
+              <Image
+                src="/assets/edit.svg"
+                alt="logout"
+                width={16}
+                height={16}
+              />
+              <p className="text-light-2 max-sm:hidden py-4">
+                Edit Your Provider Info
+              </p>
+            </div>
+          </Link>
+          {subscription && (
+            <ManageSubscription
+              providerId={provider._id}
+              subscription={subscription}
+            />
+          )}
+        </>
         // <Button
         //   className="user-card_btn"
         //   onClick={() => {

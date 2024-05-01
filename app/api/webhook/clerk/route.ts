@@ -11,13 +11,6 @@ import { headers } from "next/headers";
 import { IncomingHttpHeaders } from "http";
 
 import { NextResponse } from "next/server";
-// import {
-//   addMemberToCommunity,
-//   createCommunity,
-//   deleteCommunity,
-//   removeUserFromCommunity,
-//   updateCommunityInfo,
-// } from "@/lib/actions/community.actions";
 import { createUser, updateUser, deleteUser } from "@/lib/actions/user.actions";
 // Resource: https://clerk.com/docs/integration/webhooks#supported-events
 // Above document lists the supported events
