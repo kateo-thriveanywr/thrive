@@ -20,18 +20,12 @@ async function ProviderPage({ params }: { params: { id: string } }) {
   const user = await currentUser();
   // if (!user) return null;
   let userInfo = null;
+  let subscription = null;
   if (user) {
     userInfo = await fetchUser(user?.id);
+    subscription = await getSubscription(userInfo.id);
   }
 
-  // if (!userInfo)
-  //   return (
-  //     <section>
-  //       <h1>No User Found.</h1>
-  //     </section>
-  //   );
-
-  // const router = useRouter();
   const provider = await fetchProvider(params.id);
   if (!provider) {
     return (
@@ -40,7 +34,7 @@ async function ProviderPage({ params }: { params: { id: string } }) {
       </section>
     );
   }
-  const subscription = await getSubscription(userInfo.id);
+
   // console.log(subscription);
 
   return (
