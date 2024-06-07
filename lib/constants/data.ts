@@ -1,409 +1,595 @@
 import { Option } from "./types";
 export const amenities: readonly Option[] = [
-
   {
-    "label": "Coffee",
-    "value": "coffee"
+    label: "Coffee",
+    value: "coffee",
   },
   {
-    "label": "Tea",
-    "value": "tea"
+    label: "Tea",
+    value: "tea",
   },
   {
-    "label": "Bottled Water",
-    "value": "bottled-water"
+    label: "Bottled Water",
+    value: "bottled-water",
   },
   {
-    "label": "Hot Tub",
-    "value": "hot-tub"
+    label: "Hot Tub",
+    value: "hot-tub",
   },
   {
-    "label": "Lockers",
-    "value": "lockers"
+    label: "Lockers",
+    value: "lockers",
   },
   {
-    "label": "Locker room",
-    "value": "locker-room"
+    label: "Locker room",
+    value: "locker-room",
   },
   {
-    "label": "Shower",
-    "value": "shower"
+    label: "Shower",
+    value: "shower",
   },
   {
-    "label": "Shower with towels and basic toiletries",
-    "value": "shower-with-towels-and-basic-toiletries"
+    label: "Shower with towels and basic toiletries",
+    value: "shower-with-towels-and-basic-toiletries",
   },
   {
-    "label": "Free snacks",
-    "value": "free-snacks"
+    label: "Free snacks",
+    value: "free-snacks",
   },
   {
-    "label": "Snacks for purchase",
-    "value": "snacks-for-purchase"
+    label: "Snacks for purchase",
+    value: "snacks-for-purchase",
   },
   {
-    "label": "Outdoor space",
-    "value": "outdoor-space"
-  }
+    label: "Outdoor space",
+    value: "outdoor-space",
+  },
 ];
 
 export const conditions: readonly Option[] = [
   {
-    "label": "ADD",
-    "value": "add"
+    label: "ADD",
+    value: "add",
   },
   {
-    "label": "Accupuncture",
-    "value": "accupuncture"
+    label: "Accupuncture",
+    value: "accupuncture",
   },
   {
-    "label": "Addiction Counseling",
-    "value": "addiction-counseling"
+    label: "ADHD",
+    value: "adhd",
   },
   {
-    "label": "ADHD",
-    "value": "adhd"
+    label: "Ankle/foot pain",
+    value: "ankle-foot-pain",
   },
   {
-    "label": "Ankle/foot pain",
-    "value": "ankle-foot-pain"
+    label: "Anxiety",
+    value: "anxiety",
   },
   {
-    "label": "Anxiety",
-    "value": "anxiety"
+    label: "Autism",
+    value: "autism",
   },
   {
-    "label": "Autism",
-    "value": "autism"
+    label: "Apraxia",
+    value: "apraxia",
   },
   {
-    "label": "Adjustment",
-    "value": "adjustment"
+    label: "Aphasia",
+    value: "aphasia",
   },
   {
-    "label": "Apraxia",
-    "value": "apraxia"
+    label: "Back pain",
+    value: "back-pain",
   },
   {
-    "label": "Aphasia",
-    "value": "aphasia"
+    label: "Breastfeeding Issues",
+    value: "breastfeeding-issues",
   },
   {
-    "label": "Back pain",
-    "value": "back-pain"
+    label: "Calorie Budget",
+    value: "calorie-budget",
   },
   {
-    "label": "Breastfeeding Issues",
-    "value": "breastfeeding-issues"
+    label: "Depression",
+    value: "depression",
   },
   {
-    "label": "Butteyko breathing therapist",
-    "value": "butteyko-breathing-therapist"
+    label: "Diabetic Training",
+    value: "diabetic-training",
   },
   {
-    "label": "Calorie Budget",
-    "value": "calorie-budget"
+    label: "Diet Development",
+    value: "diet-development",
   },
   {
-    "label": "Certified hand therapist",
-    "value": "certified-hand-therapist"
+    label: "Swallowing",
+    value: "swallowing",
   },
   {
-    "label": "Chair Massage",
-    "value": "chair-massage"
+    label: "Dizziness",
+    value: "dizziness",
   },
   {
-    "label": "Cognitive Behavioral Therapy (CBT)",
-    "value": "cognitive-behavioral-therapy-cbt"
+    label: "Ear pain",
+    value: "ear-pain",
   },
   {
-    "label": "Counseling",
-    "value": "counseling"
+    label: "EDMR",
+    value: "edmr",
   },
   {
-    "label": "Couples Counseling",
-    "value": "couples-counseling"
+    label: "Electric Stimulation",
+    value: "electric-stimulation",
   },
   {
-    "label": "Cranio-Sacral Treatment",
-    "value": "cranio-sacral-treatment"
+    label: "Electric Acupuncture",
+    value: "electric-acupuncture",
   },
   {
-    "label": "Deep Tissue",
-    "value": "deep-tissue"
+    label: "Energetic",
+    value: "energetic",
   },
   {
-    "label": "Depression",
-    "value": "depression"
+    label: "Energy Healing",
+    value: "energy-healing",
   },
   {
-    "label": "Diabetic Training",
-    "value": "diabetic-training"
+    label: "Equipment Training (Durable Medical Equipment)",
+    value: "equipment-training-durable-medical-equipment",
   },
   {
-    "label": "Diet Development",
-    "value": "diet-development"
+    label: "Family Counseling",
+    value: "family-counseling",
   },
   {
-    "label": "Swallowing",
-    "value": "swallowing"
+    label: "Fecal Incontinence",
+    value: "fecal-incontinence",
   },
   {
-    "label": "Dizziness",
-    "value": "dizziness"
+    label: "Gait Training",
+    value: "gait-training",
   },
   {
-    "label": "Ear pain",
-    "value": "ear-pain"
+    label: "Hand pain",
+    value: "hand-pain",
   },
   {
-    "label": "EDMR",
-    "value": "edmr"
+    label: "Headaches",
+    value: "headaches",
   },
   {
-    "label": "Electric Stimulation",
-    "value": "electric-stimulation"
+    label: "Healing Touch",
+    value: "healing-touch",
   },
   {
-    "label": "Electric Acupuncture",
-    "value": "electric-acupuncture"
+    label: "Health and Wellness",
+    value: "health-and-wellness",
   },
   {
-    "label": "Energetic",
-    "value": "energetic"
+    label: "Health Coaching",
+    value: "health-coaching",
   },
   {
-    "label": "Energy Healing",
-    "value": "energy-healing"
+    label: "Health Counseling",
+    value: "health-counseling",
   },
   {
-    "label": "Equipment Training (Durable Medical Equipment)",
-    "value": "equipment-training-durable-medical-equipment"
+    label: "Hip pain",
+    value: "hip-pain",
   },
   {
-    "label": "Family Counseling",
-    "value": "family-counseling"
+    label: "Hot Stone",
+    value: "hot-stone",
   },
   {
-    "label": "Fecal Incontinence",
-    "value": "fecal-incontinence"
+    label: "Infant Feeding Issues",
+    value: "infant-feeding-issues",
   },
   {
-    "label": "Gait Training",
-    "value": "gait-training"
+    label: "Knee pain",
+    value: "knee-pain",
   },
   {
-    "label": "Hand pain",
-    "value": "hand-pain"
+    label: "Laser Treatment",
+    value: "laser-treatment",
   },
   {
-    "label": "Headaches",
-    "value": "headaches"
+    label: "Leg pain",
+    value: "leg-pain",
   },
   {
-    "label": "Healing Touch",
-    "value": "healing-touch"
+    label: "Low back pain",
+    value: "low-back-pain",
   },
   {
-    "label": "Health and Wellness",
-    "value": "health-and-wellness"
+    label: "Lymphadema",
+    value: "lymphadema",
   },
   {
-    "label": "Health Coaching",
-    "value": "health-coaching"
+    label: "Manual Therapy",
+    value: "manual-therapy",
   },
   {
-    "label": "Health Counseling",
-    "value": "health-counseling"
+    label: "Marriage Counseling",
+    value: "marriage-counseling",
   },
   {
-    "label": "Hip pain",
-    "value": "hip-pain"
+    label: "Massage",
+    value: "massage",
   },
   {
-    "label": "Hot Stone",
-    "value": "hot-stone"
+    label: "Mid back pain",
+    value: "mid-back-pain",
   },
   {
-    "label": "Infant Feeding Issues",
-    "value": "infant-feeding-issues"
+    label: "Migraines",
+    value: "migraines",
   },
   {
-    "label": "Knee pain",
-    "value": "knee-pain"
+    label: "Mindfulness Training",
+    value: "mindfulness-training",
   },
   {
-    "label": "Laser Treatment",
-    "value": "laser-treatment"
+    label: "Mood swings",
+    value: "mood-swings",
   },
   {
-    "label": "Leg pain",
-    "value": "leg-pain"
+    label: "Myofascial Release",
+    value: "myofascial-release",
   },
   {
-    "label": "Low back pain",
-    "value": "low-back-pain"
+    label: "Neck pain",
+    value: "neck-pain",
   },
   {
-    "label": "Lymphadema",
-    "value": "lymphadema"
+    label: "Nutrition Coaching",
+    value: "nutrition-coaching",
   },
   {
-    "label": "Manual Therapy",
-    "value": "manual-therapy"
+    label: "Occupational therapy",
+    value: "occupational-therapy",
   },
   {
-    "label": "Marriage Counseling",
-    "value": "marriage-counseling"
+    label: "Oral myofunctional therapist",
+    value: "oral-myofunctional-therapist",
   },
   {
-    "label": "Massage",
-    "value": "massage"
+    label: "Organic Products",
+    value: "organic-products",
   },
   {
-    "label": "Mid back pain",
-    "value": "mid-back-pain"
+    label: "Overeating Counseling",
+    value: "overeating-counseling",
   },
   {
-    "label": "Migraines",
-    "value": "migraines"
+    label: "Pain",
+    value: "pain",
   },
   {
-    "label": "Mindfulness Training",
-    "value": "mindfulness-training"
+    label: "Pelvic Floor Pain",
+    value: "pelvic-floor-pain",
   },
   {
-    "label": "Mood swings",
-    "value": "mood-swings"
+    label: "Physical therapy",
+    value: "physical-therapy",
   },
   {
-    "label": "Myofascial Release",
-    "value": "myofascial-release"
+    label: "Pre-marital counseling",
+    value: "pre-marital-counseling",
   },
   {
-    "label": "Neck pain",
-    "value": "neck-pain"
+    label: "PTSD",
+    value: "ptsd",
   },
   {
-    "label": "Nutrition Coaching",
-    "value": "nutrition-coaching"
+    label: "Raindrop Massage",
+    value: "raindrop-massage",
   },
   {
-    "label": "Occupational therapy",
-    "value": "occupational-therapy"
+    label: "Reflexology",
+    value: "reflexology",
   },
   {
-    "label": "Oral myofunctional therapist",
-    "value": "oral-myofunctional-therapist"
+    label: "Reiki",
+    value: "reiki",
   },
   {
-    "label": "Organic Products",
-    "value": "organic-products"
+    label: "Reiki Healing",
+    value: "reiki-healing",
   },
   {
-    "label": "Overeating Counseling",
-    "value": "overeating-counseling"
+    label: "Snoring",
+    value: "snoring",
   },
   {
-    "label": "Pain",
-    "value": "pain"
+    label: "Speech Disorder",
+    value: "speech-disorder",
   },
   {
-    "label": "Pelvic Floor Pain",
-    "value": "pelvic-floor-pain"
+    label: "Speech therapist",
+    value: "speech-therapist",
   },
   {
-    "label": "Physical therapy",
-    "value": "physical-therapy"
+    label: "Sports Massage",
+    value: "sports-massage",
   },
   {
-    "label": "Pre-marital counseling",
-    "value": "pre-marital-counseling"
+    label: "Sprain",
+    value: "sprain",
   },
   {
-    "label": "PTSD",
-    "value": "ptsd"
+    label: "Strain",
+    value: "strain",
   },
   {
-    "label": "Raindrop Massage",
-    "value": "raindrop-massage"
+    label: "Stress Urinary Incontinence",
+    value: "stress-urinary-incontinence",
   },
   {
-    "label": "Reflexology",
-    "value": "reflexology"
+    label: "Thai",
+    value: "thai",
   },
   {
-    "label": "Reiki",
-    "value": "reiki"
+    label: "Theta Healing",
+    value: "theta-healing",
   },
   {
-    "label": "Reiki Healing",
-    "value": "reiki-healing"
+    label: "TMJ massage",
+    value: "tmj-massage",
   },
   {
-    "label": "Snoring",
-    "value": "snoring"
+    label: "TMJ/Jaw pain",
+    value: "tmj-jaw-pain",
   },
   {
-    "label": "Speech Disorder",
-    "value": "speech-disorder"
+    label: "Trigger Point Massage",
+    value: "trigger-point-massage",
   },
   {
-    "label": "Speech therapist",
-    "value": "speech-therapist"
+    label: "Ultrasound",
+    value: "ultrasound",
   },
   {
-    "label": "Sports Massage",
-    "value": "sports-massage"
+    label: "Vertigo",
+    value: "vertigo",
   },
   {
-    "label": "Sprain",
-    "value": "sprain"
+    label: "Weight Loss",
+    value: "weight-loss",
   },
   {
-    "label": "Strain",
-    "value": "strain"
+    label: "Young Living Products",
+    value: "young-living-products",
   },
+];
+
+export const services: readonly Option[] = [
   {
-    "label": "Stress Urinary Incontinence",
-    "value": "stress-urinary-incontinence"
+    label: "Accupuncture",
+    value: "accupuncture",
   },
   {
-    "label": "Thai",
-    "value": "thai"
+    label: "Addiction Counseling",
+    value: "addiction-counseling",
   },
   {
-    "label": "Theta Healing",
-    "value": "theta-healing"
+    label: "Adjustment",
+    value: "adjustment",
   },
   {
-    "label": "TMJ massage",
-    "value": "tmj-massage"
+    label: "Butteyko breathing therapist",
+    value: "butteyko-breathing-therapist",
   },
   {
-    "label": "TMJ/Jaw pain",
-    "value": "tmj-jaw-pain"
+    label: "Certified hand therapist",
+    value: "certified-hand-therapist",
   },
   {
-    "label": "Trigger Point Massage",
-    "value": "trigger-point-massage"
+    label: "Chair Massage",
+    value: "chair-massage",
   },
   {
-    "label": "Ultrasound",
-    "value": "ultrasound"
+    label: "Cognitive Behavioral Therapy (CBT)",
+    value: "cognitive-behavioral-therapy-cbt",
   },
   {
-    "label": "Vertigo",
-    "value": "vertigo"
+    label: "Counseling",
+    value: "counseling",
   },
   {
-    "label": "Weight Loss",
-    "value": "weight-loss"
+    label: "Couples Counseling",
+    value: "couples-counseling",
   },
   {
-    "label": "Young Living Products",
-    "value": "young-living-products"
-  }
+    label: "Cranio-Sacral Treatment",
+    value: "cranio-sacral-treatment",
+  },
+  {
+    label: "Deep Tissue",
+    value: "deep-tissue",
+  },
+  {
+    label: "Depression",
+    value: "depression",
+  },
+  {
+    label: "Diabetic Training",
+    value: "diabetic-training",
+  },
+  {
+    label: "Diet Development",
+    value: "diet-development",
+  },
+  {
+    label: "Swallowing",
+    value: "swallowing",
+  },
+  {
+    label: "Dizziness",
+    value: "dizziness",
+  },
+  {
+    label: "Ear pain",
+    value: "ear-pain",
+  },
+  {
+    label: "EDMR",
+    value: "edmr",
+  },
+  {
+    label: "Electric Stimulation",
+    value: "electric-stimulation",
+  },
+  {
+    label: "Electric Acupuncture",
+    value: "electric-acupuncture",
+  },
+  {
+    label: "Energetic",
+    value: "energetic",
+  },
+  {
+    label: "Energy Healing",
+    value: "energy-healing",
+  },
+  {
+    label: "Equipment Training (Durable Medical Equipment)",
+    value: "equipment-training-durable-medical-equipment",
+  },
+  {
+    label: "Family Counseling",
+    value: "family-counseling",
+  },
+  {
+    label: "Fecal Incontinence",
+    value: "fecal-incontinence",
+  },
+  {
+    label: "Gait Training",
+    value: "gait-training",
+  },
+  {
+    label: "Hand pain",
+    value: "hand-pain",
+  },
+  {
+    label: "Headaches",
+    value: "headaches",
+  },
+  {
+    label: "Healing Touch",
+    value: "healing-touch",
+  },
+  {
+    label: "Health and Wellness",
+    value: "health-and-wellness",
+  },
+  {
+    label: "Health Coaching",
+    value: "health-coaching",
+  },
+  {
+    label: "Health Counseling",
+    value: "health-counseling",
+  },
+  {
+    label: "Hot Stone",
+    value: "hot-stone",
+  },
+  {
+    label: "Laser Treatment",
+    value: "laser-treatment",
+  },
+  {
+    label: "Manual Therapy",
+    value: "manual-therapy",
+  },
+  {
+    label: "Marriage Counseling",
+    value: "marriage-counseling",
+  },
+  {
+    label: "Massage",
+    value: "massage",
+  },
+  {
+    label: "Mid back pain",
+    value: "mid-back-pain",
+  },
+  {
+    label: "Mindfulness Training",
+    value: "mindfulness-training",
+  },
+  {
+    label: "Myofascial Release",
+    value: "myofascial-release",
+  },
+  {
+    label: "Nutrition Coaching",
+    value: "nutrition-coaching",
+  },
+  {
+    label: "Occupational therapy",
+    value: "occupational-therapy",
+  },
+  {
+    label: "Overeating Counseling",
+    value: "overeating-counseling",
+  },
+  {
+    label: "Physical therapy",
+    value: "physical-therapy",
+  },
+  {
+    label: "Pre-marital counseling",
+    value: "pre-marital-counseling",
+  },
+  {
+    label: "Raindrop Massage",
+    value: "raindrop-massage",
+  },
+  {
+    label: "Reflexology",
+    value: "reflexology",
+  },
+  {
+    label: "Reiki Healing",
+    value: "reiki-healing",
+  },
+  {
+    label: "Speech therapist",
+    value: "speech-therapist",
+  },
+  {
+    label: "Sports Massage",
+    value: "sports-massage",
+  },
+  {
+    label: "Theta Healing",
+    value: "theta-healing",
+  },
+  {
+    label: "TMJ massage",
+    value: "tmj-massage",
+  },
+  {
+    label: "Trigger Point Massage",
+    value: "trigger-point-massage",
+  },
+  {
+    label: "Ultrasound",
+    value: "ultrasound",
+  },
+  {
+    label: "Weight Loss",
+    value: "weight-loss",
+  },
+  {
+    label: "Young Living Products",
+    value: "young-living-products",
+  },
 ];
 
 export enum ErrorCodes {
@@ -414,5 +600,5 @@ export enum ErrorCodes {
 }
 
 export enum ErrorMessages {
-  Generic = 'Oops! Something went wrong. Please send an error report to help us improve your experience.',
+  Generic = "Oops! Something went wrong. Please send an error report to help us improve your experience.",
 }

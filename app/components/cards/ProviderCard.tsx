@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import { headers } from 'next/headers';
 import { Button } from "@/components/ui/button";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Tooltip } from "@/components/ui/tooltip";
@@ -10,9 +9,10 @@ import { CommunityIcon, PlusIcon } from "@/components/ui/icons";
 
 interface Props {
   provider: any;
+  showView?: boolean;
 }
 
-function ProviderCard({ provider }: Props) {
+function ProviderCard({ provider, showView = true }: Props) {
   const {
     _id,
     providerName,
@@ -28,19 +28,19 @@ function ProviderCard({ provider }: Props) {
     image,
     backgroundCheck,
   } = provider;
-  const headersList = headers();
-  const activePath = headersList.get("referer")
 
   return (
     <article className="user-card">
       <div className="user-card_avatar">
         <div className="relative h-12 w-12">
-          {image && <Image
-            src={image}
-            alt={`${providerName}_logo`}
-            fill
-            className="rounded-full object-cover"
-          />}
+          {image && (
+            <Image
+              src={image}
+              alt={`${providerName}_logo`}
+              fill
+              className="rounded-full object-cover"
+            />
+          )}
         </div>
 
         <div className="flex-1 text-ellipsis">
@@ -52,10 +52,14 @@ function ProviderCard({ provider }: Props) {
           <p className="text-small-medium text-gray-1">
             {city}, {province} {postal}
           </p>
-          {website && <p className="text-small-medium text-gray-1">{website}</p>}
-          {licenseInfo && <p className="text-small-medium text-gray-1">
-            License: {licenseInfo}
-          </p>}
+          {website && (
+            <p className="text-small-medium text-gray-1">{website}</p>
+          )}
+          {licenseInfo && (
+            <p className="text-small-medium text-gray-1">
+              License: {licenseInfo}
+            </p>
+          )}
           {backgroundCheck && (
             <TooltipProvider>
               <Tooltip>
@@ -104,13 +108,14 @@ function ProviderCard({ provider }: Props) {
         </div>
       </div>
 
-      {!activePath?.includes('/provider/') && <Link href={`/provider/${_id}`}>
-        <Button
-          className="user-card_btn"
-        >
-          View
-        </Button>
-      </Link>}
+      {showView && (
+        <Link href={`/provider/${_id}`}>
+          <Button className="user-card_btn">View</Button>
+        </Link>
+      )}
+      <Link href={`/provider/${_id}`}>
+        <Button className="user-card_btn">Edit</Button>
+      </Link>
     </article>
   );
 }

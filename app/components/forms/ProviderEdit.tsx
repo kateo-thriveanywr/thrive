@@ -26,6 +26,7 @@ import { ProviderValidation } from "@/lib/validations/provider";
 import {
   amenities as allAmenities,
   conditions as allConditions,
+  services as allServices,
 } from "@/lib/constants/data";
 import { useToast } from "@/components/ui/use-toast";
 
@@ -74,6 +75,9 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
   const [providerConditions, setProviderConditions] = useState<any>(
     provider?.conditions.map((value) => createOption(value))
   );
+  const [providerServices, setProviderServices] = useState<any>(
+    provider?.services.map((value) => createOption(value))
+  );
 
   const form = useForm<z.infer<typeof ProviderValidation>>({
     resolver: zodResolver(ProviderValidation),
@@ -96,6 +100,7 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
   });
 
   const onSubmit = async (values: z.infer<typeof ProviderValidation>) => {
+    console.log("onSubmit");
     const blob = values.image as string;
 
     const hasImageChanged = isBase64Image(blob);
@@ -110,6 +115,8 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
     values.amenities = providerAmenities?.map((option) => option.label);
     // @ts-ignore
     values.conditions = providerConditions?.map((option) => option.label);
+    // @ts-ignore
+    values.services = providerServices?.map((option) => option.label);
 
     let newProvider = null;
     if (provider?._id) {
@@ -260,7 +267,7 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
           render={({ field }) => (
             <FormItem className="flex w-full flex-col gap-3">
               <FormLabel className="text-base-semibold text-light-2">
-                Conditions
+                Conditions Treated
               </FormLabel>
               <FormControl>
                 <CreatableSelect
@@ -277,6 +284,29 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
           )}
         />
 
+        <FormField
+          control={form.control}
+          name="services"
+          render={({ field }) => (
+            <FormItem className="flex w-full flex-col gap-3">
+              <FormLabel className="text-base-semibold text-light-2">
+                Services Provided
+              </FormLabel>
+              <FormControl>
+                <CreatableSelect
+                  className="dark-select-container"
+                  classNamePrefix="dark-select"
+                  instanceId={`react-select-services-19730126`}
+                  isMulti
+                  options={allServices}
+                  onChange={(newValue) => setProviderServices(newValue)}
+                  value={providerServices}
+                />
+              </FormControl>
+            </FormItem>
+          )}
+        />
+
         {[
           "address1",
           "address2",
@@ -284,7 +314,6 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
           "province",
           "postal",
           "keywords",
-          "about",
           "licenseInfo",
           "website",
         ].map((fieldName, i) => {
@@ -313,9 +342,26 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
           );
         })}
 
-        {/* <Button type="submit" className="bg-primary-500">
-          {btnTitle}
-        </Button> */}
+        <FormField
+          control={form.control}
+          name="about"
+          render={({ field }) => (
+            <FormItem className="flex w-full flex-col gap-3">
+              <FormLabel className="text-base-semibold text-light-2">
+                About
+              </FormLabel>
+              <FormControl>
+                <Textarea
+                  rows={10}
+                  className="account-form_input no-focus"
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
         <Button
           type="submit"
           size="lg"

@@ -39,6 +39,7 @@ export const createSubscription = async (
 export const updateSubscription = async (subscription: any): Promise<any> => {
   try {
     connectToDB();
+    console.log("subscription", subscription);
     const updatedSubscription = await Subscription.findOneAndUpdate(
       { stripeSubscriptionId: subscription.id },
       {
@@ -59,17 +60,12 @@ export const manageSubscription = async (
   subscription: any
 ): Promise<any> => {
   try {
-    console.log("manage subscription", subscription);
     const successUrl = `${process.env.PUBLIC_APP_URL}/provider/${providerId}`;
     if (subscription.stripeCustomerId) {
       const stripeSession = await stripe.billingPortal.sessions.create({
         customer: subscription.stripeCustomerId,
         return_url: successUrl,
       });
-      console.log(
-        "have sub and customer id, getting new session",
-        stripeSession
-      );
       return stripeSession.url;
     }
   } catch (error: any) {

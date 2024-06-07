@@ -50,7 +50,7 @@ async function ProviderPage({ params }: { params: { id: string } }) {
             height="400"
           />
         )}
-        <ProviderCard provider={provider} />
+        <ProviderCard provider={provider} showView={false} />
         <p className="mt-6 max-w-lg text-base-regular text-light-2">
           {provider.about}
         </p>

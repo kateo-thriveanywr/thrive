@@ -1,27 +1,37 @@
 "use client";
-
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { fetchUser, fetchAdminUser } from "@/lib/actions/user.actions";
+import {
+  fetchProviderByAuthUser,
+  fetchProviderByUser,
+} from "@/lib/actions/provider.actions";
 import {
   SignOutButton,
   SignedIn,
-  useAuth,
   SignInButton,
   SignedOut,
 } from "@clerk/nextjs";
-
 import { sidebarLinks } from "@/constants";
+import useUser from "@/hooks/useUser";
 
 const LeftSidebar = () => {
   const router = useRouter();
   const pathname = usePathname();
-  const { userId } = useAuth();
-
+  const { user, provider, admin } = useUser();
   const filteredLinks = sidebarLinks.filter((link) => {
-    if (link.route === "/profile" && !userId) {
+    if (link.route === "/profile" && !user?.id) {
       return false;
     }
+    if (link.route === "/provider" && !provider?._id) {
+      return false;
+    }
+    if (link.route === "/admin" && !admin) {
+      return false;
+    }
+
     return true;
   });
 
@@ -33,8 +43,10 @@ const LeftSidebar = () => {
             (pathname.includes(link.route) && link.route.length > 1) ||
             pathname === link.route;
 
-          if (link.route === "/profile") link.route = `${link.route}/${userId}`;
-
+          if (link.route === "/profile")
+            link.route = `${link.route}/${user?.id}`;
+          if (link.route === "/provider")
+            link.route = `${link.route}/${provider?._id}`;
           return (
             <Link
               href={link.route}

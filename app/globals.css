@@ -57,6 +57,14 @@
     @apply border-none bg-dark-3 text-base-regular text-light-4 outline-none !important;
   }
 
+  .searchbar_input:focus {
+    @apply border-none bg-dark-3 text-base-regular text-light-4 outline-none !important;
+  }
+
+  input {
+    color-scheme: dark;
+  }
+
   .topbar {
     @apply fixed top-0 z-30 flex w-full items-center justify-between bg-dark-2 px-6 py-3;
   }

@@ -5,7 +5,7 @@ export enum UserRole {
 }
 
 export interface AuthUser {
-  _id?: string;
+  _id: string;
   id: string;
   role: UserRole;
   fullName?: string;
@@ -16,21 +16,23 @@ export interface AuthUser {
 }
 
 export interface Provider {
-  _id?: string;
+  _id: string;
   providerName: string;
   address1: string;
-  address2: string;
+  address2?: string;
   city: string;
   province: string;
   postal: string;
   user: AuthUser;
   amenities: [];
   conditions: [];
+  services: [];
   keywords?: string;
   about?: string;
   licenseInfo?: string;
   backgroundCheck?: boolean;
   active?: boolean;
+  approved: boolean;
   website?: string;
   image?: string;
   imagePublicId?: string;

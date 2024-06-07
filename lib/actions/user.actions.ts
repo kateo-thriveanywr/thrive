@@ -27,6 +27,19 @@ export async function fetchUser(userId: string) {
   }
 }
 
+export async function fetchAdminUser(userId: string) {
+  try {
+    if (userId) {
+      // this could be undefined, and then get a user with id: undefined.
+      connectToDB();
+      const user = await User.findOne({ id: userId, role: "Admin" });
+      return JSON.parse(JSON.stringify(user));
+    }
+  } catch (error: any) {
+    throw new Error(`Failed to fetch user: ${error.message}`);
+  }
+}
+
 export const subscribeAsProvider = async (userId: string): Promise<any> => {
   try {
     // connectToDB();

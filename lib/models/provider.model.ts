@@ -13,6 +13,7 @@ const ProviderSchema = new Schema(
     licenseInfo: String,
     backgroundCheck: Boolean,
     active: Boolean,
+    approved: Boolean,
     website: String,
     image: String,
     imagePublicId: String,
@@ -29,6 +30,12 @@ const ProviderSchema = new Schema(
       },
     ],
     conditions: [
+      {
+        type: String,
+        ref: "Condition",
+      },
+    ],
+    services: [
       {
         type: String,
         ref: "Condition",
