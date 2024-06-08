@@ -52,10 +52,6 @@ export const conditions: readonly Option[] = [
     value: "add",
   },
   {
-    label: "Accupuncture",
-    value: "accupuncture",
-  },
-  {
     label: "ADHD",
     value: "adhd",
   },
@@ -120,36 +116,12 @@ export const conditions: readonly Option[] = [
     value: "edmr",
   },
   {
-    label: "Electric Stimulation",
-    value: "electric-stimulation",
-  },
-  {
-    label: "Electric Acupuncture",
-    value: "electric-acupuncture",
-  },
-  {
     label: "Energetic",
     value: "energetic",
   },
   {
-    label: "Energy Healing",
-    value: "energy-healing",
-  },
-  {
-    label: "Equipment Training (Durable Medical Equipment)",
-    value: "equipment-training-durable-medical-equipment",
-  },
-  {
-    label: "Family Counseling",
-    value: "family-counseling",
-  },
-  {
     label: "Fecal Incontinence",
     value: "fecal-incontinence",
-  },
-  {
-    label: "Gait Training",
-    value: "gait-training",
   },
   {
     label: "Hand pain",
@@ -160,28 +132,8 @@ export const conditions: readonly Option[] = [
     value: "headaches",
   },
   {
-    label: "Healing Touch",
-    value: "healing-touch",
-  },
-  {
-    label: "Health and Wellness",
-    value: "health-and-wellness",
-  },
-  {
-    label: "Health Coaching",
-    value: "health-coaching",
-  },
-  {
-    label: "Health Counseling",
-    value: "health-counseling",
-  },
-  {
     label: "Hip pain",
     value: "hip-pain",
-  },
-  {
-    label: "Hot Stone",
-    value: "hot-stone",
   },
   {
     label: "Infant Feeding Issues",
@@ -190,10 +142,6 @@ export const conditions: readonly Option[] = [
   {
     label: "Knee pain",
     value: "knee-pain",
-  },
-  {
-    label: "Laser Treatment",
-    value: "laser-treatment",
   },
   {
     label: "Leg pain",
@@ -411,28 +359,12 @@ export const services: readonly Option[] = [
     value: "deep-tissue",
   },
   {
-    label: "Depression",
-    value: "depression",
-  },
-  {
     label: "Diabetic Training",
     value: "diabetic-training",
   },
   {
     label: "Diet Development",
     value: "diet-development",
-  },
-  {
-    label: "Swallowing",
-    value: "swallowing",
-  },
-  {
-    label: "Dizziness",
-    value: "dizziness",
-  },
-  {
-    label: "Ear pain",
-    value: "ear-pain",
   },
   {
     label: "EDMR",
@@ -463,20 +395,8 @@ export const services: readonly Option[] = [
     value: "family-counseling",
   },
   {
-    label: "Fecal Incontinence",
-    value: "fecal-incontinence",
-  },
-  {
     label: "Gait Training",
     value: "gait-training",
-  },
-  {
-    label: "Hand pain",
-    value: "hand-pain",
-  },
-  {
-    label: "Headaches",
-    value: "headaches",
   },
   {
     label: "Healing Touch",
@@ -513,10 +433,6 @@ export const services: readonly Option[] = [
   {
     label: "Massage",
     value: "massage",
-  },
-  {
-    label: "Mid back pain",
-    value: "mid-back-pain",
   },
   {
     label: "Mindfulness Training",

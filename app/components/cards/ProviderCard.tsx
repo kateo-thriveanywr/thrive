@@ -23,6 +23,7 @@ function ProviderCard({ provider, showView = true }: Props) {
     postal,
     amenities,
     conditions,
+    services,
     licenseInfo,
     website,
     image,
@@ -99,6 +100,21 @@ function ProviderCard({ provider, showView = true }: Props) {
                 </TooltipTrigger>
                 <TooltipContent>
                   {conditions?.map((item: string, i: number) => (
+                    <p key={i}>{item}</p>
+                  ))}
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+            &nbsp;
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="outline">
+                    Services ({services.length})
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  {services?.map((item: string, i: number) => (
                     <p key={i}>{item}</p>
                   ))}
                 </TooltipContent>
