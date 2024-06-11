@@ -29,6 +29,7 @@ import {
   services as allServices,
 } from "@/lib/constants/data";
 import { useToast } from "@/components/ui/use-toast";
+import { getLocationFromPostal } from "@/lib/location";
 
 const MenuProps = {
   PaperProps: {
@@ -93,6 +94,8 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
       about: provider?.about || "",
       licenseInfo: provider?.licenseInfo || "",
       image: provider?.image || "",
+      lat: provider?.lat,
+      lon: provider?.lon,
       // backgroundCheck: provider?.backgroundCheck || false,
       // active: provider?.active || false,
       website: provider?.website || "",
@@ -111,6 +114,17 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
         values.image = imgRes[0].url;
       }
     }
+
+    const hasPostalChanged = true;
+    if (hasPostalChanged) {
+      const location = await getLocationFromPostal(values.postal);
+      if (location) {
+        console.log("lat", location.lat, "lon", location.lon);
+        values.lat = location.lat;
+        values.lon = location.lon;
+      }
+    }
+
     // @ts-ignore
     values.amenities = providerAmenities?.map((option) => option.label);
     // @ts-ignore
@@ -200,23 +214,28 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
             </FormItem>
           )}
         />
-
-        <FormField
-          control={form.control}
-          name="user"
-          render={({ field }) => (
-            <FormItem className="flex w-full flex-col gap-3">
-              <FormControl>
-                <Input
-                  type="hidden"
-                  className="account-form_input no-focus"
-                  {...field}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        {["user"].map((fieldName, i) => {
+          return (
+            <FormField
+              key={i}
+              control={form.control}
+              // @ts-ignore We need to make sure that the array above is one of the form values
+              name={fieldName}
+              render={({ field }) => (
+                <FormItem className="flex w-full flex-col gap-3">
+                  <FormControl>
+                    <Input
+                      type="hidden"
+                      className="account-form_input no-focus"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          );
+        })}
 
         <FormField
           control={form.control}

@@ -1,4 +1,4 @@
-import { Option } from "./types";
+import { Option, FAQ } from "./types";
 export const amenities: readonly Option[] = [
   {
     label: "Coffee",
@@ -505,6 +505,69 @@ export const services: readonly Option[] = [
   {
     label: "Young Living Products",
     value: "young-living-products",
+  },
+];
+
+export const education: readonly FAQ[] = [
+  {
+    slug: "insurance-deductible",
+    question: "What is an insurance deductible?",
+    answer:
+      "The amount you pay before your health insurance benefits will start to pay for your care. For example, if you have a $2,000.00 deductible, you will need to pay the first $2,000.00 of medical bills before your insurance will supplement your payment.",
+  },
+  {
+    slug: "co-payment",
+    question: "What is a co-payment?",
+    answer:
+      "A fixed amount you pay for a healthcare service after you have met your deductible. This can range from $20-$70 or more per visit, depending upon the insurance plan.",
+  },
+  {
+    slug: "out-of-pocket",
+    question: "What does “out of pocket” mean?",
+    answer:
+      "This refers to any cost that the insurance consumer must make-this can include deductibles, co-payments for visits or medications.",
+  },
+  {
+    slug: "out-of-network",
+    question: "What does “out of network” mean?",
+    answer:
+      "If a doctor or facility has no contract with your health plan, they're considered out-of-network and can charge you full price. It's usually much higher than the in-network discounted rate.",
+  },
+  {
+    slug: "superbill",
+    question: "What is a superbill? ",
+    answer:
+      "A superbill is a detailed, itemized receipt given to patients/clients by a healthcare provider when the provider cannot or does not submit out-of-network claims to a patient's payer. The therapist or client submits the superbill directly to the insurer, giving the insurer all the information they need to pay the claim.",
+  },
+  {
+    slug: "accept-superbill",
+    question: "Will all insurance companies accept a superbill?",
+    answer:
+      "No. It is important that you contact your health insurance directly to make inquiries about whether or not this is an acceptable practice for your health insurance. Medicare does not recognize any out of network providers, and will not reimburse through superbill submission. (SuperbillAssist Guide)",
+  },
+  {
+    slug: "superbill-reimbursement",
+    question: "How does superbill reimbursement work?",
+    answer:
+      "With a Superbill, however, you're paid by your insurance company as reimbursement for services you've already paid to the therapist or psychiatrist. You must submit your superbill to your insurance company in attempt to get reimbursed.",
+  },
+  {
+    slug: "clinicial-licensed",
+    question: "How do I know if my clinician is licensed?",
+    answer:
+      "Licensed healthcare practitioners should be registered with the state where they practice. This can often be found with a simple google search. The provider should also have their license posted somewhere visibly in their office.",
+  },
+  {
+    slug: "license-cert",
+    question: "What is the difference between a license and a certification?",
+    answer:
+      "A license is a limited time permission that a state government grants to a healthcare provider giving permission to practice their services in that state. It's given only after verifying that the individual meets certain standards and predetermined criteria such as education, examination and experience. A certification is a voluntary process by which a nongovernmental agency grants a time-limited recognition to an individual after verifying that he or she has met predetermined and standardized criteria. To become certified, an individual must meet eligibility requirements and pass an assessment. Sometimes a certification is referred to as a specialty.",
+  },
+  {
+    slug: "referral-specialty",
+    question: "Do I need a referral from my doctor to get specialty care?",
+    answer:
+      "This often depends on your health insurance policy. It is recommended that you contact your health insurance to ask if they require a referral. Also, some states allow direct access to providers without a referral, but this depends on the services and the state. Even if a state offers direct access to a service, your insurance may require a referral in order to reimburse you or the provider.",
   },
 ];
 

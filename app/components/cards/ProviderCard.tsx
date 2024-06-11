@@ -83,11 +83,13 @@ function ProviderCard({ provider, showView = true }: Props) {
                     Amenities ({amenities.length})
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent>
-                  {amenities?.map((item: string, i: number) => (
-                    <p key={i}>{item}</p>
-                  ))}
-                </TooltipContent>
+                {amenities.length && (
+                  <TooltipContent>
+                    {amenities?.map((item: string, i: number) => (
+                      <p key={i}>{item}</p>
+                    ))}
+                  </TooltipContent>
+                )}
               </Tooltip>
             </TooltipProvider>
             &nbsp;
@@ -98,11 +100,13 @@ function ProviderCard({ provider, showView = true }: Props) {
                     Conditions ({conditions.length})
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent>
-                  {conditions?.map((item: string, i: number) => (
-                    <p key={i}>{item}</p>
-                  ))}
-                </TooltipContent>
+                {conditions.length > 0 && (
+                  <TooltipContent>
+                    {conditions?.map((item: string, i: number) => (
+                      <p key={i}>{item}</p>
+                    ))}
+                  </TooltipContent>
+                )}
               </Tooltip>
             </TooltipProvider>
             &nbsp;
@@ -113,11 +117,13 @@ function ProviderCard({ provider, showView = true }: Props) {
                     Services ({services.length})
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent>
-                  {services?.map((item: string, i: number) => (
-                    <p key={i}>{item}</p>
-                  ))}
-                </TooltipContent>
+                {services.length > 0 && (
+                  <TooltipContent>
+                    {services?.map((item: string, i: number) => (
+                      <p key={i}>{item}</p>
+                    ))}
+                  </TooltipContent>
+                )}
               </Tooltip>
             </TooltipProvider>
           </p>

@@ -22,17 +22,14 @@ import { useToast } from "@/components/ui/use-toast";
 
 import { useUploadThing } from "@/lib/uploadthing";
 import { isBase64Image } from "@/lib/utils";
+import { AuthUser } from "@/lib/constants/types";
 
 import { UserValidation } from "@/lib/validations/user";
 import { updateUser } from "@/lib/actions/user.actions";
+import { getLocationFromPostal } from "@/lib/location";
 
 interface Props {
-  user: {
-    id: string;
-    fullName: string;
-    bio: string;
-    image: string;
-  };
+  user: AuthUser;
   btnTitle: string;
 }
 
@@ -47,9 +44,10 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
   const form = useForm<z.infer<typeof UserValidation>>({
     resolver: zodResolver(UserValidation),
     defaultValues: {
-      image: user?.image ? user.image : "",
-      fullName: user?.fullName ? user.fullName : "",
-      bio: user?.bio ? user.bio : "",
+      image: user?.image || "",
+      fullName: user?.fullName || "",
+      bio: user?.bio || "",
+      postal: user?.postal || "",
     },
   });
 
@@ -65,11 +63,17 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
       }
     }
 
-    const updatedUser = await updateUser(user.id, {
-      fullName: values.fullName,
-      bio: values.bio,
-      image: values.image,
-    });
+    const hasPostalChanged = true;
+    if (hasPostalChanged) {
+      const location = await getLocationFromPostal(values.postal);
+      if (location) {
+        console.log("lat", location.lat, "lon", location.lon);
+        values.lat = location.lat;
+        values.lon = location.lon;
+      }
+    }
+
+    const updatedUser = await updateUser(user.id, values);
 
     toast({
       title: "Success.",
@@ -153,6 +157,26 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
             <FormItem className="flex w-full flex-col gap-3">
               <FormLabel className="text-base-semibold text-light-2">
                 Name
+              </FormLabel>
+              <FormControl>
+                <Input
+                  type="text"
+                  className="account-form_input no-focus"
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="postal"
+          render={({ field }) => (
+            <FormItem className="flex w-full flex-col gap-3">
+              <FormLabel className="text-base-semibold text-light-2">
+                Zip Code
               </FormLabel>
               <FormControl>
                 <Input

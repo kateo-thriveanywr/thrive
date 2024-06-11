@@ -8,6 +8,8 @@ const ProviderSchema = new Schema(
     city: String,
     province: String,
     postal: String,
+    lat: Number,
+    lon: Number,
     keywords: String,
     about: String,
     licenseInfo: String,

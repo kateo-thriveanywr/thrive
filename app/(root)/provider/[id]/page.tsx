@@ -14,6 +14,7 @@ import { getSubscription } from "@/lib/actions/subscription.actions";
 import { Button } from "@/app/components/ui/button";
 import ProviderCard from "@/app/components/cards/ProviderCard";
 import ManageSubscription from "@/app/components/shared/ManageSubscription";
+import { getDistanceFromProvider } from "@/lib/location";
 
 async function ProviderPage({ params }: { params: { id: string } }) {
   // const [loading, setLoading] = useState(false);
@@ -86,6 +87,14 @@ async function ProviderPage({ params }: { params: { id: string } }) {
         //   Edit
         // </Button>
       )}
+      <p className="text-light-2 max-sm:hidden py-4">
+        {getDistanceFromProvider(
+          provider.lat,
+          provider.lon,
+          userInfo.lat,
+          userInfo.lon
+        )}
+      </p>
     </section>
   );
 }

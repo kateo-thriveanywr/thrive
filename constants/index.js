@@ -24,6 +24,11 @@ export const sidebarLinks = [
     route: "/admin",
     label: "Admin",
   },
+  {
+    imgURL: "/assets/search.svg",
+    route: "/education",
+    label: "Education",
+  },
 ];
 
 export const profileTabs = [

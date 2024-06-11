@@ -9,17 +9,19 @@ export const ProviderValidation = z.object({
     .max(30, { message: "Maximum 30 characters." }),
   // user: z.instanceof(),
   address1: z.string(),
-  address2: z.string(),
+  address2: z.string().optional(),
   city: z.string(),
   province: z.string(),
   postal: z.string(),
-  keywords: z.string(),
+  lat: z.number().optional(),
+  lon: z.number().optional(),
+  keywords: z.string().optional(),
   about: z
     .string()
     .min(3, { message: "Minimum 3 characters." })
     .max(1000, { message: "Maximum 1000 characters." }),
-  licenseInfo: z.string(),
-  website: z.string(),
+  licenseInfo: z.string().optional(),
+  website: z.string().optional(),
   amenities: z.array(z.string()).optional(),
   conditions: z.array(z.string()).optional(),
   services: z.array(z.string()).optional(),

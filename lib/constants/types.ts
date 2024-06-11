@@ -10,9 +10,14 @@ export interface AuthUser {
   role: UserRole;
   fullName?: string;
   email?: string;
-  createdAt: Date;
+  postal: string;
   bio?: string;
+  image: string;
   website?: string;
+  lat?: number;
+  lon?: number;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 export interface Provider {
@@ -23,6 +28,8 @@ export interface Provider {
   city: string;
   province: string;
   postal: string;
+  lat?: number;
+  lon?: number;
   user: AuthUser;
   amenities: [];
   conditions: [];
@@ -45,4 +52,10 @@ export interface Provider {
 export interface Option {
   readonly value: string;
   readonly label: string;
+}
+
+export interface FAQ {
+  readonly slug: string;
+  readonly question: string;
+  readonly answer: string;
 }
