@@ -315,8 +315,8 @@ export const conditions: readonly Option[] = [
 
 export const services: readonly Option[] = [
   {
-    label: "Accupuncture",
-    value: "accupuncture",
+    label: "Acupuncture",
+    value: "acupuncture",
   },
   {
     label: "Addiction Counseling",
@@ -552,7 +552,7 @@ export const education: readonly FAQ[] = [
       "With a Superbill, however, you're paid by your insurance company as reimbursement for services you've already paid to the therapist or psychiatrist. You must submit your superbill to your insurance company in attempt to get reimbursed.",
   },
   {
-    slug: "clinicial-licensed",
+    slug: "clinical-licensed",
     question: "How do I know if my clinician is licensed?",
     answer:
       "Licensed healthcare practitioners should be registered with the state where they practice. This can often be found with a simple google search. The provider should also have their license posted somewhere visibly in their office.",
