@@ -34,6 +34,7 @@ export interface Provider {
   amenities: [];
   conditions: [];
   services: [];
+  insurance: [];
   keywords?: string;
   about?: string;
   licenseInfo?: string;
