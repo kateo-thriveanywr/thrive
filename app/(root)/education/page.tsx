@@ -2,6 +2,12 @@ import { currentUser } from "@clerk/nextjs";
 import { redirect } from "next/navigation";
 import { education } from "@/lib/constants/data";
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/app/components/ui/accordion";
+import {
   Card,
   CardContent,
   CardHeader,
@@ -20,7 +26,20 @@ async function Education() {
           Figuring out your healthcare insurance can be complicated, so let us
           help you. Here are some FAQs to get you started.
         </p>
-        {education.map((faq) => (
+
+        <Accordion type="single" collapsible className="w-full">
+          {education.map((faq) => (
+            <AccordionItem key={faq.slug} value={faq.slug}>
+              <AccordionTrigger className="text-light-2">
+                {faq.question}
+              </AccordionTrigger>
+              <AccordionContent className="text-light-2">
+                {faq.answer}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+        {/* {education.map((faq) => (
           <Card key={faq.slug}>
             <CardHeader>
               <CardTitle className="text-light-2">{faq.question}</CardTitle>
@@ -29,7 +48,7 @@ async function Education() {
               <p className="text-light-2">{faq.answer}</p>
             </CardContent>
           </Card>
-        ))}
+        ))} */}
       </section>
     </>
   );
