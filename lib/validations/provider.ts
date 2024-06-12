@@ -25,4 +25,5 @@ export const ProviderValidation = z.object({
   amenities: z.array(z.string()).optional(),
   conditions: z.array(z.string()).optional(),
   services: z.array(z.string()).optional(),
+  insurance: z.array(z.string()).optional(),
 });

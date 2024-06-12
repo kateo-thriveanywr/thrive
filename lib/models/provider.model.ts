@@ -40,7 +40,13 @@ const ProviderSchema = new Schema(
     services: [
       {
         type: String,
-        ref: "Condition",
+        ref: "Service",
+      },
+    ],
+    insurance: [
+      {
+        type: String,
+        ref: "Insurance",
       },
     ],
   },

@@ -571,6 +571,34 @@ export const education: readonly FAQ[] = [
   },
 ];
 
+export const insurance: readonly Option[] = [
+  { label: "United Health", value: "united-health" },
+  { label: "Kaiser Foundation", value: "kaiser" },
+  { label: "Anthem Inc", value: "anthem" },
+  { label: "Centene Corporation", value: "centene" },
+  { label: "Humana", value: "humana" },
+  { label: "CVS", value: "cvs" },
+  { label: "Health Care Service Corporation (HCSC)", value: "hcsc" },
+  { label: "CIGNA", value: "cigna" },
+  { label: "Molina Healthcare", value: "molina" },
+  { label: "Independence Health Group", value: "independence-health" },
+  { label: "Guidewell Mutual Holding", value: "guidewell-mutual" },
+  { label: "California Physicians Service", value: "california-physicians" },
+  { label: "Highmark Group", value: "highmark" },
+  { label: "Blue Cross Blue Shield", value: "blue-cross-blue-shield" },
+  { label: "Caresource", value: "caresource" },
+  { label: "UPMC Health System", value: "upmc" },
+  { label: "Health Net of California", value: "health-net-california" },
+  { label: "Carefirst Inc.", value: "carefirst" },
+  { label: "Metropolitan", value: "metropolitan" },
+  {
+    label: "Local Initiative Health Authority",
+    value: "local-initiative-health",
+  },
+  { label: "United Healthcare", value: "united-healthcare" },
+  { label: "Tricare", value: "tricare" },
+];
+
 export enum ErrorCodes {
   Bad_Request = 400,
   Un_Authorized = 401,

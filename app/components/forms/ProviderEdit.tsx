@@ -27,6 +27,7 @@ import {
   amenities as allAmenities,
   conditions as allConditions,
   services as allServices,
+  insurance as allInsurance,
 } from "@/lib/constants/data";
 import { useToast } from "@/components/ui/use-toast";
 import { getLocationFromPostal } from "@/lib/location";
@@ -78,6 +79,9 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
   );
   const [providerServices, setProviderServices] = useState<any>(
     provider?.services.map((value) => createOption(value))
+  );
+  const [providerInsurance, setProviderInsurance] = useState<any>(
+    provider?.insurance.map((value) => createOption(value))
   );
 
   const form = useForm<z.infer<typeof ProviderValidation>>({
@@ -131,6 +135,8 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
     values.conditions = providerConditions?.map((option) => option.label);
     // @ts-ignore
     values.services = providerServices?.map((option) => option.label);
+    // @ts-ignore
+    values.insurance = providerInsurance?.map((option) => option.label);
 
     let newProvider = null;
     if (provider?._id) {
@@ -320,6 +326,29 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
                   options={allServices}
                   onChange={(newValue) => setProviderServices(newValue)}
                   value={providerServices}
+                />
+              </FormControl>
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="insurance"
+          render={({ field }) => (
+            <FormItem className="flex w-full flex-col gap-3">
+              <FormLabel className="text-base-semibold text-light-2">
+                Insurance Accepted
+              </FormLabel>
+              <FormControl>
+                <CreatableSelect
+                  className="dark-select-container"
+                  classNamePrefix="dark-select"
+                  instanceId={`react-select-insurance-19730126`}
+                  isMulti
+                  options={allInsurance}
+                  onChange={(newValue) => setProviderInsurance(newValue)}
+                  value={providerInsurance}
                 />
               </FormControl>
             </FormItem>
