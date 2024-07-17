@@ -6,7 +6,7 @@ import { Tooltip } from "@/components/ui/tooltip";
 import { TooltipTrigger } from "@/components/ui/tooltip";
 import { TooltipContent } from "@/components/ui/tooltip";
 import { CommunityIcon, PlusIcon } from "@/components/ui/icons";
-
+import { SignedIn, SignedOut } from "@clerk/nextjs";
 interface Props {
   provider: any;
   showView?: boolean;
@@ -30,6 +30,8 @@ function ProviderCard({ provider, showView = true }: Props) {
     image,
     backgroundCheck,
   } = provider;
+
+  const rating = "Hidden";
 
   return (
     <article className="user-card">
@@ -71,11 +73,17 @@ function ProviderCard({ provider, showView = true }: Props) {
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>
-                  This Provider has completed a Background Check
+                  This Provider has completed a Background Check on Dec 10,
+                  2023.
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
           )}
+          <p className="text-small-medium text-gray-1">
+            Rating:
+            <SignedIn>4/5</SignedIn>
+            <SignedOut>Must Be logged in to see.</SignedOut>
+          </p>
           <p>
             <TooltipProvider>
               <Tooltip>

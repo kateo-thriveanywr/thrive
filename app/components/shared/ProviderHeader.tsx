@@ -24,7 +24,6 @@ function ProviderHeader({ authUserId, provider }: Props) {
     about,
     image,
     coverImage,
-    backgroundCheck,
   } = provider;
   return (
     <div className="flex w-full flex-col justify-start">

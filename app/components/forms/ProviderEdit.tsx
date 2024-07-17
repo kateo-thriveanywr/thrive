@@ -100,8 +100,6 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
       image: provider?.image || "",
       lat: provider?.lat,
       lon: provider?.lon,
-      // backgroundCheck: provider?.backgroundCheck || false,
-      // active: provider?.active || false,
       website: provider?.website || "",
     },
   });

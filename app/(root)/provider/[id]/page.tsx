@@ -77,6 +77,14 @@ async function ProviderPage({ params }: { params: { id: string } }) {
               subscription={subscription}
             />
           )}
+          <p className="text-light-2 max-sm:hidden py-4">
+            {getDistanceFromProvider(
+              provider.lat,
+              provider.lon,
+              userInfo.lat,
+              userInfo.lon
+            )}
+          </p>
         </>
         // <Button
         //   className="user-card_btn"
@@ -87,14 +95,6 @@ async function ProviderPage({ params }: { params: { id: string } }) {
         //   Edit
         // </Button>
       )}
-      <p className="text-light-2 max-sm:hidden py-4">
-        {getDistanceFromProvider(
-          provider.lat,
-          provider.lon,
-          userInfo.lat,
-          userInfo.lon
-        )}
-      </p>
     </section>
   );
 }
