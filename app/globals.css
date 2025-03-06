@@ -85,6 +85,13 @@
     border-bottom: 1px solid rgba(255, 255, 255, .08);
   }
 
+  .menubar-nav {
+    display: flex;
+    li {
+      @apply px-8 text-body-bold;
+    }
+  }
+
   .bottombar {
     @apply fixed bottom-0 z-10 w-full rounded-t-3xl bg-glassmorphism p-4 backdrop-blur-lg xs:px-7 md:hidden;
   }

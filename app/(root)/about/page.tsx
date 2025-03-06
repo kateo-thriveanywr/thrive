@@ -5,7 +5,7 @@ async function About() {
 
       <section className="mt-9 flex flex-col gap-10">
         <p className="text-left">
-          We'll put all of our about information and links in here.
+          We&apos;ll put all of our about information and links in here.
         </p>
       </section>
 
@@ -16,7 +16,7 @@ async function About() {
 
       <section className="mt-9 flex flex-col gap-10">
         <p className="text-left">
-          We'll put all of our legal docs and links in here.
+          We&apos;ll put all of our legal docs and links in here.
         </p>
       </section>
 
@@ -26,7 +26,7 @@ async function About() {
 
       <section className="mt-9 flex flex-col gap-10">
         <p className="text-left">
-          We'll put all of our contact info here.
+          We&apos;ll put all of our contact info here.
         </p>
       </section>
     </>
