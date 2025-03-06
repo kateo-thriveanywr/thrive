@@ -21,7 +21,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { DropdownMenuCheckboxItem } from "../ui/dropdown-menu";
 import useUser from "@/hooks/useUser";
-
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowRightFromBracket } from "@fortawesome/free-solid-svg-icons";
 
 function Topbar() {
   const router = useRouter();
@@ -55,7 +56,10 @@ function Topbar() {
           </SignedIn>
           <SignedOut>
             <SignInButton>
-              Login
+              <button className="login_btn ms-2 ms-xl-0">
+                <FontAwesomeIcon icon={faArrowRightFromBracket} />
+                <span className="ms-2 d-none d-sm-inline-block">Login / Signup</span>
+              </button>
             </SignInButton>
           </SignedOut>
           <OrganizationSwitcher

@@ -217,4 +217,7 @@ module.exports = {
     },
   },
   plugins: [require("tailwindcss-animate")],
+  watchOptions: {
+    ignored: /node_modules/,
+  },
 };
