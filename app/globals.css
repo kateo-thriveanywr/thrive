@@ -73,7 +73,7 @@
     @apply relative top-0 z-30 flex w-full items-center justify-between bg-light-1 px-6 py-3;
   }
 
-  .menubar {
+  .menubar-remove {
     @apply relative z-30 flex w-full items-center justify-between bg-light-1 px-6 py-3;
     ul {
       display: flex;
