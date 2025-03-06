@@ -9,6 +9,8 @@ export default authMiddleware({
     "/api/webhook/stripe",
     "/",
     "/search",
+    "/education",
+    "/about",
     "/provider/:id",
     "/api/cookie",
   ],

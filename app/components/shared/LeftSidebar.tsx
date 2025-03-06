@@ -60,7 +60,7 @@ const LeftSidebar = () => {
                 height={24}
               />
 
-              <p className="text-light-1 max-lg:hidden">{link.label}</p>
+              <p className="max-lg:hidden">{link.label}</p>
             </Link>
           );
         })}
@@ -77,7 +77,7 @@ const LeftSidebar = () => {
                 height={24}
               />
 
-              <p className="text-light-2 max-lg:hidden">Logout</p>
+              <p className="max-lg:hidden">Logout</p>
             </div>
           </SignOutButton>
         </SignedIn>
@@ -90,7 +90,7 @@ const LeftSidebar = () => {
                 width={24}
                 height={24}
               />
-              <p className="text-light-2 max-lg:hidden">Login</p>
+              <p className="max-lg:hidden">Login</p>
             </div>
           </SignInButton>
         </SignedOut>

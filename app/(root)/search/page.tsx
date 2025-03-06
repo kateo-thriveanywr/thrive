@@ -19,18 +19,13 @@ async function Page({
     <section>
       <h1 className="head-text mb-10">Search</h1>
 
-      <Searchbar routeType="search" placeholder="Search for Providers" />
+      <Searchbar routeType="search" placeholder="Search for Providers" searchString={searchParams.q} resultCount={result.providers.length} />
 
       <div className="mt-4 flex flex-col gap-9">
         {searchParams.q && result.providers.length === 0 ? (
           <p className="no-result">No Result for {`"${searchParams.q}"`}</p>
         ) : (
           <>
-            {searchParams.q && (
-              <h3 className="text-heading4-medium text-light-1">
-                Results: {result.providers.length}
-              </h3>
-            )}
             {result.providers.map((provider) => (
               <ProviderCard key={provider.id} provider={provider} />
             ))}

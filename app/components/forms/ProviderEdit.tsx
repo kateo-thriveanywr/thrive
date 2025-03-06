@@ -206,7 +206,7 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
                   />
                 )}
               </FormLabel>
-              <FormControl className="flex-1 text-base-semibold text-gray-200">
+              <FormControl className="flex-1 text-base-semibold">
                 <Input
                   type="file"
                   accept="image/*"
@@ -246,7 +246,7 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
           name="providerName"
           render={({ field }) => (
             <FormItem className="flex w-full flex-col gap-3">
-              <FormLabel className="text-base-semibold text-light-2">
+              <FormLabel className="text-base-semibold">
                 Provider Name
               </FormLabel>
               <FormControl>
@@ -266,13 +266,13 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
           name="amenities"
           render={({ field }) => (
             <FormItem className="flex w-full flex-col gap-3">
-              <FormLabel className="text-base-semibold text-light-2">
+              <FormLabel className="text-base-semibold">
                 Amenities
               </FormLabel>
               <FormControl>
                 <CreatableSelect
-                  className="dark-select-container"
-                  classNamePrefix="dark-select"
+                  // className="dark-select-container"
+                  // classNamePrefix="dark-select"
                   instanceId={`react-select-amenities-19730126`}
                   isMulti
                   options={allAmenities}
@@ -289,13 +289,13 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
           name="conditions"
           render={({ field }) => (
             <FormItem className="flex w-full flex-col gap-3">
-              <FormLabel className="text-base-semibold text-light-2">
+              <FormLabel className="text-base-semibold">
                 Conditions Treated
               </FormLabel>
               <FormControl>
                 <CreatableSelect
-                  className="dark-select-container"
-                  classNamePrefix="dark-select"
+                  // className="dark-select-container"
+                  // classNamePrefix="dark-select"
                   instanceId={`react-select-conditions-19730126`}
                   isMulti
                   options={allConditions}
@@ -312,13 +312,13 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
           name="services"
           render={({ field }) => (
             <FormItem className="flex w-full flex-col gap-3">
-              <FormLabel className="text-base-semibold text-light-2">
+              <FormLabel className="text-base-semibold">
                 Services Provided
               </FormLabel>
               <FormControl>
                 <CreatableSelect
-                  className="dark-select-container"
-                  classNamePrefix="dark-select"
+                  // className="dark-select-container"
+                  // classNamePrefix="dark-select"
                   instanceId={`react-select-services-19730126`}
                   isMulti
                   options={allServices}
@@ -335,13 +335,13 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
           name="insurance"
           render={({ field }) => (
             <FormItem className="flex w-full flex-col gap-3">
-              <FormLabel className="text-base-semibold text-light-2">
+              <FormLabel className="text-base-semibold">
                 Insurance Accepted
               </FormLabel>
               <FormControl>
                 <CreatableSelect
-                  className="dark-select-container"
-                  classNamePrefix="dark-select"
+                  // className="dark-select-container"
+                  // classNamePrefix="dark-select"
                   instanceId={`react-select-insurance-19730126`}
                   isMulti
                   options={allInsurance}
@@ -371,7 +371,7 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
               name={fieldName}
               render={({ field }) => (
                 <FormItem className="flex w-full flex-col gap-3">
-                  <FormLabel className="text-base-semibold text-light-2">
+                  <FormLabel className="text-base-semibold">
                     {fieldName}
                   </FormLabel>
                   <FormControl>
@@ -393,7 +393,7 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
           name="about"
           render={({ field }) => (
             <FormItem className="flex w-full flex-col gap-3">
-              <FormLabel className="text-base-semibold text-light-2">
+              <FormLabel className="text-base-semibold">
                 About
               </FormLabel>
               <FormControl>

@@ -137,7 +137,7 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
                   />
                 )}
               </FormLabel>
-              <FormControl className="flex-1 text-base-semibold text-gray-200">
+              <FormControl className="flex-1 text-base-semibold">
                 <Input
                   type="file"
                   accept="image/*"
@@ -155,7 +155,7 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
           name="fullName"
           render={({ field }) => (
             <FormItem className="flex w-full flex-col gap-3">
-              <FormLabel className="text-base-semibold text-light-2">
+              <FormLabel className="text-base-semibold">
                 Name
               </FormLabel>
               <FormControl>
@@ -175,7 +175,7 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
           name="postal"
           render={({ field }) => (
             <FormItem className="flex w-full flex-col gap-3">
-              <FormLabel className="text-base-semibold text-light-2">
+              <FormLabel className="text-base-semibold">
                 Zip Code
               </FormLabel>
               <FormControl>
@@ -195,7 +195,7 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
           name="bio"
           render={({ field }) => (
             <FormItem className="flex w-full flex-col gap-3">
-              <FormLabel className="text-base-semibold text-light-2">
+              <FormLabel className="text-base-semibold">
                 Bio
               </FormLabel>
               <FormControl>

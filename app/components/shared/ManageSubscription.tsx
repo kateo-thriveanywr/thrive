@@ -27,7 +27,7 @@ const ManageSubscription = ({ providerId, subscription }: Props) => {
 
   return (
     <>
-      <p className="mt-6 max-w-lg text-base-regular text-light-2">
+      <p className="mt-6 max-w-lg text-base-regular">
         Subscription Ends: {subscription.stripeCurrentPeriodEnd}
       </p>
       <Button disabled={loading} color="primary" onClick={handleUpdateClick}>

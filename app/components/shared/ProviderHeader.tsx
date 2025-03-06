@@ -66,7 +66,7 @@ function ProviderHeader({ authUserId, provider }: Props) {
                 height={16}
               />
 
-              <p className="text-light-2 max-sm:hidden">Edit</p>
+              <p className="max-sm:hidden">Edit</p>
             </div>
           </Link>
         )}

@@ -29,11 +29,11 @@ export const sidebarLinks = [
     route: "/education",
     label: "Education",
   },
-  {
-    imgURL: "/assets/search.svg",
-    route: "/legal",
-    label: "Legal",
-  },
+  // {
+  //   imgURL: "/assets/search.svg",
+  //   route: "/legal",
+  //   label: "Legal",
+  // },
 ];
 
 export const profileTabs = [

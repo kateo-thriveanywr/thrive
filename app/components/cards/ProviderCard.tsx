@@ -36,19 +36,17 @@ function ProviderCard({ provider, showView = true }: Props) {
   return (
     <article className="user-card">
       <div className="user-card_avatar">
-        <div className="relative h-12 w-12">
-          {image && (
+          {image && (<div className='relative h-20 w-20 object-cover'>
             <Image
               src={image}
               alt={`${providerName}_logo`}
               fill
-              className="rounded-full object-cover"
+              className="rounded-full object-cover shadow-2xl"
             />
-          )}
-        </div>
+          </div>)}
 
         <div className="flex-1 text-ellipsis">
-          <h4 className="text-base-semibold text-light-1">{providerName}</h4>
+          <h4 className="text-base-semibold text-dark-1">{providerName}</h4>
           <p className="text-small-medium text-gray-1">{address1}</p>
           {address2 && (
             <p className="text-small-medium text-gray-1">{address2}</p>
@@ -161,9 +159,9 @@ function ProviderCard({ provider, showView = true }: Props) {
           <Button className="user-card_btn">View</Button>
         </Link>
       )}
-      <Link href={`/provider/${_id}`}>
+      {/* <Link href={`/provider/${_id}`}>
         <Button className="user-card_btn">Edit</Button>
-      </Link>
+      </Link> */}
     </article>
   );
 }

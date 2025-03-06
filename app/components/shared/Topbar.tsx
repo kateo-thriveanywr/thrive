@@ -1,45 +1,83 @@
+"use client";
 import { metadata } from "@/app/(root)/layout";
-import { OrganizationSwitcher, SignedIn, SignOutButton } from "@clerk/nextjs";
+import {
+  OrganizationSwitcher,
+  SignOutButton,
+  SignedIn,
+  SignInButton,
+  SignedOut,
+} from "@clerk/nextjs";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { dark } from "@clerk/themes";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { DropdownMenuCheckboxItem } from "../ui/dropdown-menu";
+import useUser from "@/hooks/useUser";
+
 
 function Topbar() {
-  return (
-    <nav className="topbar">
-      <Link href="/" className="flex items-center gap-4">
-        <Image src="/logo.png" alt="logo" width={28} height={28} />
-        <p className="text-heading3-bold text-light-1 max-xs:hidden">
-          {`${metadata.title}`}
-        </p>
-      </Link>
+  const router = useRouter();
+  const { user, provider, admin } = useUser();
 
-      <div className="flex items-center gap-1">
-        <div className="block md:hidden">
+  return (
+    <>
+      <nav className="topbar px-12">
+        <Link href="/" className="flex items-center gap-4">
+          <Image src="/thrive-logo.png" alt="logo" width={92} height={40} />
+        </Link>
+
+        <div className="flex items-center gap-1">
           <SignedIn>
-            <SignOutButton>
-              <div className="flex cursor-pointer">
-                <Image
-                  src="/assets/logout.svg"
-                  alt="logout"
-                  width={24}
-                  height={24}
-                />
-              </div>
-            </SignOutButton>
+            <DropdownMenu>
+              <DropdownMenuTrigger>My Account</DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem onClick={() => router.push(`/account/${user?.id}`)}>Account Information</DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={() => router.push(`/profile/${user?.id}`)}>Profile</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => router.push(`/provider/${provider?._id}`)}>Provider</DropdownMenuItem>
+                {admin && <><DropdownMenuSeparator /><DropdownMenuItem onClick={() => router.push(`/admin`)}>Admin</DropdownMenuItem></>}
+                <DropdownMenuSeparator />
+                <DropdownMenuLabel>
+                  <SignOutButton signOutCallback={() => router.push("/")}>
+                    Logout
+                  </SignOutButton>
+                </DropdownMenuLabel>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </SignedIn>
+          <SignedOut>
+            <SignInButton>
+              Login
+            </SignInButton>
+          </SignedOut>
+          <OrganizationSwitcher
+            appearance={{
+              elements: {
+                organizationSwitcherTrigger: "py-2 px-4",
+              },
+            }}
+          />
         </div>
 
-        <OrganizationSwitcher
-          appearance={{
-            baseTheme: dark,
-            elements: {
-              organizationSwitcherTrigger: "py-2 px-4",
-            },
-          }}
-        />
-      </div>
-    </nav>
+      </nav>
+      <nav className="menubar">
+        <ul className="menubar-nav">
+          <li className="nav-item"><a className="nav-link active" style={{ paddingLeft: 0 }} href="/">Home</a></li>
+          <li className="nav-item"><a className="nav-link" href="/search">Directory</a></li>
+          <li className="nav-item"><a className="nav-link" href="/education">Education</a></li>
+          <li className="nav-item"><a className="nav-link" href="/about">About Us</a></li>
+          <li className="nav-item"><a className="nav-link" href="/about#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </>
   );
 }
 

@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Quicksand } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { dark } from "@clerk/themes";
 
@@ -11,7 +11,7 @@ import Bottombar from "@/components/shared/Bottombar";
 // import RightSidebar from "@/components/shared/RightSidebar";
 import Topbar from "@/components/shared/Topbar";
 
-const inter = Inter({ subsets: ["latin"] });
+const quick = Quicksand({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Thrive",
@@ -24,19 +24,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <ClerkProvider
-      appearance={{
-        baseTheme: dark,
-      }}
-    >
+    <ClerkProvider>
       <html lang="en">
-        <body className={inter.className}>
+        <body className={quick.className}>
           <Topbar />
 
           <main className="flex flex-row">
-            <LeftSidebar />
             <section className="main-container">
-              <div className="w-full max-w-4xl">{children}</div>
+              <div className="w-full max-w-5xl">{children}</div>
             </section>
             {/* @ts-ignore */}
             {/* <RightSidebar /> */}

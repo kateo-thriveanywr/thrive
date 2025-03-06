@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  darkMode: ["class"],
+  darkMode: 'false',
   content: [
     "./pages/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
@@ -173,9 +173,10 @@ module.exports = {
     },
     extend: {
       colors: {
-        "primary-500": "#877EFF",
-        "secondary-500": "#FFB620",
-        blue: "#0095F6",
+        "primary-500": "#299fff",
+        "secondary-500": "#FFB620", //#15ace8
+        "blue": "#0095F6",
+        "blue-2": "#2885fe",
         "logout-btn": "#FF5A5A",
         "navbar-menu": "rgba(16, 16, 18, 0.6)",
         "dark-1": "#000000",
@@ -189,6 +190,7 @@ module.exports = {
         "light-4": "#5C5C7B",
         "light-5": "#4C4C4C",
         "gray-1": "#697C89",
+        "gray-2": "#CCCCCC",
         glassmorphism: "rgba(16, 16, 18, 0.60)",
       },
       boxShadow: {
