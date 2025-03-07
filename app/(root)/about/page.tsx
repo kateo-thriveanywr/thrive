@@ -1,7 +1,7 @@
 async function About() {
   return (
     <>
-      <h1 className="head-text text-left">About Us</h1>
+      <h1 className="head-text text-left"><span className="curve-underline relative">About Us</span></h1>
 
       <section className="mt-9 flex flex-col gap-10">
         <p className="text-left">
@@ -12,7 +12,7 @@ async function About() {
 
       <hr className="py-6"></hr>
 
-      <h1 className="head-text text-left">Legal</h1>
+      <h1 className="head-text text-left"><span className="curve-underline relative">Legal</span></h1>
 
       <section className="mt-9 flex flex-col gap-10">
         <p className="text-left">
@@ -22,7 +22,7 @@ async function About() {
 
       <hr className="py-6"></hr>
 
-      <h1 className="head-text text-left">Contact</h1>
+      <h1 className="head-text text-left"><span className="curve-underline relative">Contact</span></h1>
 
       <section className="mt-9 flex flex-col gap-10">
         <p className="text-left">
