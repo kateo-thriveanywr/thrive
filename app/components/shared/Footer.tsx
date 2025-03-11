@@ -16,12 +16,10 @@ export default function Footer() {
                 </div>
                 <div className="col-sm-6 col-md-6 col-lg-auto col-xl-2 py-3 py-md-5 d-none d-md-block">
                     <ul className="list-unstyled">
-                        <li className="mb-2"><a href="/about-us" className="link d-block">About Thrive</a></li>
-                        <li className="mb-2"><a href="#" className="link d-block">Careers</a></li>
-                        <li className="mb-2"><a href="#" className="link d-block">Explore</a></li>
-                        <li className="mb-2"><a href="/blog" className="link d-block">Blog</a></li>
-                        <li className="mb-2"><a href="#" className="link d-block">Investor Relations</a></li>
-                        <li className="mb-2"><a href="#" className="link d-block">Responsible Recycling</a></li>
+                        <li className="mb-2"><a href="/about" className="link d-block">About Us</a></li>
+                        <li className="mb-2"><a href="/education" className="link d-block">Education</a></li>
+                        <li className="mb-2"><a href="/search" className="link d-block">Directory</a></li>
+                        <li className="mb-2"><a href="/about#contact" className="link d-block">Contact</a></li>
                     </ul>
                 </div>
 
