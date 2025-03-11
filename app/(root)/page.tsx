@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import HeroHeader from "../components/shared/HeroHeader";
 import Searchbar from "../components/shared/Searchbar";
 import PricingFeature from "../components/shared/PricingFeature";
+import SignupSteps from "../components/shared/SignupSteps";
 // import ThreadCard from "../components/cards/ThreadCard";
 // import Pagination from "../components/shared/Pagination";
 
@@ -29,6 +30,7 @@ async function Home({
     <>
       <HeroHeader />
       <PricingFeature />
+      <SignupSteps />
       {/* <Searchbar routeType="search" placeholder="Search for Providers" searchString={searchParams.q} resultCount={0} /> */}
 
       {/* <HowItWorks />
