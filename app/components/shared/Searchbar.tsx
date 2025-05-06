@@ -38,16 +38,16 @@ function Searchbar({ routeType, placeholder, searchString, resultCount }: Props)
     }
   };
 
-  // query after 0.3s of no input
+  // query after 0.5s of no input
   useEffect(() => {
     const delayDebounceFn = setTimeout(() => {
-      if (search) {
+      if (search && search.length > 2) {
         router.push(`/${routeType}?q=` + search);
         incrementSearchCountCookie();
       } else {
         router.push(`/${routeType}`);
       }
-    }, 300);
+    }, 500);
 
     return () => clearTimeout(delayDebounceFn);
   }, [search, routeType]);

@@ -3,15 +3,13 @@ import { faEnvelope, faPhone } from "@fortawesome/free-solid-svg-icons";
 // import { FaFacebook, FaTwitter, FaInstagram } from "react-icons/fa";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-
 export default function Footer() {
     return (
         <footer className="bg-gray-900 text-white py-6">
             <div className="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
                 <div className="col-md-6 col-lg-4 col-xl-4 px-5 px-md-5 text-center text-md-start">
                     <p>Thrive Anywhere, Inc.<br />6b Glen Ed Professional Drive<br />Glen Carbon, IL 62034</p>
-                    <a className="email-link d-block fw-semibold mb-1" href="#"><FontAwesomeIcon icon={faPhone} className="me-2" /><span>(123) 456-7890</span></a>
-                    <a className="email-link d-block fw-semibold" href="#"><FontAwesomeIcon icon={faEnvelope} className="me-2" /><span>support@thrive-anywhere.com</span></a>
+                    <a className="email-link d-block fw-semibold" href="#">support@thrive-anywhere.com</a>
                     <p className="text-sm">&copy; {new Date().getFullYear()} Thrive. All rights reserved.</p>
                 </div>
                 <div className="col-sm-6 col-md-6 col-lg-auto col-xl-2 py-3 py-md-5 d-none d-md-block">
