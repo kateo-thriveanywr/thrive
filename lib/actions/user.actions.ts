@@ -77,7 +77,7 @@ export const subscribeAsProvider = async (userId: string): Promise<any> => {
           price_data: {
             currency: "USD",
             product_data: {
-              name: "Thrive",
+              name: "Thrive Anywhere",
               description: "Thrive Provider Subscription",
             },
             unit_amount: 649,

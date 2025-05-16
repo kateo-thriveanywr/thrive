@@ -11,6 +11,8 @@ export default authMiddleware({
     "/search",
     "/education",
     "/about",
+    "/podcast",
+    "/provider",
     "/provider/:id",
     "/api/cookie",
   ],
