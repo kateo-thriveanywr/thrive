@@ -32,8 +32,7 @@ export const POST = async (request: Request, response: Response) => {
     "svix-timestamp": header.get("svix-timestamp"),
     "svix-signature": header.get("svix-signature"),
   };
-  // Activate Webhook in the Clerk Dashboard.
-  // After adding the endpoint, you'll see the secret on the right side.
+
   const wh = new Webhook(process.env.NEXT_CLERK_WEBHOOK_SECRET || "");
   console.log('web hook clerk', wh);
 
@@ -73,7 +72,7 @@ export const POST = async (request: Request, response: Response) => {
     } catch (err) {
       console.log(err);
       return NextResponse.json(
-        { message: "Internal Server Error" },
+        { message: "Internal Server Error - Line 75" + err },
         { status: 500 }
       );
     }
