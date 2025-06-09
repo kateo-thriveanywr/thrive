@@ -15,8 +15,8 @@ const inter = Inter({ subsets: ["latin"] });
 const quick = Quicksand({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Thrive",
-  description: "Thrive Description",
+  title: "Thrive Anywhere",
+  description: "Thrive Anywhere",
 };
 
 export default function RootLayout({
