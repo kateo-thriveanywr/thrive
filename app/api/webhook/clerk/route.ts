@@ -57,6 +57,7 @@ export const POST = async (request: Request, response: Response) => {
       fullName: first_name + " " + last_name,
       email: email_addresses[0].email_address,
     };
+    console.log('User', user);
     try {
       const newUser = await createUser(user);
 
