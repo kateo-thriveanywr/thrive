@@ -23,6 +23,7 @@ type Event = {
 };
 
 export const POST = async (request: Request, response: Response) => {
+  console.log('clerk webhook post');
   const payload = await request.json();
   const header = headers();
 
@@ -48,7 +49,7 @@ export const POST = async (request: Request, response: Response) => {
   }
 
   const eventType: EventType = evnt?.type!;
-
+  console.log('eventType', eventType);
   if (eventType === "user.created") {
     const { id, first_name, last_name, email_addresses } = evnt?.data ?? {};
     const user = {
@@ -78,7 +79,7 @@ export const POST = async (request: Request, response: Response) => {
   }
 
   if (eventType === "user.updated") {
-    const { id, first_name, last_name } = evt.data;
+    const { id, first_name, last_name } = evnt.data;
 
     const user = {
       fullName: first_name + " " + last_name,
@@ -90,7 +91,7 @@ export const POST = async (request: Request, response: Response) => {
   }
 
   if (eventType === "user.deleted") {
-    const { id } = evt.data;
+    const { id } = evnt.data;
 
     const deletedUser = await deleteUser(id!);
 

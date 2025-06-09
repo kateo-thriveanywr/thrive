@@ -7,6 +7,7 @@ import Provider from "../models/provider.model";
 import { fetchUser } from "./user.actions";
 
 export const fetchProvider = async (providerId: string) => {
+  console.log('provider actions - fetchProvider');
   try {
     const provider = await Provider.findOne({ _id: providerId });
     if (provider) return JSON.parse(JSON.stringify(provider));
@@ -16,6 +17,7 @@ export const fetchProvider = async (providerId: string) => {
 };
 
 export const fetchProviderByUser = async (userId: string) => {
+  console.log('provider actions - fetchProvidersByUser');
   try {
     const provider = await Provider.findOne({ user: userId });
     if (provider) return JSON.parse(JSON.stringify(provider));
@@ -25,8 +27,10 @@ export const fetchProviderByUser = async (userId: string) => {
 };
 
 export const fetchProviderByAuthUser = async (userId: string) => {
+  console.log('provider actions - fetchProvidersByAuthUser');
   try {
     const user = await fetchUser(userId);
+    if (!user) return;
     const provider = await Provider.findOne({ user: user._id });
     if (provider) return JSON.parse(JSON.stringify(provider));
   } catch (error) {
@@ -45,6 +49,7 @@ export async function fetchProviders({
   pageSize?: number;
   sortBy?: SortOrder;
 }) {
+  console.log('provider actions - fetchProviders');
   if (!searchString) {
     return { providers: [], isNext: false };
   }
@@ -94,6 +99,8 @@ export async function fetchProvidersNeedingApproval({
   pageSize?: number;
   sortBy?: SortOrder;
 }) {
+  console.log('provider actions - fetchProvidersNeedingApproval');
+
   try {
     connectToDB();
     const skipAmount = (pageNumber - 1) * pageSize;
@@ -118,6 +125,7 @@ export async function fetchProvidersNeedingApproval({
 }
 
 export const createProvider = async (fieldsToUpdate: any): Promise<any> => {
+  console.log('provider actions - createProvider');
   try {
     connectToDB();
     const provider = await Provider.create({
@@ -135,6 +143,7 @@ export const updateProvider = async (
   id: string,
   fieldsToUpdate: any
 ): Promise<any> => {
+  console.log('provider actions - updateProvider');
   try {
     connectToDB();
     const provider = await Provider.findOneAndUpdate(
