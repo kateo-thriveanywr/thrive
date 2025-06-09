@@ -7,6 +7,7 @@ export default authMiddleware({
   publicRoutes: [
     "/api/webhook/clerk",
     "/api/webhook/stripe",
+    "/api/cookie",
     "/",
     "/search",
     "/education",
@@ -14,7 +15,6 @@ export default authMiddleware({
     "/podcast",
     "/provider",
     "/provider/:id",
-    "/api/cookie",
   ],
 
   // An array of routes to be ignored by the authentication middleware.

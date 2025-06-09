@@ -35,6 +35,7 @@ export const POST = async (request: Request, response: Response) => {
   // Activate Webhook in the Clerk Dashboard.
   // After adding the endpoint, you'll see the secret on the right side.
   const wh = new Webhook(process.env.NEXT_CLERK_WEBHOOK_SECRET || "");
+  console.log('web hook clerk', wh);
 
   let evnt: Event | null = null;
 
