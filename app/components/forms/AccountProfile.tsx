@@ -73,13 +73,13 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
       }
     }
 
-    const updatedUser = await updateUser(user.id, values);
+    const updatedUser = await updateUser(user._id, values);
 
     toast({
       title: "Success.",
       description: "Your changes have been made.",
     });
-    router.push(`/profile/${user.id}`);
+    router.push(`/profile/${user._id}`);
     router.refresh();
   };
 
