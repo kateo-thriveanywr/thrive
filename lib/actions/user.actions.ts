@@ -138,11 +138,11 @@ export const createUser = async (
   fullName: string,
   email: string
 ): Promise<any> => {
-  console.log('Create User - clerkId', clerkId);
+  console.log('Create User - clerkId', clerkId, fullName, email);
   connectToDB();
   const user = await User.create({
     // id: clerkId,
-    clerkId,
+    clerkId: clerkId,
     role: "Regular",
     fullName,
     email,
