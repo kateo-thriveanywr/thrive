@@ -44,6 +44,7 @@ const UserSchema = new Schema(
       default: false,
     },
     isProvider: { type: Boolean, default: false },
+    clerkId: { type: String, required: true },
   },
   {
     timestamps: true,

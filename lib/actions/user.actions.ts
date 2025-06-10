@@ -5,9 +5,9 @@ import User from "../models/user.model";
 import { getSubscription } from "./subscription.actions";
 import { stripe } from "../utils";
 
-export const getAuthUser = async (id: string): Promise<any> => {
+export const getAuthUser = async (_id: string): Promise<any> => {
   const user = await User.findOneAndUpdate(
-    { _id: id },
+    { _id: _id },
     { isOnline: true }
   ).select("-password");
 
@@ -19,7 +19,7 @@ export async function fetchUser(userId: string) {
     if (userId) {
       // this could be undefined, and then get a user with id: undefined.
       connectToDB();
-      const user = await User.findOne({ id: userId });
+      const user = await User.findOne({ _id: userId });
       return JSON.parse(JSON.stringify(user));
     }
   } catch (error: any) {
@@ -27,12 +27,12 @@ export async function fetchUser(userId: string) {
   }
 }
 
-export async function fetchAdminUser(userId: string) {
+export async function fetchAdminUser(_id: string) {
   try {
-    if (userId) {
+    if (_id) {
       // this could be undefined, and then get a user with id: undefined.
       connectToDB();
-      const user = await User.findOne({ id: userId, role: "Admin" });
+      const user = await User.findOne({ _id: _id, role: "Admin" });
       return JSON.parse(JSON.stringify(user));
     }
   } catch (error: any) {
@@ -141,7 +141,7 @@ export const createUser = async (
   console.log('Create User - clerkId', clerkId);
   connectToDB();
   const user = await User.create({
-    id: clerkId,
+    // id: clerkId,
     clerkId,
     role: "Regular",
     fullName,
@@ -149,37 +149,6 @@ export const createUser = async (
   });
   return JSON.parse(JSON.stringify(user));
 };
-
-// export const getUsers = async (
-//   offset: number,
-//   limit: number,
-//   authUserId?: string,
-//   emailVerified?: boolean,
-//   hideBannedUsers?: boolean,
-//   searchQuery?: string
-// ): Promise<any> => {
-//   const query = { _id: { $ne: authUserId } };
-//   if (emailVerified) {
-//     query.emailVerified = emailVerified;
-//   }
-//   if (hideBannedUsers) {
-//     query.banned = { $ne: true };
-//   }
-//   if (searchQuery) {
-//     query["$or"] = [
-//       { username: new RegExp(searchQuery, "i") },
-//       { fullName: new RegExp(searchQuery, "i") },
-//       { email: new RegExp(searchQuery, "i") },
-//     ];
-//   }
-
-//   const users = User.find(query)
-//     .select("-password")
-//     .skip(offset)
-//     .limit(limit)
-//     .sort({ createdAt: "desc" });
-//   return users;
-// };
 
 export const countUsers = async (): Promise<any> => {
   const total = await User.countDocuments({});
@@ -210,7 +179,7 @@ export const updateUser = async (
 ): Promise<any> => {
   connectToDB();
   const user = await User.findOneAndUpdate(
-    { id: id },
+    { _id: id },
     { ...fieldsToUpdate },
     { new: true, onboarded: true }
   );
