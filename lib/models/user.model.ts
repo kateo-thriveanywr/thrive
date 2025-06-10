@@ -1,7 +1,7 @@
-import mongoose, { Document, Schema } from "mongoose";
+import mongoose, { Document, ObjectId, Schema } from "mongoose";
 import { UserRole } from "../constants/types";
 
-const UserSchema = new Schema(
+const UserSchema = new Schema<IUser>(
   {
     _id: { type: Schema.Types.ObjectId, required: true },
     userId: { type: Schema.Types.ObjectId, required: true },
@@ -52,21 +52,26 @@ const UserSchema = new Schema(
   }
 );
 
-// export interface IUser extends Document {
-//   role: string;
-//   fullName: string;
-//   email: string;
-//   emailVerified: boolean;
-//   banned: boolean;
-//   resetPasswordToken: string;
-//   image: string;
-//   imagePublicId: string;
-//   bio: string;
-//   website: string;
-//   coverImage: string;
-//   coverImagePublicId: string;
-//   isOnline: boolean;
-//   isProvider: boolean;
-// }
+export interface IUser extends Document {
+  userId: ObjectId;
+  clerkId: string;
+  role: string;
+  fullName: string;
+  email: string;
+  emailVerified: boolean;
+  banned: boolean;
+  resetPasswordToken: string;
+  image: string;
+  imagePublicId: string;
+  postal: string;
+  bio: string;
+  lat: Number;
+  lon: Number;
+  website: string;
+  coverImage: string;
+  coverImagePublicId: string;
+  isOnline: boolean;
+  isProvider: boolean;
+}
 
 export default mongoose.models?.User || mongoose.model("User", UserSchema);
