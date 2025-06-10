@@ -135,6 +135,7 @@ export const updateUserResetPasswordToken = async (
 
 export const createUser = async (
   user: { clerkId: string; fullName: string; email: string; }): Promise<any> => {
+  console.log("Create User");
   connectToDB();
   const userCreated = await User.create({
     clerkId: user.clerkId,
