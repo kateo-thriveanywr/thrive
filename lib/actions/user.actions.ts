@@ -19,7 +19,11 @@ export async function fetchUser(userId: string) {
     if (userId) {
       // this could be undefined, and then get a user with id: undefined.
       connectToDB();
-      const user = await User.findOne({ clerkId: userId });
+      let lookupField = "_id";
+      if (userId.substring(0, 5) === 'user_') {
+        lookupField = "clerkId";
+      }
+      const user = await User.findOne({ $lookupField: userId });
       return JSON.parse(JSON.stringify(user));
     }
   } catch (error: any) {
