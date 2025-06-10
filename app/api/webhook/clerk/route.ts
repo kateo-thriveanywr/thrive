@@ -64,9 +64,9 @@ export const POST = async (request: Request, response: Response) => {
       }
 
       return NextResponse.json({ message: "OK", user: newUser });
-    } catch (err) {
+    } catch (error: any) {
       return NextResponse.json(
-        { message: "Internal Server Error" },
+        { message: `Internal Server Error: Failed to create or update user meta. ${error.message}` },
         { status: 500 }
       );
     }
