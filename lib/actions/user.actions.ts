@@ -19,7 +19,7 @@ export async function fetchUser(userId: string) {
     if (userId) {
       // this could be undefined, and then get a user with id: undefined.
       connectToDB();
-      const user = await User.findOne({ _id: userId });
+      const user = await User.findOne({ clerkId: userId });
       return JSON.parse(JSON.stringify(user));
     }
   } catch (error: any) {
@@ -36,7 +36,7 @@ export async function fetchAdminUser(_id: string) {
       return JSON.parse(JSON.stringify(user));
     }
   } catch (error: any) {
-    throw new Error(`Failed to fetch user: ${error.message}`);
+    throw new Error(`Failed to fetch admin user: ${error.message}`);
   }
 }
 
