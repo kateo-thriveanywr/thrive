@@ -137,7 +137,7 @@ export const createUser = async (
   user: { clerkId: string; fullName: string; email: string; }): Promise<any> => {
   const newUserId = mongoose.Types.ObjectId;
 
-  console.log("Create User");
+  console.log("Create User", newUserId);
   connectToDB();
   const userCreated = await User.create({
     _id: newUserId,
@@ -147,7 +147,8 @@ export const createUser = async (
     fullName: user.fullName,
     email: user.email,
   });
-  return JSON.parse(JSON.stringify(user));
+  console.log("After Create", userCreated);
+  return JSON.parse(JSON.stringify(userCreated));
 };
 
 export const countUsers = async (): Promise<any> => {
