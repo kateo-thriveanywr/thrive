@@ -7,9 +7,8 @@
 // It's a good practice to verify webhooks. Above article shows why we should do it
 import { Webhook, WebhookRequiredHeaders } from "svix";
 import { headers } from "next/headers";
-
 import { IncomingHttpHeaders } from "http";
-
+import { clerkClient } from '@clerk/nextjs/server'
 import { NextResponse } from "next/server";
 import { createUser, updateUser, deleteUser } from "@/lib/actions/user.actions";
 // Resource: https://clerk.com/docs/integration/webhooks#supported-events
