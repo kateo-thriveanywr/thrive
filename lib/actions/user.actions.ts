@@ -135,20 +135,23 @@ export const updateUserResetPasswordToken = async (
 
 export const createUser = async (
   user: { clerkId: string; fullName: string; email: string; }): Promise<any> => {
-  const newUserId = mongoose.Types.ObjectId;
-
+  const newUserId = new mongoose.Types.ObjectId();
   console.log("Create User", newUserId);
   connectToDB();
-  const userCreated = await User.create({
-    _id: newUserId,
-    userId: newUserId,
-    clerkId: user.clerkId,
-    role: "Regular",
-    fullName: user.fullName,
-    email: user.email,
-  });
-  console.log("After Create", userCreated);
-  return JSON.parse(JSON.stringify(userCreated));
+  try {
+    const userCreated = await User.create({
+      _id: newUserId,
+      userId: newUserId,
+      clerkId: user.clerkId,
+      role: "Regular",
+      fullName: user.fullName,
+      email: user.email,
+    });
+    console.log("After Create", userCreated);
+    return JSON.parse(JSON.stringify(userCreated));
+  } catch (error: any) {
+    throw new Error(`Failed to create user: ${error.message}`);
+  }
 };
 
 export const countUsers = async (): Promise<any> => {
