@@ -105,7 +105,6 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
   });
 
   const onSubmit = async (values: z.infer<typeof ProviderValidation>) => {
-    console.log("onSubmit");
     const blob = values.image as string;
 
     const hasImageChanged = isBase64Image(blob);
@@ -121,7 +120,6 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
     if (hasPostalChanged) {
       const location = await getLocationFromPostal(values.postal);
       if (location) {
-        console.log("lat", location.lat, "lon", location.lon);
         values.lat = location.lat;
         values.lon = location.lon;
       }

@@ -23,7 +23,6 @@ type Event = {
 };
 
 export const POST = async (request: Request, response: Response) => {
-  console.log('clerk webhook post');
   const payload = await request.json();
   const header = headers();
 
@@ -34,8 +33,6 @@ export const POST = async (request: Request, response: Response) => {
   };
 
   const wh = new Webhook(process.env.NEXT_CLERK_WEBHOOK_SECRET || "");
-  console.log('web hook clerk', wh);
-
   let evnt: Event | null = null;
 
   try {
@@ -44,7 +41,6 @@ export const POST = async (request: Request, response: Response) => {
       heads as IncomingHttpHeaders & WebhookRequiredHeaders
     ) as Event;
   } catch (err) {
-    console.log(err, payload);
     return NextResponse.json({ message: err }, { status: 400 });
   }
 
@@ -69,9 +65,8 @@ export const POST = async (request: Request, response: Response) => {
 
       return NextResponse.json({ message: "OK", user: newUser });
     } catch (err) {
-      console.log(err);
       return NextResponse.json(
-        { message: "Internal Server Error - Line 75" + err },
+        { message: "Internal Server Error" },
         { status: 500 }
       );
     }

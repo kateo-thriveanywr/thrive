@@ -36,8 +36,6 @@ async function ProviderPage({ params }: { params: { id: string } }) {
     );
   }
 
-  // console.log(subscription);
-
   return (
     <section>
       <Seo title={provider.name} image={provider.image} />

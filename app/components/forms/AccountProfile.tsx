@@ -67,7 +67,6 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
     if (hasPostalChanged) {
       const location = await getLocationFromPostal(values.postal);
       if (location) {
-        console.log("lat", location.lat, "lon", location.lon);
         values.lat = location.lat;
         values.lon = location.lon;
       }
