@@ -14,12 +14,10 @@ const useUser = () => {
   const [user, setUser] = useState<AuthUser>();
   const [admin, setAdmin] = useState<boolean>(false);
   const [provider, setProvider] = useState<Provider>();
-  console.log('userId in useUser', userId);
   useEffect(() => {
     if (!userId) return;
     const getUser = async (userId: string) => {
       const user = await fetchUser(userId);
-      console.log('user and id', user, userId);
       if (!user) return;
       setUser(user);
       setAdmin(user.role === "Admin" || user.role === "Super Admin");

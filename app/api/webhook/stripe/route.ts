@@ -31,14 +31,12 @@ export const POST = async (req: Request) => {
   }
 
   const session = event.data.object as Stripe.Checkout.Session;
-  console.log("event type", event.type);
   if (event.type === "checkout.session.completed") {
     const subscription = await stripe.subscriptions.retrieve(
       session.subscription as string
     );
 
     if (!session?.metadata?.userId) {
-      console.log(`Webhook Error: UserId is required`);
       return NextResponse.json({
         error: `Stripe Webhook Error: User id is required`,
         status: 400,
