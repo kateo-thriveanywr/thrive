@@ -49,7 +49,6 @@ export const POST = async (request: Request, response: Response) => {
   }
 
   const eventType: EventType = evnt?.type!;
-  console.log('eventType', eventType);
   if (eventType === "user.created") {
     const { id, first_name, last_name, email_addresses } = evnt?.data ?? {};
     const user = {
@@ -57,7 +56,6 @@ export const POST = async (request: Request, response: Response) => {
       fullName: first_name + " " + last_name,
       email: email_addresses[0].email_address,
     };
-    console.log('User', user);
     try {
       const newUser = await createUser(user);
 
