@@ -22,7 +22,7 @@ const LeftSidebar = () => {
   const pathname = usePathname();
   const { user, provider, admin } = useUser();
   const filteredLinks = sidebarLinks.filter((link) => {
-    if (link.route === "/profile" && !user?.id) {
+    if (link.route === "/profile" && !user?._id) {
       return false;
     }
     if (link.route === "/provider" && !provider?._id) {
