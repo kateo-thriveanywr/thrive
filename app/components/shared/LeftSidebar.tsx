@@ -44,7 +44,7 @@ const LeftSidebar = () => {
             pathname === link.route;
 
           if (link.route === "/profile")
-            link.route = `${link.route}/${user?.id}`;
+            link.route = `${link.route}/${user?._id}`;
           if (link.route === "/provider")
             link.route = `${link.route}/${provider?._id}`;
           return (
