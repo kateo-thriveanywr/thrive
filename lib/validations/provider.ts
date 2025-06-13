@@ -2,7 +2,7 @@ import * as z from "zod";
 
 export const ProviderValidation = z.object({
   user: z.string().optional(),
-  image: z.string().url().optional(),
+  image: z.string().optional(),
   providerName: z
     .string()
     .min(3, { message: "Minimum 3 characters." })

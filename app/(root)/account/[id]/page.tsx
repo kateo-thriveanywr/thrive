@@ -12,8 +12,8 @@ import { getSubscription } from "@/lib/actions/subscription.actions";
 
 async function AccountPage({ params }: { params: { id: string } }) {
     // Check if the user is currently logged in
-    const user = await currentUser();
-    if (!user) return null;
+    const clerkUser = await currentUser();
+    if (!clerkUser) return null;
     // Get the user info for the id in the url
     const userInfo = await fetchUser(params.id);
     if (!userInfo)
@@ -33,7 +33,7 @@ async function AccountPage({ params }: { params: { id: string } }) {
         <>
             <div className="flex">
                 <h1 className="head-text text-left">Profile</h1>
-                <Link href={`/profile/${user.id}/edit`}>
+                <Link href={`/profile/${userInfo._id}/edit`}>
                     <div className="flex cursor-pointer gap-3 rounded-lg px-4 py-2">
                         <Image
                             src="/assets/edit.svg"
@@ -45,11 +45,11 @@ async function AccountPage({ params }: { params: { id: string } }) {
                     </div>
                 </Link>            </div>
             <section>
-                <ProfileHeader authUserId={user.id} profile={userInfo} />
+                <ProfileHeader authUserId={userInfo.clerkId} profile={userInfo} />
 
                 <div className="mt-9">
-                    {userInfo.id === user.id && !userInfo.isProvider && (
-                        <Link href={`/provider/sign-up/${user.id}`}>
+                    {userInfo.clerkId === clerkUser.id && !userInfo.isProvider && (
+                        <Link href={`/provider/sign-up/${userInfo.clerkId}`}>
                             <div className="flex cursor-pointer gap-3 rounded-lg px-4 py-2">
                                 <Image
                                     src="/assets/edit.svg"
@@ -62,7 +62,7 @@ async function AccountPage({ params }: { params: { id: string } }) {
                         </Link>
                     )}
 
-                    {userInfo.id === user.id && userInfo.isProvider && !provider && (
+                    {userInfo.clerkId === clerkUser.id && userInfo.isProvider && !provider && (
                         <Link href="/provider/create">
                             <div className="flex cursor-pointer gap-3 rounded-lg px-4 py-2">
                                 <Image
@@ -79,7 +79,7 @@ async function AccountPage({ params }: { params: { id: string } }) {
                 </div>
             </section>
 
-            {userInfo.id === user.id && userInfo.isProvider && provider && (
+            {userInfo.clerkId === clerkUser.id && userInfo.isProvider && provider && (
                 <>
                     <div className="flex">
                         <h1 className="head-text text-left">Provider</h1>
@@ -134,7 +134,12 @@ async function AccountPage({ params }: { params: { id: string } }) {
                     </section>
                 </>
             )}
-
+            {userInfo.clerkId === clerkUser.id && !userInfo.isProvider && 
+                <h3>You are not signed up as a provider</h3>
+            }
+            <h4>DEBUG:({userInfo.clerkId} === {clerkUser.id})</h4>
+            <h4>::{JSON.stringify(userInfo)}</h4>
+            <h4>::{JSON.stringify(clerkUser)}</h4>
         </>
     );
 }

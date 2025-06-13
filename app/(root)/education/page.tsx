@@ -1,5 +1,3 @@
-import { currentUser } from "@clerk/nextjs";
-import { redirect } from "next/navigation";
 import { education } from "@/lib/constants/data";
 import {
   Accordion,
@@ -7,24 +5,14 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/app/components/ui/accordion";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/app/components/ui/card";
 
 async function Education() {
-  const user = await currentUser();
-
   return (
     <>
       <h1 className="head-text">You have <span className="curve-underline relative">questions</span>, we have answers.</h1>
       <p className="fs-17">Find the answers for the most frequently asked questions below</p>
 
       <section className="mt-9 flex flex-col gap-10">
-
-
         <Accordion type="single" collapsible className="w-full">
           {education.map((faq) => (
             <AccordionItem key={faq.slug} value={faq.slug}>
@@ -37,16 +25,6 @@ async function Education() {
             </AccordionItem>
           ))}
         </Accordion>
-        {/* {education.map((faq) => (
-          <Card key={faq.slug}>
-            <CardHeader>
-              <CardTitle>{faq.question}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p>{faq.answer}</p>
-            </CardContent>
-          </Card>
-        ))} */}
       </section>
     </>
   );

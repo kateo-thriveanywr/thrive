@@ -18,12 +18,11 @@ import { getDistanceFromProvider } from "@/lib/location";
 
 async function ProviderPage({ params }: { params: { id: string } }) {
   // const [loading, setLoading] = useState(false);
-  const user = await currentUser();
-  // if (!user) return null;
+  const clerkUser = await currentUser();
   let userInfo = null;
   let subscription = null;
-  if (user) {
-    userInfo = await fetchUser(user?.id);
+  if (clerkUser) {
+    userInfo = await fetchUser(clerkUser?.id);
     subscription = await getSubscription(userInfo.id);
   }
 

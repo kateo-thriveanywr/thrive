@@ -42,14 +42,14 @@ const ProviderSignUp = ({ params }: Props) => {
   return (
     <Card className="w-[350px]">
       <CardHeader>
-        <CardTitle className="text-light-2">Sign Up as a Provider</CardTitle>
-        <CardDescription className="text-light-2">
+        <CardTitle className="text-dark-1">Sign Up as a Provider</CardTitle>
+        <CardDescription className="text-gray-1">
           It&apos;s easy to sign up and advertise your services to reach new
           clients.
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-light-2">
+        <p className="text-gray-1">
           The monthly fee is only $6. Put some more good selling points here.
         </p>
         {/* <form>

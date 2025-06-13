@@ -3,6 +3,7 @@ import Pagination from "@/components/shared/Pagination";
 
 import { fetchProviders } from "@/lib/actions/provider.actions";
 import ProviderCard from "@/app/components/cards/ProviderCard";
+import { Provider } from "@/lib/constants/types";
 
 async function Page({
   searchParams,
@@ -19,15 +20,15 @@ async function Page({
     <section>
       <h1 className="head-text mb-10">Search</h1>
 
-      <Searchbar routeType="search" placeholder="Search for Providers" searchString={searchParams.q} resultCount={result.providers.length} />
+      <Searchbar routeType="search" placeholder="Search for Providers" searchParam={searchParams.q} resultCount={result.providers.length} />
 
       <div className="mt-4 flex flex-col gap-9">
         {searchParams.q && result.providers.length === 0 ? (
           <p className="no-result">No Result for {`"${searchParams.q}"`}</p>
         ) : (
           <>
-            {result.providers.map((provider) => (
-              <ProviderCard key={provider.id} provider={provider} />
+            {result.providers.map((provider: Provider) => (
+              <ProviderCard key={provider._id} provider={provider} />
             ))}
           </>
         )}

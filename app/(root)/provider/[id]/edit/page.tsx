@@ -4,9 +4,9 @@ import { fetchUser } from "@/lib/actions/user.actions";
 import { fetchProvider } from "@/lib/actions/provider.actions";
 
 const EditProvider = async ({ params }: { params: { id: string } }) => {
-  const user = await currentUser();
-  if (!user) return null;
-  const userInfo = await fetchUser(user.id);
+  const clerkUser = await currentUser();
+  if (!clerkUser) return null;
+  const userInfo = await fetchUser(clerkUser.id);
   if (!userInfo)
     return (
       <section>

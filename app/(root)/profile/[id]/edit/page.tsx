@@ -5,8 +5,8 @@ import { fetchUser } from "@/lib/actions/user.actions";
 import AccountProfile from "@/components/forms/AccountProfile";
 
 async function Page({ params }: { params: { id: string } }) {
-  const user = await currentUser();
-  if (!user) return null;
+  const clerkUser = await currentUser();
+  if (!clerkUser) return null;
   const userInfo = await fetchUser(params.id);
   if (!userInfo) return <section><h1>No User Found.</h1></section>;
 

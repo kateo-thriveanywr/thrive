@@ -90,7 +90,7 @@ function ProviderCard({ provider, showView = true }: Props) {
                     Amenities ({amenities.length})
                   </Button>
                 </TooltipTrigger>
-                {amenities.length && (
+                {amenities.length > 0 && (
                   <TooltipContent>
                     {amenities?.map((item: string, i: number) => (
                       <p key={i}>{item}</p>

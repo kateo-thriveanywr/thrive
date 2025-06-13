@@ -46,12 +46,13 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
     defaultValues: {
       image: user?.image || "",
       fullName: user?.fullName || "",
-      bio: user?.bio || "",
-      postal: user?.postal || "",
+      bio: user?.bio || "this is my bio",
+      postal: user?.postal || "80440",
     },
   });
 
   const onSubmit = async (values: z.infer<typeof UserValidation>) => {
+    console.log(`Profile on Submit`);
     const blob = values.image;
 
     const hasImageChanged = isBase64Image(blob);
@@ -78,7 +79,7 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
       title: "Success.",
       description: "Your changes have been made.",
     });
-    router.push(`/profile/${user._id}`);
+    router.push(`/account/${user._id}`);
     router.refresh();
   };
 

@@ -15,7 +15,6 @@ const useUser = () => {
   const [admin, setAdmin] = useState<boolean>(false);
   const [provider, setProvider] = useState<Provider>();
   useEffect(() => {
-    console.log(`Use User Effect userId:${userId}`);
     if (!userId) return;
     const getUser = async (userId: string) => {
       const user = await fetchUser(userId);

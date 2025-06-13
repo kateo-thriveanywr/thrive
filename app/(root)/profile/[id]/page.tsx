@@ -11,8 +11,8 @@ import ProfileHeader from "@/components/shared/ProfileHeader";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 async function Page({ params }: { params: { id: string } }) {
-  const user = await currentUser();
-  if (!user) return null;
+  const clerkUser = await currentUser();
+  if (!clerkUser) return null;
   const userInfo = await fetchUser(params.id);
   if (!userInfo)
     return (
@@ -29,11 +29,11 @@ async function Page({ params }: { params: { id: string } }) {
   }
   return (
     <section>
-      <ProfileHeader authUserId={user.id} profile={userInfo} />
+      <ProfileHeader authUserId={clerkUser.id} profile={userInfo} />
 
       <div className="mt-9">
-        {params.id === user.id && (
-          <Link href={`/profile/${user.id}/edit`}>
+        {params.id === userInfo.userId.id && (
+          <Link href={`/profile/${userInfo.userId}/edit`}>
             <div className="flex cursor-pointer gap-3 rounded-lg px-4 py-2">
               <Image
                 src="/assets/edit.svg"
@@ -46,8 +46,8 @@ async function Page({ params }: { params: { id: string } }) {
           </Link>
         )}
 
-        {userInfo.id === user.id && !userInfo.isProvider && (
-          <Link href={`/provider/sign-up/${user.id}`}>
+        {userInfo.clerkId === clerkUser.id && !userInfo.isProvider && (
+          <Link href={`/provider/sign-up/${userInfo.userId}`}>
             <div className="flex cursor-pointer gap-3 rounded-lg px-4 py-2">
               <Image
                 src="/assets/edit.svg"
@@ -60,7 +60,7 @@ async function Page({ params }: { params: { id: string } }) {
           </Link>
         )}
 
-        {userInfo.id === user.id && userInfo.isProvider && !provider && (
+        {userInfo.clerkId === clerkUser.id && userInfo.isProvider && !provider && (
           <Link href="/provider/create">
             <div className="flex cursor-pointer gap-3 rounded-lg px-4 py-2">
               <Image
@@ -74,7 +74,7 @@ async function Page({ params }: { params: { id: string } }) {
           </Link>
         )}
 
-        {userInfo.id === user.id && userInfo.isProvider && provider && (
+        {userInfo.clerkId === clerkUser.id && userInfo.isProvider && provider && (
           <Link href={`/provider/${provider._id}`}>
             <div className="flex cursor-pointer gap-3 rounded-lg px-4 py-2">
               <Image
@@ -87,42 +87,6 @@ async function Page({ params }: { params: { id: string } }) {
             </div>
           </Link>
         )}
-
-        {/* <Tabs defaultValue="threads" className="w-full">
-          <TabsList className="tab">
-            {profileTabs.map((tab) => (
-              <TabsTrigger key={tab.label} value={tab.value} className="tab">
-                <Image
-                  src={tab.icon}
-                  alt={tab.label}
-                  width={24}
-                  height={24}
-                  className="object-contain"
-                />
-                <p className="max-sm:hidden">{tab.label}</p>
-
-                {tab.label === "Threads" && (
-                  <p className="ml-1 rounded-sm bg-light-4 px-2 py-1 !text-tiny-medium">
-                    {userInfo.threads.length}
-                  </p>
-                )}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-          {profileTabs.map((tab) => (
-            <TabsContent
-              key={`content-${tab.label}`}
-              value={tab.value}
-              className="w-full"
-            >
-              <ThreadsTab
-                currentUserId={user.id}
-                accountId={userInfo.id}
-                accountType="User"
-              />
-            </TabsContent>
-          ))}
-        </Tabs> */}
       </div>
     </section>
   );

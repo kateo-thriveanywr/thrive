@@ -1,10 +1,6 @@
-import { currentUser } from "@clerk/nextjs";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 
 async function Admin() {
-  const user = await currentUser();
-
   return (
     <>
       <h1 className="head-text text-left">Admin</h1>

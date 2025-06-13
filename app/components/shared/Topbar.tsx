@@ -42,8 +42,8 @@ function Topbar() {
               <DropdownMenuContent>
                 <DropdownMenuItem onClick={() => router.push(`/account/${user?._id}`)}>Account Information</DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => router.push(`/profile/${user?._id}`)}>Profile</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => router.push(`/provider/${provider?._id}`)}>Provider</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => router.push(`/profile/${user?._id}`)}>Profile View</DropdownMenuItem>
+                {provider && <DropdownMenuItem onClick={() => router.push(`/provider/${provider?._id}`)}>Provider</DropdownMenuItem>}
                 {admin && <><DropdownMenuSeparator /><DropdownMenuItem onClick={() => router.push(`/admin`)}>Admin</DropdownMenuItem></>}
                 <DropdownMenuSeparator />
                 <DropdownMenuLabel>

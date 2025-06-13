@@ -19,11 +19,14 @@ export async function fetchUser(userId: string) {
     if (userId) {
       // this could be undefined, and then get a user with id: undefined.
       connectToDB();
-      let lookupField = "_id";
+      let user = null;
       if (userId.substring(0, 5) === 'user_') {
-        lookupField = "clerkId";
+        // lookupField = "clerkId";
+        user = await User.findOne({ clerkId: userId });
+      } else {
+        user = await User.findOne({ _id: userId });
       }
-      const user = await User.findOne({ $lookupField: userId });
+      // const user = await User.findOne({ $lookupField: userId });
       return JSON.parse(JSON.stringify(user));
     }
   } catch (error: any) {
@@ -185,6 +188,7 @@ export const updateUser = async (
   id: string,
   fieldsToUpdate: any
 ): Promise<any> => {
+  console.log(`Update User ${id}`);
   connectToDB();
   const user = await User.findOneAndUpdate(
     { _id: id },

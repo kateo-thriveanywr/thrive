@@ -10,6 +10,7 @@ export default authMiddleware({
     "/api/cookie",
     "/",
     "/search",
+    "/directory",
     "/education",
     "/about",
     "/podcast",

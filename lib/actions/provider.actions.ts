@@ -1,7 +1,5 @@
 "use server";
 import { FilterQuery, SortOrder } from "mongoose";
-import { revalidatePath } from "next/cache";
-
 import { connectToDB } from "../mongoose";
 import Provider from "../models/provider.model";
 import { fetchUser } from "./user.actions";
@@ -35,6 +33,20 @@ export const fetchProviderByAuthUser = async (userId: string) => {
   }
 };
 
+export const fetchData = async (page: number) => {
+  try {
+    const res = await fetch(
+      `https://dummyjson.com/products/?limit=10&skip=${(page - 1) * 10}`
+    );
+    const data = await res.json();
+    if (res.ok) {
+      console.log('res.ok');
+    }
+  } catch (error) {
+    console.log(error);
+  }
+};
+
 export async function fetchProviders({
   searchString = "",
   pageNumber = 1,
@@ -46,6 +58,7 @@ export async function fetchProviders({
   pageSize?: number;
   sortBy?: SortOrder;
 }) {
+  console.log('Fetch Providers');
   if (!searchString) {
     return { providers: [], isNext: false };
   }
@@ -57,7 +70,7 @@ export async function fetchProviders({
     const regex = new RegExp(searchString, "i");
 
     // Create an initial query object to filter.
-    const query: FilterQuery<typeof Provider> = { approved: true };
+    const query: FilterQuery<typeof Provider> = {};
 
     // If the search string is not empty, add the $or operator to match data in variety of fields.
     if (searchString.trim() !== "") {
@@ -70,6 +83,7 @@ export async function fetchProviders({
       ];
     }
     const sortOptions = { createdAt: sortBy };
+    console.log(`query: ${JSON.stringify(query)}`);
     const providerQuery = Provider.find(query)
       .sort(sortOptions)
       .skip(skipAmount)
@@ -79,7 +93,9 @@ export async function fetchProviders({
     const providers = await providerQuery.exec();
     // Check if there are more providers beyond the current page.
     const isNext = totalProvidersCount > skipAmount + providers.length;
-    return { providers, isNext };
+    console.log(`total Providers ${totalProvidersCount}`);
+    // return { providers, isNext };
+    return JSON.parse(JSON.stringify({ providers, isNext }));
   } catch (error) {
     console.error("Error fetching providers:", error);
     throw error;

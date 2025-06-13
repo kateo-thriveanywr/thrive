@@ -14,16 +14,15 @@ import { Search } from "lucide-react";
 interface Props {
   routeType: string;
   placeholder: string;
-  searchString: string | undefined;
+  searchParam: string | undefined;
   resultCount: number;
 }
 
-function Searchbar({ routeType, placeholder, searchString, resultCount }: Props) {
+function Searchbar({ routeType, placeholder, searchParam, resultCount }: Props) {
   const router = useRouter();
-  const [search, setSearch] = useState(searchString);
   const { toast } = useToast();
   const { isSignedIn, user, isLoaded } = useUser();
-
+  const [searchFor, setSearchFor] = useState(searchParam);
   const incrementSearchCountCookie = async () => {
     const cookieValue = await getCookie("searchCount");
     const searchCount = cookieValue ? +cookieValue + 1 : 1;
@@ -40,17 +39,22 @@ function Searchbar({ routeType, placeholder, searchString, resultCount }: Props)
 
   // query after 0.5s of no input
   useEffect(() => {
+    // console.log('use Effect search.', search);
     const delayDebounceFn = setTimeout(() => {
-      if (search && search.length > 2) {
-        router.push(`/${routeType}?q=` + search);
+      if (searchFor && searchFor.length > 2) {
+        // toast({title: `search if: ${search}`});
+        // router.refresh();
+        console.log(`/${routeType}?q=${searchFor}`);
+        // router.push(`/${routeType}?q=${search}`);
         incrementSearchCountCookie();
       } else {
-        router.push(`/${routeType}`);
+        // toast({title: "search else"});
+        // router.push(`/${routeType}`);
       }
     }, 500);
 
     return () => clearTimeout(delayDebounceFn);
-  }, [search, routeType]);
+  }, [searchFor, routeType]);
 
   return (
     <Card className="p-4 border border-gray-300 rounded-2xl shadow-md w-full relative">
@@ -62,33 +66,14 @@ function Searchbar({ routeType, placeholder, searchString, resultCount }: Props)
           <Input
             type="text"
             placeholder={placeholder}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            defaultValue={searchFor}
+            onChange={(e) => setSearchFor(e.target.value)}
             className="pl-8 w-full"
           />
         </div>
       </div>
     </Card>
   );
-
-  // return (
-  //   <div className="searchbar">
-  //     <Image
-  //       src="/assets/search-gray.svg"
-  //       alt="search"
-  //       width={24}
-  //       height={24}
-  //       className="object-contain"
-  //     />
-  //     <Input
-  //       id="text"
-  //       value={search}
-  //       onChange={(e) => setSearch(e.target.value)}
-  //       placeholder={`${placeholder}`}
-  //       className="no-focus searchbar_input"
-  //     />
-  //   </div>
-  // );
 }
 
 export default Searchbar;
