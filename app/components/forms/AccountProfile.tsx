@@ -53,7 +53,7 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
 
   const onSubmit = async (values: z.infer<typeof UserValidation>) => {
     console.log(`Profile on Submit`);
-    const blob = values.image;
+    const blob = values.image ? values.image: "";
 
     const hasImageChanged = isBase64Image(blob);
     if (hasImageChanged) {
