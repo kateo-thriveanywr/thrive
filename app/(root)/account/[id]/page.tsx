@@ -49,7 +49,7 @@ async function AccountPage({ params }: { params: { id: string } }) {
 
                 <div className="mt-9">
                     {userInfo.clerkId === clerkUser.id && !userInfo.isProvider && (
-                        <Link href={`/provider/sign-up/${userInfo.clerkId}`}>
+                        <Link href={`/provider`}>
                             <div className="flex cursor-pointer gap-3 rounded-lg px-4 py-2">
                                 <Image
                                     src="/assets/edit.svg"
@@ -57,7 +57,7 @@ async function AccountPage({ params }: { params: { id: string } }) {
                                     width={16}
                                     height={16}
                                 />
-                                <p className="max-sm:hidden">Add A Provider</p>
+                                <p className="max-sm:hidden">Sign Up as a Provider</p>
                             </div>
                         </Link>
                     )}
@@ -134,12 +134,13 @@ async function AccountPage({ params }: { params: { id: string } }) {
                     </section>
                 </>
             )}
-            {userInfo.clerkId === clerkUser.id && !userInfo.isProvider && 
+            {/* {userInfo.clerkId === clerkUser.id && !userInfo.isProvider && 
                 <h3>You are not signed up as a provider</h3>
-            }
-            <h4>DEBUG:({userInfo.clerkId} === {clerkUser.id})</h4>
+            } */}
+
+            {/* <h4>DEBUG:({userInfo.clerkId} === {clerkUser.id})</h4>
             <h4>::{JSON.stringify(userInfo)}</h4>
-            <h4>::{JSON.stringify(clerkUser)}</h4>
+            <h4>::{JSON.stringify(clerkUser)}</h4> */}
         </>
     );
 }

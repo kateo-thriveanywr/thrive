@@ -47,27 +47,23 @@ export async function fetchAdminUser(_id: string) {
   }
 }
 
-export const subscribeAsProvider = async (userId: string): Promise<any> => {
+export const subscribeAsProvider = async (userId: string, price: number, isYearly: boolean): Promise<any> => {
   try {
-    // connectToDB();
     if (!userId) {
-      // return res.status(ErrorCodes.Un_Authorized).send(ErrorMessages.Generic);
       throw new Error(`No user to connect to stripe.`);
     }
     const user = await fetchUser(userId);
     const successUrl = `${process.env.PUBLIC_APP_URL}/provider/create`;
     const cancelUrl = `${process.env.PUBLIC_APP_URL}/profile/${userId}`;
     const subscription = await getSubscription(userId);
+    const unitAmount = price * 100;
+    const paymentInterval = isYearly ? "year" : "month";
 
     if (subscription && subscription.stripeCustomerId) {
       const stripeSession = await stripe.billingPortal.sessions.create({
         customer: subscription.stripeCustomerId,
         return_url: successUrl,
       });
-      console.log(
-        "have sub and customer id, getting new session",
-        stripeSession
-      );
       return stripeSession.url;
     }
 
@@ -87,9 +83,9 @@ export const subscribeAsProvider = async (userId: string): Promise<any> => {
               name: "Thrive Anywhere",
               description: "Thrive Provider Subscription",
             },
-            unit_amount: 649,
+            unit_amount: unitAmount,
             recurring: {
-              interval: "month",
+              interval: paymentInterval,
             },
           },
           quantity: 1,

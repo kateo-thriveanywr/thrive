@@ -47,7 +47,7 @@ async function Page({ params }: { params: { id: string } }) {
         )}
 
         {userInfo.clerkId === clerkUser.id && !userInfo.isProvider && (
-          <Link href={`/provider/sign-up/${userInfo.userId}`}>
+          <Link href={`/provider`}>
             <div className="flex cursor-pointer gap-3 rounded-lg px-4 py-2">
               <Image
                 src="/assets/edit.svg"
@@ -55,7 +55,7 @@ async function Page({ params }: { params: { id: string } }) {
                 width={16}
                 height={16}
               />
-              <p className="max-sm:hidden">Add A Provider</p>
+              <p className="max-sm:hidden">Sign Up as a Provider</p>
             </div>
           </Link>
         )}

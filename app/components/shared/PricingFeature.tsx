@@ -2,6 +2,11 @@
 
 import { ArrowRight, CircleCheck } from "lucide-react";
 import { useState } from "react";
+import {
+  SignedIn,
+  SignedOut,
+  SignInButton,
+} from "@clerk/nextjs";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +18,7 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
+import { subscribeAsProvider } from "@/lib/actions/user.actions";
 
 interface PricingFeature {
   text: string;
@@ -32,12 +38,14 @@ interface PricingPlan {
 }
 
 interface PricingFeatureProps {
+  clerkUserId?: string;
   heading?: string;
   description?: string;
   plans?: PricingPlan[];
 }
 
-function PricingFeature ({
+function PricingFeature({
+  clerkUserId = "",
   heading = "Pricing",
   description = "Check out our affordable pricing plans",
   plans = [
@@ -45,8 +53,8 @@ function PricingFeature ({
       id: "plus",
       name: "Plus",
       description: "Basic listing",
-      monthlyPrice: "$19",
-      yearlyPrice: "$15",
+      monthlyPrice: "$6",
+      yearlyPrice: "$5",
       features: [
         // { text: "Up to 5 team members" },
         { text: "Basic listing in our directory" },
@@ -54,15 +62,15 @@ function PricingFeature ({
       ],
       button: {
         text: "Purchase",
-        url: "https://www.google.com",
+        url: "",
       },
     },
     {
       id: "pro",
       name: "Pro",
       description: "Featured listing",
-      monthlyPrice: "$49",
-      yearlyPrice: "$35",
+      monthlyPrice: "$9",
+      yearlyPrice: "$7",
       features: [
         // { text: "Unlimited team members" },
         { text: "Featured listing in our directory" },
@@ -70,18 +78,34 @@ function PricingFeature ({
       ],
       button: {
         text: "Purchase",
-        url: "https://www.google.com",
+        url: "",
       },
     },
   ],
 }: PricingFeatureProps) {
   const [isYearly, setIsYearly] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const signUpAsProvider = async (price: number) => {
+    try {
+      setLoading(true);
+      const response = await subscribeAsProvider(clerkUserId, price, isYearly);
+      window.location.href = response;
+    } catch (error) {
+      console.error(
+        "Something went wrong when trying to sign up as a provider.",
+        error
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <section className="py-32">
       <div className="container">
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 text-center">
           <h1 className="head-text">
-          <span className="curve-underline relative">{heading}</span>
+            <span className="curve-underline relative">{heading}</span>
           </h1>
           <p className="text-muted-foreground lg:text-xl">{description}</p>
           <div className="flex items-center gap-3 text-lg">
@@ -132,12 +156,23 @@ function PricingFeature ({
                   </ul>
                 </CardContent>
                 <CardFooter className="mt-auto">
-                  <Button asChild className="w-full">
-                    <a href={plan.button.url} target="_blank">
-                      {plan.button.text}
-                      <ArrowRight className="ml-2 size-4" />
-                    </a>
-                  </Button>
+                  <SignedIn>
+                    <Button className="login_btn ms-2 ms-xl-0" onClick={() => signUpAsProvider(isYearly ? Number(plan.yearlyPrice.slice(1)) * 12 : Number(plan.monthlyPrice.slice(1)))}>
+                      <>
+                        <span className="ms-2 d-none d-sm-inline-block">{plan.button.text}</span>
+                        <ArrowRight className="ml-2 size-4" />
+                      </>
+                    </Button>
+                  </SignedIn>
+                  <SignedOut>
+                    <SignInButton>
+                      <button className="login_btn ms-2 ms-xl-0">
+                        <ArrowRight className="ml-2 size-4" />
+                        <span className="ms-2 d-none d-sm-inline-block">{plan.button.text}</span>
+                      </button>
+                    </SignInButton>
+                  </SignedOut>
+
                 </CardFooter>
               </Card>
             ))}
