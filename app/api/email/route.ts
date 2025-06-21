@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
   const mailOptions: Mail.Options = {
     from: process.env.EMAIL_LOGINADDRESS,
     to: process.env.EMAIL_LOGINADDRESS,
-    // cc: `kateogalligan@gmail.com, ${email}`,
+    cc: `kateogalligan@gmail.com, ${email}`,
     subject: `Message from ${fullName} (${email})`,
     text: message,
   };
