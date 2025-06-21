@@ -8,6 +8,7 @@ export default authMiddleware({
     "/api/webhook/clerk",
     "/api/webhook/stripe",
     "/api/cookie",
+    "/api/email",
     "/",
     "/search",
     "/directory",
@@ -19,7 +20,7 @@ export default authMiddleware({
   ],
 
   // An array of routes to be ignored by the authentication middleware.
-  ignoredRoutes: ["/api/webhook/clerk", "/api/webhook/stripe", "/api/cookie"],
+  ignoredRoutes: ["/api/webhook/clerk", "/api/webhook/stripe", "/api/cookie", "/api/email"],
 });
 
 export const config = {
