@@ -1,3 +1,5 @@
+import { ContactUs } from "@/app/components/shared/Contact";
+
 async function About() {
   return (
     <>
@@ -26,8 +28,9 @@ async function About() {
 
       <section className="mt-9 flex flex-col gap-10">
         <p className="text-left">
-          We&apos;ll put all of our contact info here.
+          We are available for questions, feedback, or suggestions. Let us know how we can help!
         </p>
+        <ContactUs />
       </section>
     </>
   );
