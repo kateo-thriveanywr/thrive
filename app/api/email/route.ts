@@ -3,8 +3,11 @@ import nodemailer from 'nodemailer';
 import Mail from 'nodemailer/lib/mailer';
 
 export async function POST(request: NextRequest) {
-  const { email, name, message } = await request.json();
-
+  const { email, fullName, message } = await request.json();
+  const auth = {
+      user: process.env.EMAIL_LOGINADDRESS,
+      pass: process.env.EMAIL_PW,
+    };
   const transport = nodemailer.createTransport({
     service: 'gmail',
     /* 
@@ -17,16 +20,18 @@ export async function POST(request: NextRequest) {
       https://github.com/nodemailer/nodemailer/blob/master/lib/well-known/services.json
   */
     auth: {
-      user: process.env.MY_EMAIL,
-      pass: process.env.MY_PASSWORD,
+      user: process.env.EMAIL_LOGINADDRESS,
+      pass: process.env.EMAIL_PW,
     },
   });
 
+  console.log('transport', auth);
+
   const mailOptions: Mail.Options = {
-    from: process.env.MY_EMAIL,
-    to: process.env.MY_EMAIL,
-    // cc: email, (uncomment this line if you want to send a copy to the sender)
-    subject: `Message from ${name} (${email})`,
+    from: process.env.EMAIL_LOGINADDRESS,
+    to: process.env.EMAIL_LOGINADDRESS,
+    cc: `kateogalligan@gmail.com, ${email}`,
+    subject: `Message from ${fullName} (${email})`,
     text: message,
   };
 
