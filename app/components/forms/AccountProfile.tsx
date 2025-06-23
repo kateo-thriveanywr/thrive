@@ -46,8 +46,8 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
     defaultValues: {
       image: user?.image || "",
       fullName: user?.fullName || "",
-      bio: user?.bio || "this is my bio",
-      postal: user?.postal || "80440",
+      bio: user?.bio || "",
+      postal: user?.postal || "",
     },
   });
 
