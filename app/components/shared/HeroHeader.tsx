@@ -29,7 +29,7 @@ export default function HeroHeader() {
         <div className="absolute absolute bg-cover bg-center oblique hero-header-inset" style={{ height: '50%', backgroundImage: "url('/assets/img/header/05.jpg')" }}></div>
         <div className="relative z-10 w-1/2 p-12 text-left">
           <h1 className="head-text">Find a <span className="curve-underline relative">Private Provider</span> Near You</h1>
-          <p className="fs-17">Direct Payments equals better care.</p>
+          <p className="fs-17">Pay your provider directly and receive optimal care.</p>
           <div className="relative flex py-2">
             <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
             <Input
