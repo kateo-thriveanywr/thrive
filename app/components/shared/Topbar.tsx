@@ -27,9 +27,6 @@ import { faArrowRightFromBracket } from "@fortawesome/free-solid-svg-icons";
 function Topbar() {
   const router = useRouter();
   const { user, provider, admin } = useUser();
-  if (!user) {
-    throw new Error(`No user.`);
-  }
 
   return (
     <>
@@ -43,9 +40,11 @@ function Topbar() {
             <DropdownMenu>
               <DropdownMenuTrigger>My Account</DropdownMenuTrigger>
               <DropdownMenuContent>
+                {user && (<>
                 <DropdownMenuItem onClick={() => router.push(`/account/${user?._id}`)}>Account Information</DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => router.push(`/profile/${user?._id}`)}>Profile View</DropdownMenuItem>
+                </>)}
                 {provider && <DropdownMenuItem onClick={() => router.push(`/provider/${provider?._id}`)}>Provider</DropdownMenuItem>}
                 {admin && <><DropdownMenuSeparator /><DropdownMenuItem onClick={() => router.push(`/admin`)}>Admin</DropdownMenuItem></>}
                 <DropdownMenuSeparator />
