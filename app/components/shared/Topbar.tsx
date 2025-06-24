@@ -26,6 +26,7 @@ import { faArrowRightFromBracket } from "@fortawesome/free-solid-svg-icons";
 
 function Topbar() {
   const router = useRouter();
+
   const { user, provider, admin } = useUser();
 
   return (
