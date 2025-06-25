@@ -38,14 +38,14 @@ interface PricingPlan {
 }
 
 interface PricingFeatureProps {
-  clerkUserId?: string;
+  userId?: string;
   heading?: string;
   description?: string;
   plans?: PricingPlan[];
 }
 
 function PricingFeature({
-  clerkUserId = "",
+  userId = "",
   heading = "Pricing",
   description = "Check out our affordable pricing plans",
   plans = [
@@ -89,7 +89,7 @@ function PricingFeature({
   const signUpAsProvider = async (price: number) => {
     try {
       setLoading(true);
-      const response = await subscribeAsProvider(clerkUserId, price, isYearly);
+      const response = await subscribeAsProvider(userId, price, isYearly);
       window.location.href = response;
     } catch (error) {
       console.error(
