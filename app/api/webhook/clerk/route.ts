@@ -22,6 +22,7 @@ type Event = {
 };
 
 export const POST = async (request: Request, response: Response) => {
+  console.log('Clerk API Post');
   const payload = await request.json();
   const header = headers();
 
@@ -30,6 +31,8 @@ export const POST = async (request: Request, response: Response) => {
     "svix-timestamp": header.get("svix-timestamp"),
     "svix-signature": header.get("svix-signature"),
   };
+
+  console.log('Clerk API Post');
 
   const wh = new Webhook(process.env.NEXT_CLERK_WEBHOOK_SECRET || "");
   let evnt: Event | null = null;
@@ -78,7 +81,7 @@ export const POST = async (request: Request, response: Response) => {
       fullName: first_name + " " + last_name,
     };
 
-    const updatedUser = await updateUser(id, user);
+    const updatedUser = await updateClerkUser(id, user);
 
     return NextResponse.json({ message: "OK", user: updatedUser });
   }

@@ -112,11 +112,6 @@ export const getUserByEmail = async (email: string): Promise<any> => {
   return JSON.parse(JSON.stringify(user));
 };
 
-export const getUserByUsername = async (username: string): Promise<any> => {
-  const user = await User.findOne({ username }).select("-password");
-  return JSON.parse(JSON.stringify(user));
-};
-
 export const updateUserIsOnline = async (
   userId: string,
   isOnline: boolean
@@ -188,6 +183,20 @@ export const updateUser = async (
   connectToDB();
   const user = await User.findOneAndUpdate(
     { _id: id },
+    { ...fieldsToUpdate },
+    { new: true, onboarded: true }
+  );
+  return JSON.parse(JSON.stringify(user));
+};
+
+export const updateClerkUser = async (
+  id: string,
+  fieldsToUpdate: any
+): Promise<any> => {
+  console.log(`Update Clerk User ${id}`);
+  connectToDB();
+  const user = await User.findOneAndUpdate(
+    { clerkId: id },
     { ...fieldsToUpdate },
     { new: true, onboarded: true }
   );
