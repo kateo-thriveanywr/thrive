@@ -203,9 +203,14 @@ export const updateClerkUser = async (
   return JSON.parse(JSON.stringify(user));
 };
 
-export const deleteUser = async (id: string): Promise<any> => {
-  // const user = await User.findByIdAndRemove(id);
-  const user = await User.deleteOne({ id: id });
+// export const deleteUser = async (id: string): Promise<any> => {
+//   // const user = await User.findByIdAndRemove(id);
+//   const user = await User.deleteOne({ id: id });
+//   return JSON.parse(JSON.stringify(user));
+// };
+
+export const deleteClerkUser = async (id: string): Promise<any> => {
+  const user = await User.deleteOne({ clerkId: id });
   return JSON.parse(JSON.stringify(user));
 };
 
