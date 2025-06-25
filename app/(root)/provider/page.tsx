@@ -8,12 +8,11 @@ async function BecomeAProvider() {
   if (!clerkUser) return null;
   const userInfo = await fetchUser(clerkUser?.id);
   // if (!userInfo) return <h1>No User Found. You must be a User to signup as a provider.</h1>;
-
   return (
     <>
       <h1 className="head-text">Join us as a <span className="curve-underline relative">provider</span>!</h1>
 
-      <PricingFeature userId={userInfo?.id} />
+      <PricingFeature userId={userInfo?._id} />
       <SignupSteps />
     </>
   );
