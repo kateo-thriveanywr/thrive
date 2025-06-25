@@ -26,7 +26,7 @@ async function AccountPage({ params }: { params: { id: string } }) {
     let provider, subscription = null;
     if (userInfo.isProvider) {
         provider = await fetchProviderByUser(userInfo._id);
-        subscription = await getSubscription(userInfo.id);
+        subscription = await getSubscription(userInfo._id);
     }
 
     return (
@@ -125,6 +125,9 @@ async function AccountPage({ params }: { params: { id: string } }) {
                         <h1 className="head-text text-left">Subscription</h1>
                     </div>
                     <section>
+                        {/* User Info:{JSON.stringify(userInfo)}<br />
+                        Provider:{JSON.stringify(provider)}<br />
+                        Subscription:{JSON.stringify(subscription)}<br /> */}
                         {userInfo && provider.user.toString() === userInfo?._id && subscription && (
                             <ManageSubscription
                                 providerId={provider._id}

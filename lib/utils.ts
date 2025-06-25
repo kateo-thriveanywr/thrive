@@ -13,7 +13,6 @@ export function isBase64Image(imageData: string) {
   return base64Regex.test(imageData);
 }
 
-// created by chatgpt
 export function formatDateString(dateString: string) {
   const options: Intl.DateTimeFormatOptions = {
     year: "numeric",
@@ -32,7 +31,23 @@ export function formatDateString(dateString: string) {
   return `${time} - ${formattedDate}`;
 }
 
-// created by chatgpt
+export function getDaysLeft(dateString: string) {
+  // const targetDateString = "2025-12-31T23:59:59Z"; // Example date string
+  const targetDate = new Date(dateString);
+  const now = new Date();
+  const timeLeftMs = targetDate.getTime() - now.getTime();
+    if (timeLeftMs < 0) {
+        return 0;
+    }
+
+    const seconds = Math.floor(timeLeftMs / 1000);
+    const minutes = Math.floor(seconds / 60);
+    const hours = Math.floor(minutes / 60);
+    const days = Math.floor(hours / 24);
+
+    return days;
+}
+
 export function formatThreadCount(count: number): string {
   if (count === 0) {
     return "No Threads";
