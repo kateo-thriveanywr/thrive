@@ -10,7 +10,7 @@ import { headers } from "next/headers";
 import { IncomingHttpHeaders } from "http";
 import { clerkClient } from '@clerk/nextjs/server'
 import { NextResponse } from "next/server";
-import { createUser, updateUser, deleteUser } from "@/lib/actions/user.actions";
+import { createUser, deleteClerkUser, updateClerkUser } from "@/lib/actions/user.actions";
 // Resource: https://clerk.com/docs/integration/webhooks#supported-events
 // Above document lists the supported events
 type EventType = "user.created" | "user.updated" | "user.deleted";
@@ -89,7 +89,7 @@ export const POST = async (request: Request, response: Response) => {
   if (eventType === "user.deleted") {
     const { id } = evnt.data;
 
-    const deletedUser = await deleteUser(id!);
+    const deletedUser = await deleteClerkUser(id!);
 
     return NextResponse.json({ message: "OK", user: deletedUser });
   }
