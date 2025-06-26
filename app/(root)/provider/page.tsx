@@ -5,13 +5,13 @@ import { currentUser } from "@clerk/nextjs";
 
 async function BecomeAProvider() {
   const clerkUser = await currentUser();
-  if (!clerkUser) return null;
-  const userInfo = await fetchUser(clerkUser?.id);
-  // if (!userInfo) return <h1>No User Found. You must be a User to signup as a provider.</h1>;
+  let userInfo = null;
+  if (clerkUser) {
+    userInfo = await fetchUser(clerkUser.id);
+  }
   return (
     <>
       <h1 className="head-text">Join us as a <span className="curve-underline relative">provider</span>!</h1>
-
       <PricingFeature userId={userInfo?._id} />
       <SignupSteps />
     </>
