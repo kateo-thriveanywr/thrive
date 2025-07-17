@@ -47,7 +47,7 @@ interface PricingFeatureProps {
 function PricingFeature({
   userId = "",
   heading = "Pricing",
-  description = "We have affordable pricing plans",
+  description = "Check out our affordable pricing plans",
   plans = [
     {
       id: "plus",
