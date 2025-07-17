@@ -18,6 +18,17 @@ async function Page({
 
   return (
     <section>
+      <p>
+        Welcome to Thrive Everyone. We hope that we can support you on your healthcare journey. To
+        get started, simply check the services, conditions, or symptoms that you are wanting to have
+        addressed by a private practice healthcare provider. You may use the search button to find
+        exactly what you are looking for, or simply browse through our all-encompassing list of options.
+        Once you have completed your search, the list of providers in your area will populate. As we are
+        just getting started, there may not yet be registered providers in your area. If you enter your
+        email address, we can contact you once an appropriate provider has registered in your area.</p>
+      <p className="pt-2">Thanks for supporting our grass-roots business that is hoping to transform the healthcare
+        experience!</p>
+
       <h1 className="head-text mb-10">Search</h1>
 
       <Searchbar routeType="search" placeholder="Search for Providers" searchParam={searchParams.q} resultCount={result.providers.length} />

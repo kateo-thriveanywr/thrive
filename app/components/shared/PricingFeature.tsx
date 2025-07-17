@@ -53,34 +53,35 @@ function PricingFeature({
       id: "plus",
       name: "Plus",
       description: "Basic listing",
-      monthlyPrice: "$6",
-      yearlyPrice: "$5",
+      monthlyPrice: "$19.99",
+      yearlyPrice: "$200",
       features: [
         // { text: "Up to 5 team members" },
-        { text: "Basic listing in our directory" },
+        { text: "Listing in our directory" },
         { text: "Standard Support" },
       ],
       button: {
         text: "Purchase",
         url: "",
       },
-    },
-    {
-      id: "pro",
-      name: "Pro",
-      description: "Featured listing",
-      monthlyPrice: "$9",
-      yearlyPrice: "$7",
-      features: [
-        // { text: "Unlimited team members" },
-        { text: "Featured listing in our directory" },
-        { text: "Priority support" },
-      ],
-      button: {
-        text: "Purchase",
-        url: "",
-      },
-    },
+    }
+    // ,
+    // {
+    //   id: "pro",
+    //   name: "Pro",
+    //   description: "Featured listing",
+    //   monthlyPrice: "$9",
+    //   yearlyPrice: "$7",
+    //   features: [
+    //     // { text: "Unlimited team members" },
+    //     { text: "Featured listing in our directory" },
+    //     { text: "Priority support" },
+    //   ],
+    //   button: {
+    //     text: "Purchase",
+    //     url: "",
+    //   },
+    // },
   ],
 }: PricingFeatureProps) {
   const [isYearly, setIsYearly] = useState(false);
@@ -101,7 +102,7 @@ function PricingFeature({
     }
   };
   return (
-    <section className="py-32">
+    <section className="py-3">
       <div className="container">
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 text-center">
           <h1 className="head-text">
@@ -135,7 +136,7 @@ function PricingFeature({
                   <p className="text-muted-foreground">
                     Billed{" "}
                     {isYearly
-                      ? `$${Number(plan.yearlyPrice.slice(1)) * 12} annually`
+                      ? `$${Number(plan.yearlyPrice.slice(1))} annually`
                       : `$${Number(plan.monthlyPrice.slice(1))} monthly`}
                   </p>
                 </CardHeader>
@@ -157,7 +158,7 @@ function PricingFeature({
                 </CardContent>
                 <CardFooter className="mt-auto">
                   <SignedIn>
-                    <Button className="login_btn ms-2 ms-xl-0" onClick={() => signUpAsProvider(isYearly ? Number(plan.yearlyPrice.slice(1)) * 12 : Number(plan.monthlyPrice.slice(1)))}>
+                    <Button className="login_btn ms-2 ms-xl-0" onClick={() => signUpAsProvider(isYearly ? Number(plan.yearlyPrice.slice(1)) : Number(plan.monthlyPrice.slice(1)))}>
                       <>
                         <span className="ms-2 d-none d-sm-inline-block">{plan.button.text}</span>
                         <ArrowRight className="ml-2 size-4" />
