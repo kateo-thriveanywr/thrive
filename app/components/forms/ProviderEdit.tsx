@@ -145,7 +145,7 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
       description: "Your changes have been made.",
     });
     if (newProvider?._id) {
-      router.push(`/provider/${newProvider._id}`);
+      router.push(`/account/${newProvider.user}`);
       router.refresh();
     }
   };
