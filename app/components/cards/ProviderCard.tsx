@@ -7,6 +7,8 @@ import { TooltipTrigger } from "@/components/ui/tooltip";
 import { TooltipContent } from "@/components/ui/tooltip";
 import { CommunityIcon, PlusIcon } from "@/components/ui/icons";
 import { SignedIn, SignedOut } from "@clerk/nextjs";
+import Tiplist from "../shared/Tiplist";
+import Badgelist from "../shared/Badgelist";
 interface Props {
   provider: any;
   showView?: boolean;
@@ -25,13 +27,14 @@ function ProviderCard({ provider, showView = true }: Props) {
     conditions,
     services,
     insurance,
+    licenseState,
     licenseInfo,
     website,
     image,
     backgroundCheck,
   } = provider;
 
-  const rating = "Hidden";
+  const showRating = false;
 
   return (
     <article className="user-card">
@@ -52,14 +55,14 @@ function ProviderCard({ provider, showView = true }: Props) {
             <p className="text-small-medium text-gray-1">{address2}</p>
           )}
           <p className="text-small-medium text-gray-1">
-            {city}, {province} {postal}
+            {city} {province} {postal}
           </p>
           {website && (
             <p className="text-small-medium text-gray-1">{website}</p>
           )}
           {licenseInfo && (
             <p className="text-small-medium text-gray-1">
-              License: {licenseInfo}
+              License: {licenseState} {licenseInfo}
             </p>
           )}
           {backgroundCheck && (
@@ -76,80 +79,23 @@ function ProviderCard({ provider, showView = true }: Props) {
               </Tooltip>
             </TooltipProvider>
           )}
-          {/* <p className="text-small-medium text-gray-1">
+          {showRating && <p className="text-small-medium text-gray-1">
             Rating:
             <SignedIn>4/5</SignedIn>
             <SignedOut>Must Be logged in to see.</SignedOut>
-          </p> */}
-          <p>
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button variant="outline">
-                    Amenities ({amenities.length})
-                  </Button>
-                </TooltipTrigger>
-                {amenities.length > 0 && (
-                  <TooltipContent>
-                    {amenities?.map((item: string, i: number) => (
-                      <p key={i}>{item}</p>
-                    ))}
-                  </TooltipContent>
-                )}
-              </Tooltip>
-            </TooltipProvider>
-            &nbsp;
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button variant="outline">
-                    Conditions ({conditions.length})
-                  </Button>
-                </TooltipTrigger>
-                {conditions.length > 0 && (
-                  <TooltipContent>
-                    {conditions?.map((item: string, i: number) => (
-                      <p key={i}>{item}</p>
-                    ))}
-                  </TooltipContent>
-                )}
-              </Tooltip>
-            </TooltipProvider>
-            &nbsp;
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button variant="outline">
-                    Services ({services.length})
-                  </Button>
-                </TooltipTrigger>
-                {services.length > 0 && (
-                  <TooltipContent>
-                    {services?.map((item: string, i: number) => (
-                      <p key={i}>{item}</p>
-                    ))}
-                  </TooltipContent>
-                )}
-              </Tooltip>
-            </TooltipProvider>
-            &nbsp;
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button variant="outline">
-                    Insurance ({insurance.length})
-                  </Button>
-                </TooltipTrigger>
-                {insurance.length > 0 && (
-                  <TooltipContent>
-                    {insurance?.map((item: string, i: number) => (
-                      <p key={i}>{item}</p>
-                    ))}
-                  </TooltipContent>
-                )}
-              </Tooltip>
-            </TooltipProvider>
-          </p>
+          </p>}
+          {showView && <p>
+            <Tiplist list={amenities} name="Amenities" />
+            <Tiplist list={conditions} name="Conditions" />
+            <Tiplist list={services} name="Services" />
+            <Tiplist list={insurance} name="Insurance" />
+          </p>}
+          {!showView && <p>
+            <Badgelist list={amenities} name="Amenities" />
+            <Badgelist list={conditions} name="Conditions" />
+            <Badgelist list={services} name="Services" />
+            <Badgelist list={insurance} name="Insurance" />
+          </p>}
         </div>
       </div>
 

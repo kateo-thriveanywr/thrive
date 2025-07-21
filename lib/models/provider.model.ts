@@ -12,6 +12,7 @@ const ProviderSchema = new Schema(
     lon: Number,
     keywords: String,
     about: String,
+    licenseState: String,
     licenseInfo: String,
     backgroundCheck: Boolean,
     active: Boolean,

@@ -245,7 +245,7 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
           render={({ field }) => (
             <FormItem className="flex w-full flex-col gap-3">
               <FormLabel className="text-base-semibold">
-                Provider Name
+                Business Name
               </FormLabel>
               <FormControl>
                 <Input

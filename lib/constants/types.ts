@@ -36,6 +36,7 @@ export interface Provider {
   insurance: [];
   keywords?: string;
   about?: string;
+  licenseState?: string;
   licenseInfo?: string;
   backgroundCheck?: boolean;
   active?: boolean;
