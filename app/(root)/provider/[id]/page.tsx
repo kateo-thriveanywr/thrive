@@ -83,14 +83,6 @@ async function ProviderPage({ params }: { params: { id: string } }) {
             )}
           </p>
         </>
-        // <Button
-        //   className="user-card_btn"
-        //   onClick={() => {
-        //     redirect(`/provider/${params.id}/edit`);
-        //   }}
-        // >
-        //   Edit
-        // </Button>
       )}
     </section>
   );

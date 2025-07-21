@@ -351,7 +351,7 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
           )}
         />
 
-        {[
+        {/* {[
           "address1",
           "address2",
           "city",
@@ -384,7 +384,198 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
               )}
             />
           );
-        })}
+        })} */}
+
+        <FormField
+          control={form.control}
+          name={'address1'}
+          render={({ field }) => (
+            <FormItem className="flex w-full flex-col gap-3">
+              <FormLabel className="text-base-semibold">
+                Address Line 1
+              </FormLabel>
+              <FormControl>
+                <Input
+                  type="text"
+                  className="account-form_input no-focus"
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name={'address2'}
+          render={({ field }) => (
+            <FormItem className="flex w-full flex-col gap-3">
+              <FormLabel className="text-base-semibold">
+                Address Line 2
+              </FormLabel>
+              <FormControl>
+                <Input
+                  type="text"
+                  className="account-form_input no-focus"
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <div className="grid grid-cols-3 gap-4">
+          <div className="space-y-2">
+            <FormField
+              control={form.control}
+              name={'city'}
+              render={({ field }) => (
+                <FormItem className="flex w-full flex-col gap-3">
+                  <FormLabel className="text-base-semibold">
+                    City
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      type="text"
+                      className="account-form_input no-focus"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+          <div className="space-y-2">
+            <FormField
+              control={form.control}
+              name={'province'}
+              render={({ field }) => (
+                <FormItem className="flex w-full flex-col gap-3">
+                  <FormLabel className="text-base-semibold">
+                    State
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      type="text"
+                      className="account-form_input no-focus"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+          <div className="space-y-2">
+            <FormField
+              control={form.control}
+              name={'postal'}
+              render={({ field }) => (
+                <FormItem className="flex w-full flex-col gap-3">
+                  <FormLabel className="text-base-semibold">
+                    ZIP Code
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      type="text"
+                      className="account-form_input no-focus"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+        </div>
+
+        <FormField
+          control={form.control}
+          name={'website'}
+          render={({ field }) => (
+            <FormItem className="flex w-full flex-col gap-3">
+              <FormLabel className="text-base-semibold">
+                Website
+              </FormLabel>
+              <FormControl>
+                <Input
+                  type="text"
+                  className="account-form_input no-focus"
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name={'keywords'}
+          render={({ field }) => (
+            <FormItem className="flex w-full flex-col gap-3">
+              <FormLabel className="text-base-semibold">
+                Keywords
+              </FormLabel>
+              <FormControl>
+                <Input
+                  type="text"
+                  className="account-form_input no-focus"
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <div className="grid grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <FormField
+              control={form.control}
+              name={'licenseState'}
+              render={({ field }) => (
+                <FormItem className="flex w-full flex-col gap-3">
+                  <FormLabel className="text-base-semibold">
+                    License State
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      type="text"
+                      className="account-form_input no-focus"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+          <div className="space-y-2">
+            <FormField
+              control={form.control}
+              name={'licenseInfo'}
+              render={({ field }) => (
+                <FormItem className="flex w-full flex-col gap-3">
+                  <FormLabel className="text-base-semibold">
+                    License Number
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      type="text"
+                      className="account-form_input no-focus"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+        </div>
 
         <FormField
           control={form.control}

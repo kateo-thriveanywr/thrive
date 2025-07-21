@@ -20,6 +20,7 @@ export const ProviderValidation = z.object({
     .string()
     .min(3, { message: "Minimum 3 characters." })
     .max(1000, { message: "Maximum 1000 characters." }),
+  licenseState: z.string().optional(),
   licenseInfo: z.string().optional(),
   website: z.string().optional(),
   amenities: z.array(z.string()).optional(),

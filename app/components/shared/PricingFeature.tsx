@@ -51,8 +51,8 @@ function PricingFeature({
   plans = [
     {
       id: "plus",
-      name: "Plus",
-      description: "Basic listing",
+      name: "Thrive Everywhere",
+      description: "",
       monthlyPrice: "$19.99",
       yearlyPrice: "$200",
       features: [
@@ -108,7 +108,7 @@ function PricingFeature({
           <h1 className="head-text">
             <span className="curve-underline relative">{heading}</span>
           </h1>
-          <p className="text-muted-foreground lg:text-xl">{description}</p>
+          {description && <p className="text-muted-foreground lg:text-xl">{description}</p>}
           <div className="flex items-center gap-3 text-lg">
             Monthly
             <Switch
@@ -127,16 +127,16 @@ function PricingFeature({
                   <CardTitle>
                     <p>{plan.name}</p>
                   </CardTitle>
-                  <p className="text-sm text-muted-foreground">
+                  {plan.description && <p className="text-sm text-muted-foreground">
                     {plan.description}
-                  </p>
+                  </p>}
                   <span className="text-4xl font-bold">
                     {isYearly ? plan.yearlyPrice : plan.monthlyPrice}
                   </span>
                   <p className="text-muted-foreground">
                     Billed{" "}
                     {isYearly
-                      ? `$${Number(plan.yearlyPrice.slice(1))} annually`
+                      ? `$${Number(plan.yearlyPrice.slice(1))} annually - 2 free months!`
                       : `$${Number(plan.monthlyPrice.slice(1))} monthly`}
                   </p>
                 </CardHeader>
