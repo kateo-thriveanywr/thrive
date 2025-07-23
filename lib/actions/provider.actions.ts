@@ -137,7 +137,7 @@ export async function fetchProvidersNeedingApproval({
 
 export async function fetchAllProviders({
   pageNumber = 1,
-  pageSize = 20,
+  pageSize = 1000,
   sortBy = "desc",
 }: {
   pageNumber?: number;

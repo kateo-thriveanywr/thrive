@@ -53,7 +53,7 @@ async function ProvidersPage({
 
     const result: ProvidersResult = await fetchAllProviders({
         pageNumber: params?.page ? +params.page : 1,
-        pageSize: 20,
+        pageSize: 1000,
     });
 
     return (
