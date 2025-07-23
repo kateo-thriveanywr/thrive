@@ -53,7 +53,7 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
 
   const onSubmit = async (values: z.infer<typeof UserValidation>) => {
     console.log(`Profile on Submit`);
-    const blob = values.image ? values.image: "";
+    const blob = values.image ? values.image : "";
 
     const hasImageChanged = isBase64Image(blob);
     if (hasImageChanged) {
@@ -117,6 +117,9 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
           name="image"
           render={({ field }) => (
             <FormItem className="flex items-center gap-4">
+              <p className="text-base-semibold">
+                Profile Photo
+              </p>
               <FormLabel className="account-form_image-label">
                 {field.value ? (
                   <Image

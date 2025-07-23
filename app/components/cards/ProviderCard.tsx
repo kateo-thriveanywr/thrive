@@ -9,6 +9,9 @@ import { CommunityIcon, PlusIcon } from "@/components/ui/icons";
 import { SignedIn, SignedOut } from "@clerk/nextjs";
 import Tiplist from "../shared/Tiplist";
 import Badgelist from "../shared/Badgelist";
+import { faCheckSquare } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
 interface Props {
   provider: any;
   showView?: boolean;
@@ -69,12 +72,10 @@ function ProviderCard({ provider, showView = true }: Props) {
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button size="icon">
-                    <PlusIcon />
-                  </Button>
+                  <h4 className="flex text-base-semibold">Background <FontAwesomeIcon icon={faCheckSquare} className="mx-1 px-1 w-8 h-8" /></h4>
                 </TooltipTrigger>
                 <TooltipContent>
-                  This Provider has completed a Background Check on Dec 10, 2023.
+                  {providerName} has completed a background check.
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
@@ -84,18 +85,18 @@ function ProviderCard({ provider, showView = true }: Props) {
             <SignedIn>4/5</SignedIn>
             <SignedOut>Must Be logged in to see.</SignedOut>
           </p>}
-          {showView && <p>
+          {showView && <>
             <Tiplist list={amenities} name="Amenities" />
             <Tiplist list={conditions} name="Conditions" />
             <Tiplist list={services} name="Services" />
             <Tiplist list={insurance} name="Insurance" />
-          </p>}
-          {!showView && <p>
+          </>}
+          {!showView && <>
             <Badgelist list={amenities} name="Amenities" />
             <Badgelist list={conditions} name="Conditions" />
             <Badgelist list={services} name="Services" />
             <Badgelist list={insurance} name="Insurance" />
-          </p>}
+          </>}
         </div>
       </div>
 

@@ -6,6 +6,7 @@ import { useToast } from "@/components/ui/use-toast";
 import ProviderCard from "@/components/cards/ProviderCard";
 import { Provider } from "@/lib/constants/types";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch"
 
 interface Props {
   provider: Provider;

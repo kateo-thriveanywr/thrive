@@ -16,6 +16,13 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -28,6 +35,7 @@ import {
   conditions as allConditions,
   services as allServices,
   insurance as allInsurance,
+  states,
 } from "@/lib/constants/data";
 import { useToast } from "@/components/ui/use-toast";
 import { getLocationFromPostal } from "@/lib/location";
@@ -184,6 +192,9 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
           name="image"
           render={({ field }) => (
             <FormItem className="flex items-center gap-4">
+              <p className="text-base-semibold">
+                Business Photo
+              </p>
               <FormLabel className="account-form_image-label">
                 {field.value ? (
                   <Image
@@ -229,7 +240,7 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
                     <Input
                       type="hidden"
                       className="account-form_input no-focus"
-                      {...field}
+                      value={(field.value === true || field.value === false) ? field.value.toString() : field.value}
                     />
                   </FormControl>
                   <FormMessage />
@@ -458,11 +469,18 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
                     State
                   </FormLabel>
                   <FormControl>
-                    <Input
-                      type="text"
-                      className="account-form_input no-focus"
-                      {...field}
-                    />
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select a state" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {states.map((state) => (
+                          <SelectItem key={state.abbreviation} value={state.abbreviation}>
+                            {state.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -543,11 +561,18 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
                     License State
                   </FormLabel>
                   <FormControl>
-                    <Input
-                      type="text"
-                      className="account-form_input no-focus"
-                      {...field}
-                    />
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select a state" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {states.map((state) => (
+                          <SelectItem key={state.abbreviation} value={state.abbreviation}>
+                            {state.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </FormControl>
                   <FormMessage />
                 </FormItem>

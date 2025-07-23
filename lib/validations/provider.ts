@@ -27,4 +27,13 @@ export const ProviderValidation = z.object({
   conditions: z.array(z.string()).optional(),
   services: z.array(z.string()).optional(),
   insurance: z.array(z.string()).optional(),
+  approved: z.boolean().optional(),
+});
+
+export const ProviderAdminValidation = z.object({
+  keywords: z.string().optional(),
+  licenseState: z.string().optional(),
+  licenseInfo: z.string().optional(),
+  approved: z.boolean().default(false),
+  backgroundCheck: z.boolean().default(false),
 });

@@ -34,12 +34,12 @@ export async function fetchUser(userId: string) {
   }
 }
 
-export async function fetchAdminUser(_id: string) {
+export async function fetchAdminUser(id: string) {
   try {
-    if (_id) {
+    if (id) {
       // this could be undefined, and then get a user with id: undefined.
       connectToDB();
-      const user = await User.findOne({ _id: _id, role: "Admin" });
+      const user = await User.findOne({ clerkId: id, role: {"$in": ["Admin", "Super Admin"]} });
       return JSON.parse(JSON.stringify(user));
     }
   } catch (error: any) {

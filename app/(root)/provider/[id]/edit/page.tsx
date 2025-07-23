@@ -22,11 +22,22 @@ const EditProvider = async ({ params }: { params: { id: string } }) => {
     );
 
   return (
-    <ProviderEdit
-      userId={userInfo._id}
-      provider={provider}
-      btnTitle="Edit Provider"
-    />
+    <>
+      <h1 className='head-text'>Edit Clinic</h1>
+      <p className='mt-3 text-base-regular'>Make any changes to your clinic information.</p>
+      <section className='mt-12'>
+        <ProviderEdit
+          userId={userInfo._id}
+          provider={provider}
+          btnTitle="Edit Provider"
+        />
+      </section>
+    </>
+
+
+
+
+
   );
 };
 

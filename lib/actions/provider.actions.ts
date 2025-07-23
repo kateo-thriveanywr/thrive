@@ -135,6 +135,39 @@ export async function fetchProvidersNeedingApproval({
   }
 }
 
+export async function fetchAllProviders({
+  pageNumber = 1,
+  pageSize = 20,
+  sortBy = "desc",
+}: {
+  pageNumber?: number;
+  pageSize?: number;
+  sortBy?: SortOrder;
+}) {
+
+  try {
+    connectToDB();
+    const skipAmount = (pageNumber - 1) * pageSize;
+
+    const query: FilterQuery<typeof Provider> = { };
+    const sortOptions = { createdAt: sortBy };
+    const providerQuery = Provider.find(query)
+      .sort(sortOptions)
+      .skip(skipAmount)
+      .limit(pageSize);
+    // Count the total number of providers that match the search criteria (without pagination).
+    const totalProvidersCount = await Provider.countDocuments(query);
+    const providers = await providerQuery.exec();
+    // Check if there are more providers beyond the current page.
+    const isNext = totalProvidersCount > skipAmount + providers.length;
+    return { providers, isNext };
+  } catch (error) {
+    console.error("Error fetching all providers:", error);
+    throw error;
+  }
+}
+
+
 export const createProvider = async (fieldsToUpdate: any): Promise<any> => {
   try {
     connectToDB();
