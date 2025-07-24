@@ -53,6 +53,7 @@ const ProviderEditAdmin = ({ provider }: ProviderEditAdminProps) => {
             keywords: provider.keywords || "",
             licenseState: provider.licenseState || "",
             licenseInfo: provider.licenseInfo || "",
+            licenseVerified: provider.licenseVerified || false,
             approved: provider.approved || false,
             backgroundCheck: provider.backgroundCheck || false,
         },
@@ -147,6 +148,28 @@ const ProviderEditAdmin = ({ provider }: ProviderEditAdminProps) => {
                         />
                     </div>
                 </div>
+
+                <FormField
+                    control={form.control}
+                    name={'licenseVerified'}
+                    render={({ field }) => (
+                        <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm">
+                            <div className="space-y-0.5">
+                                <FormLabel>License Verified</FormLabel>
+                                <FormDescription>
+                                    We have verified this license.
+                                </FormDescription>
+                            </div>
+                            <FormControl>
+                                <Switch
+                                    checked={field.value}
+                                    onCheckedChange={field.onChange}
+                                />
+                            </FormControl>
+                        </FormItem>
+                    )}
+                />
+
                 <FormField
                     control={form.control}
                     name={'approved'}
@@ -188,6 +211,8 @@ const ProviderEditAdmin = ({ provider }: ProviderEditAdminProps) => {
                         </FormItem>
                     )}
                 />
+
+
                 <Button
                     type="submit"
                     size="lg"

@@ -14,6 +14,7 @@ const ProviderSchema = new Schema(
     about: String,
     licenseState: String,
     licenseInfo: String,
+    licenseVerified: Boolean,
     backgroundCheck: Boolean,
     active: Boolean,
     approved: Boolean,

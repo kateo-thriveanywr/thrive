@@ -38,6 +38,7 @@ export interface Provider {
   about?: string;
   licenseState?: string;
   licenseInfo?: string;
+  licenseVerified?: boolean;
   backgroundCheck?: boolean;
   active?: boolean;
   approved: boolean;

@@ -36,4 +36,5 @@ export const ProviderAdminValidation = z.object({
   licenseInfo: z.string().optional(),
   approved: z.boolean().default(false),
   backgroundCheck: z.boolean().default(false),
+  licenseVerified: z.boolean().default(false),
 });
