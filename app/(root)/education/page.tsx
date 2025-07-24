@@ -17,7 +17,7 @@ async function Education() {
   return (
     <div className="flex w-full max-w-xl flex-col gap-6">
       <Tabs defaultValue="navigate">
-        <TabsList>
+        <TabsList className="h-20 bg-slate-200">
           <TabsTrigger value="impact">Impact Healthshare Information</TabsTrigger>
           <TabsTrigger value="navigate">How to Navigate Your Health Insurance</TabsTrigger>
           <TabsTrigger value="start">How to Start Your Own Private Practice</TabsTrigger>
