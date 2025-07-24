@@ -9,7 +9,7 @@ export default function Footer() {
             <div className="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
                 <div className="col-md-6 col-lg-4 col-xl-4 px-5 px-md-5 text-center text-md-start">
                     <p>Thrive Anywhere, Inc.<br />25 Glen Ed Professional Park<br />Glen Carbon, IL 62034</p>
-                    <a className="email-link d-block fw-semibold" href="#">support@thrive-anywhere.com</a>
+                    <a className="email-link d-block fw-semibold" href="/about#contact">Contact Us</a>
                     <p className="text-sm">&copy; {new Date().getFullYear()} Thrive. All rights reserved.</p>
                 </div>
                 <div className="col-sm-6 col-md-6 col-lg-auto col-xl-2 py-3 py-md-5 d-none d-md-block">
