@@ -3,6 +3,7 @@ import { FilterQuery, SortOrder } from "mongoose";
 import { connectToDB } from "../mongoose";
 import Provider from "../models/provider.model";
 import { fetchUser } from "./user.actions";
+import { Provider } from "../constants/types";
 
 export const fetchProvider = async (providerId: string) => {
   try {
@@ -157,7 +158,7 @@ export async function fetchAllProviders({
       .limit(pageSize);
     // Count the total number of providers that match the search criteria (without pagination).
     const totalProvidersCount = await Provider.countDocuments(query);
-    const providers = await providerQuery.exec();
+    const providers: typeof Provider[] = await providerQuery.exec();
     // Check if there are more providers beyond the current page.
     const isNext = totalProvidersCount > skipAmount + providers.length;
     return { providers, isNext };

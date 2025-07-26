@@ -1,23 +1,15 @@
 import Link from "next/link";
 import { currentUser } from "@clerk/nextjs";
-// import { redirect } from "next/navigation";
 import Image from "next/image";
-import useRouter from "next/router";
-// import Provider from "../../components/Provider";
-// import ProviderEdit from "../../components/Provider/ProviderEdit";
-// import { Container, Empty, Spacing } from "../../components/ui";
 import Seo from "@/components/shared/Seo";
 import { fetchProvider } from "@/lib/actions/provider.actions";
 import { fetchUser } from "@/lib/actions/user.actions";
 import { getSubscription } from "@/lib/actions/subscription.actions";
-// import ProviderHeader from "@/app/components/shared/ProviderHeader";
-import { Button } from "@/app/components/ui/button";
 import ProviderCard from "@/app/components/cards/ProviderCard";
 import ManageSubscription from "@/app/components/shared/ManageSubscription";
 import { getDistanceFromProvider } from "@/lib/location";
 
 async function ProviderPage({ params }: { params: { id: string } }) {
-  // const [loading, setLoading] = useState(false);
   const clerkUser = await currentUser();
   let userInfo = null;
   let subscription = null;
@@ -38,7 +30,6 @@ async function ProviderPage({ params }: { params: { id: string } }) {
   return (
     <section>
       <Seo title={provider.name} image={provider.image} />
-      {/* <ProviderHeader authUserId={user?.id} provider={provider} /> */}
       <div className="flex w-full flex-col justify-start">
         {provider.coverImage && (
           <Image

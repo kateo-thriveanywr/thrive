@@ -5,7 +5,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Tooltip } from "@/components/ui/tooltip";
 import { TooltipTrigger } from "@/components/ui/tooltip";
 import { TooltipContent } from "@/components/ui/tooltip";
-import { CommunityIcon, PlusIcon } from "@/components/ui/icons";
 import { SignedIn, SignedOut } from "@clerk/nextjs";
 import Tiplist from "../shared/Tiplist";
 import Badgelist from "../shared/Badgelist";

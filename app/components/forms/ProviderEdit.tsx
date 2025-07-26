@@ -2,12 +2,12 @@
 import * as z from "zod";
 import Image from "next/image";
 import { useForm } from "react-hook-form";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { ChangeEvent, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import CreatableSelect from "react-select/creatable";
 import { kebabCase } from "lodash";
-import { Provider, Option } from "@/lib/constants/types";
+import { Provider } from "@/lib/constants/types";
 import {
   Form,
   FormControl,
@@ -73,10 +73,8 @@ const createOption = (label: string) => ({
 
 const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
   const router = useRouter();
-  const pathname = usePathname();
   const { startUpload } = useUploadThing("media");
   const [files, setFiles] = useState<File[]>([]);
-  // const emptyOptionArray: Option[] = [];
   const { toast } = useToast();
 
   const [providerAmenities, setProviderAmenities] = useState<any>(
@@ -280,8 +278,6 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
               </FormLabel>
               <FormControl>
                 <CreatableSelect
-                  // className="dark-select-container"
-                  // classNamePrefix="dark-select"
                   instanceId={`react-select-amenities-19730126`}
                   isMulti
                   options={allAmenities}
@@ -303,8 +299,6 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
               </FormLabel>
               <FormControl>
                 <CreatableSelect
-                  // className="dark-select-container"
-                  // classNamePrefix="dark-select"
                   instanceId={`react-select-conditions-19730126`}
                   isMulti
                   options={allConditions}
@@ -326,8 +320,6 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
               </FormLabel>
               <FormControl>
                 <CreatableSelect
-                  // className="dark-select-container"
-                  // classNamePrefix="dark-select"
                   instanceId={`react-select-services-19730126`}
                   isMulti
                   options={allServices}
@@ -349,8 +341,6 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
               </FormLabel>
               <FormControl>
                 <CreatableSelect
-                  // className="dark-select-container"
-                  // classNamePrefix="dark-select"
                   instanceId={`react-select-insurance-19730126`}
                   isMulti
                   options={allInsurance}
@@ -361,41 +351,6 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
             </FormItem>
           )}
         />
-
-        {/* {[
-          "address1",
-          "address2",
-          "city",
-          "province",
-          "postal",
-          "keywords",
-          "licenseInfo",
-          "website",
-        ].map((fieldName, i) => {
-          return (
-            <FormField
-              key={i}
-              control={form.control}
-              // @ts-ignore We need to make sure that the array above is one of the form values
-              name={fieldName}
-              render={({ field }) => (
-                <FormItem className="flex w-full flex-col gap-3">
-                  <FormLabel className="text-base-semibold">
-                    {fieldName}
-                  </FormLabel>
-                  <FormControl>
-                    <Input
-                      type="text"
-                      className="account-form_input no-focus"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          );
-        })} */}
 
         <FormField
           control={form.control}
