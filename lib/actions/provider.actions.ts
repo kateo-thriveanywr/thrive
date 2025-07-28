@@ -3,7 +3,6 @@ import { FilterQuery, SortOrder } from "mongoose";
 import { connectToDB } from "../mongoose";
 import Provider from "../models/provider.model";
 import { fetchUser } from "./user.actions";
-import { Provider } from "../constants/types";
 
 export const fetchProvider = async (providerId: string) => {
   try {
