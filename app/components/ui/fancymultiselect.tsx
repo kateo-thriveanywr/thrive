@@ -102,7 +102,7 @@ export function FancyMultiSelect() {
                   }}
                   onClick={() => handleUnselect(framework)}
                 >
-                  <X className="h-3 w-3 text-muted-foreground hover:text-foreground" />
+                  <X className="h-3 w-3 hover:text-foreground" />
                 </button>
               </Badge>
             )
@@ -115,7 +115,7 @@ export function FancyMultiSelect() {
             onBlur={() => setOpen(false)}
             onFocus={() => setOpen(true)}
             placeholder="Select frameworks..."
-            className="ml-2 bg-transparent outline-none placeholder:text-muted-foreground flex-1"
+            className="ml-2 bg-transparent outline-none flex-1"
           />
         </div>
       </div>

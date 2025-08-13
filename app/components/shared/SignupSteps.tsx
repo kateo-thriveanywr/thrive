@@ -3,18 +3,18 @@ import { CheckCircle, UserPlus, ShieldCheck } from "lucide-react";
 
 const steps = [
   {
-    title: "Step 1: Sign Up",
-    description: "Enter your details to create an account.",
+    title: "Step 1: Create Membership Account",
+    description: "All clients will also create a membership account also, this is free!",
     icon: <UserPlus className="w-8 h-8" />,
   },
   {
-    title: "Step 2: Create a Provider",
-    description: "Enter your provider details that you wish to display on the app.",
+    title: "Step 2: Choose Plan and Pay",
+    description: "",
     icon: <ShieldCheck className="w-8 h-8" />,
   },
   {
-    title: "Step 3: Choose and Pay",
-    description: "Select the payment options that work for you and complete the payment!",
+    title: "Step 3: Create Provider Profile",
+    description: "You will need your basic business information (Name, Address, Phone Number, Professional License number, etc). If you don't have the optional information, you can always come back and easily edit your profile.",
     icon: <CheckCircle className="w-8 h-8" />,
   },
 ];

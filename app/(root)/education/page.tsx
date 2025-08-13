@@ -59,8 +59,7 @@ async function Education() {
                 <CardContent className="space-y-4 pt-6">
                   <ol className="list-decimal list-inside space-y-2 text-base">
                     <li>
-                      <strong>Obtain a business EIN number:</strong>
-                      It&apos;s free for sole proprietorships. Be cautious of third-party sites that charge. Apply directly via the
+                      Obtain a business EIN number: It&apos;s free for sole proprietorships. Be cautious of third-party sites that charge. Apply directly via the
                       <a
                         href="https://irs-tax-id-ein-gov.com/irs-2021/?utm_medium=cpc&utm_campaign=15581835982&utm_term=apply%20for%20ein&gclid=Cj0KCQjwgO2XBhCaARIsANrW2X2vU9UPTTeVONZgF8BThFFCdn-2Gp-QdwQY_oBP-eSc1VUFCGlPwgQaAk_SEALw_wcB"
                         target="_blank"

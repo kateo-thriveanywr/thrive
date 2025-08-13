@@ -66,7 +66,7 @@ export function DataTable<TData, TValue>({
 
   return (
     <>
-      <div className="text-muted-foreground flex-1 text-sm">
+      <div className="flex-1 text-sm">
         {table.getFilteredSelectedRowModel().rows.length} of{" "}
         {table.getFilteredRowModel().rows.length} row(s) selected.
       </div>

@@ -7,21 +7,7 @@ async function About() {
 
       <section className="mt-9 flex flex-col gap-10">
         <p className="text-left">
-          Dr. Kate Oland BSES, MPT, DPT &amp; Certified Expert Level Myofascial Release Therapist</p>
-        <p className="text-left">The founder of this company, Dr. Kate Oland, has over 20 years in the healthcare industry and
-          founded her own private practice 5 years ago. She has made many professional connections
-          that support this business endeavor as there is a gap in the market between advertising
-          specialty services of private practices to the general public. The initial idea for this business was
-          developed in a coaching session with her dear friend Brandon Rochon, the Chief Creative
-          Officer of Notorious 111. Since then she has been working on growing her private practice
-          Thrive Holistic Physical Therapy, where she primarily practices myofascial release. She is
-          passionate about helping her clients live their best life, and now she wants to support other
-          clinicians on their own journey to becoming their own boss. She also has a vision of Thrive
-          Everywhere being a means to support her future non-profit organization, Thrive Everyone, a
-          scholarship fund for those who can not afford to pay for health and wellness services. She
-          believes that health and wellness is healthcare, and that all people are entitled to equal access
-          to quality care. Her goal is to change the healthcare experience so that all people are able to
-          reach their potential.
+          Dr. Kate Oland, founder of <a href="https://www.vagaro.com/us04/thrivehealthwellnessandphysicaltherapy" target="_blank">Thrive Holistic Physical Therapy</a>, has over 20 years of experience in the healthcare industry and launched her private practice five years ago, specializing in myofascial release. Passionate about helping people live their best lives, she is now dedicated to empowering other clinicians to build their own successful practices. Recognizing a gap in how specialty services are marketed to the public, she founded Thrive Everywhere to connect private practices with those who need them most. Her long-term vision includes establishing Thrive Everyone, a nonprofit scholarship fund providing access to health and wellness services for those who cannot afford care. Guided by the belief that health and wellness is healthcare, Dr. Oland is committed to transforming the healthcare experience so all people can reach their fullest potential.  When she isn't working, she enjoys playing Ultimate Frisbee and has been a leader in that arena ever since she founded the Saint Louis University Ladies Ultimate Team (SLULU) in 2001.
         </p>
         <p className="text-left">
           Thrive Everywhere also has the support of many mentors, and we would like to acknowledge
@@ -32,24 +18,30 @@ async function About() {
           owner of Xander e-Solutions, a web development firm based in Kansas City, Missouri. Chris has
           overseen numerous successful projects, including those for Jiffy Lube International, Shell Oil,
           the Kansas City Missouri Police Department, and the Kansas City National Security Campus.
-        </p><p className="text-left">
+        </p>
+        <p className="text-left">
           Chris R. Carroll has been legal counsel, and he is a shareholder and patent attorney at The Small
           Patent Law Group LLC, specializing in preparing and prosecuting U.S. and international patent
           applications in software, mechanical, and electrical technologies. Mr. Carroll was selected to
           Missouri Super Lawyers 2022–2024 and advises startups on IP strategy, portfolio development,
           and clearance.
-        </p><p className="text-left">
+        </p>
+        <p className="text-left">
           Lewis Sheats is the Executive Director for the Chaifetz Center for Entrepreneurship at Saint
           Louis University. He has mentored Kate in the art of business ever since they met a few years
           ago.
-        </p><p className="text-left">
+        </p>
+        <p className="text-left">
           Libby Brown is a seasoned marketing research leader with over two decades of experience.
           Libby brings deep expertise in quantitative methodologies and a passion for uncovering
           consumer insights and helping clients make smart, strategic decisions through data.
-        </p><p className="text-left">
+        </p>
+        <p className="text-left">
           Dan Ramirez is A financial advisor to this project. Dan is a Portfolio Manager at Citadel focused
           on the technology sector. He has extensive prior experience in public and private investing as a
           Partner at Whale Rock Capital Partners.
+        </p>
+        <p className="text-left">Brandon Rochon is the Chief Creative Officer at <a href="https://notorious111.com/" target="_blank">Notorious 111</a>, where he leads the creative vision behind the agency&apos;s branding, design, and cultural strategy. With a background in anthropology-informed audience mapping and persona development, he transforms cultural insights into powerful brand narratives. Brandon plays a key role in shaping “Vision + Vibe”—Notorious 111’s signature approach to building bespoke brand worlds that resonate deeply and authentically. His leadership brings together design, storytelling, and strategic thinking in a zero-ego, impact-driven environment.
         </p>
       </section >
 

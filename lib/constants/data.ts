@@ -274,31 +274,28 @@ export const education: readonly FAQ[] = [
 ];
 
 export const insurance: readonly Option[] = [
-  { label: "United Health", value: "united-health" },
-  { label: "Kaiser Foundation", value: "kaiser" },
   { label: "Anthem Inc", value: "anthem" },
-  { label: "Centene Corporation", value: "centene" },
-  { label: "Humana", value: "humana" },
-  { label: "CVS", value: "cvs" },
-  { label: "Health Care Service Corporation (HCSC)", value: "hcsc" },
-  { label: "CIGNA", value: "cigna" },
-  { label: "Molina Healthcare", value: "molina" },
-  { label: "Independence Health Group", value: "independence-health" },
-  { label: "Guidewell Mutual Holding", value: "guidewell-mutual" },
-  { label: "California Physicians Service", value: "california-physicians" },
-  { label: "Highmark Group", value: "highmark" },
   { label: "Blue Cross Blue Shield", value: "blue-cross-blue-shield" },
-  { label: "Caresource", value: "caresource" },
-  { label: "UPMC Health System", value: "upmc" },
-  { label: "Health Net of California", value: "health-net-california" },
+  { label: "California Physicians Service", value: "california-physicians" },
   { label: "Carefirst Inc.", value: "carefirst" },
+  { label: "Caresource", value: "caresource" },
+  { label: "Centene Corporation", value: "centene" },
+  { label: "CIGNA", value: "cigna" },
+  { label: "CVS", value: "cvs" },
+  { label: "Guidewell Mutual Holding", value: "guidewell-mutual" },
+  { label: "Health Care Service Corporation (HCSC)", value: "hcsc" },
+  { label: "Health Net of California", value: "health-net-california" },
+  { label: "Highmark Group", value: "highmark" },
+  { label: "Humana", value: "humana" },
+  { label: "Independence Health Group", value: "independence-health" },
+  { label: "Kaiser Foundation", value: "kaiser" },
+  { label: "Local Initiative Health Authority", value: "local-initiative-health", },
   { label: "Metropolitan", value: "metropolitan" },
-  {
-    label: "Local Initiative Health Authority",
-    value: "local-initiative-health",
-  },
-  { label: "United Healthcare", value: "united-healthcare" },
+  { label: "Molina Healthcare", value: "molina" },
   { label: "Tricare", value: "tricare" },
+  { label: "United Health", value: "united-health" },
+  { label: "United Healthcare", value: "united-healthcare" },
+  { label: "UPMC Health System", value: "upmc" },
 ];
 
 export enum ErrorCodes {
@@ -320,213 +317,213 @@ export enum ErrorMessages {
 // ];
 
 export const states =
-[
+  [
     {
-        "name": "Alabama",
-        "abbreviation": "AL"
+      "name": "Alabama",
+      "abbreviation": "AL"
     },
     {
-        "name": "Alaska",
-        "abbreviation": "AK"
+      "name": "Alaska",
+      "abbreviation": "AK"
     },
     {
-        "name": "Arizona",
-        "abbreviation": "AZ"
+      "name": "Arizona",
+      "abbreviation": "AZ"
     },
     {
-        "name": "Arkansas",
-        "abbreviation": "AR"
+      "name": "Arkansas",
+      "abbreviation": "AR"
     },
     {
-        "name": "California",
-        "abbreviation": "CA"
+      "name": "California",
+      "abbreviation": "CA"
     },
     {
-        "name": "Colorado",
-        "abbreviation": "CO"
+      "name": "Colorado",
+      "abbreviation": "CO"
     },
     {
-        "name": "Connecticut",
-        "abbreviation": "CT"
+      "name": "Connecticut",
+      "abbreviation": "CT"
     },
     {
-        "name": "Delaware",
-        "abbreviation": "DE"
+      "name": "Delaware",
+      "abbreviation": "DE"
     },
     {
-        "name": "District Of Columbia",
-        "abbreviation": "DC"
+      "name": "District Of Columbia",
+      "abbreviation": "DC"
     },
     {
-        "name": "Florida",
-        "abbreviation": "FL"
+      "name": "Florida",
+      "abbreviation": "FL"
     },
     {
-        "name": "Georgia",
-        "abbreviation": "GA"
+      "name": "Georgia",
+      "abbreviation": "GA"
     },
     {
-        "name": "Hawaii",
-        "abbreviation": "HI"
+      "name": "Hawaii",
+      "abbreviation": "HI"
     },
     {
-        "name": "Idaho",
-        "abbreviation": "ID"
+      "name": "Idaho",
+      "abbreviation": "ID"
     },
     {
-        "name": "Illinois",
-        "abbreviation": "IL"
+      "name": "Illinois",
+      "abbreviation": "IL"
     },
     {
-        "name": "Indiana",
-        "abbreviation": "IN"
+      "name": "Indiana",
+      "abbreviation": "IN"
     },
     {
-        "name": "Iowa",
-        "abbreviation": "IA"
+      "name": "Iowa",
+      "abbreviation": "IA"
     },
     {
-        "name": "Kansas",
-        "abbreviation": "KS"
+      "name": "Kansas",
+      "abbreviation": "KS"
     },
     {
-        "name": "Kentucky",
-        "abbreviation": "KY"
+      "name": "Kentucky",
+      "abbreviation": "KY"
     },
     {
-        "name": "Louisiana",
-        "abbreviation": "LA"
+      "name": "Louisiana",
+      "abbreviation": "LA"
     },
     {
-        "name": "Maine",
-        "abbreviation": "ME"
+      "name": "Maine",
+      "abbreviation": "ME"
     },
     {
-        "name": "Maryland",
-        "abbreviation": "MD"
+      "name": "Maryland",
+      "abbreviation": "MD"
     },
     {
-        "name": "Massachusetts",
-        "abbreviation": "MA"
+      "name": "Massachusetts",
+      "abbreviation": "MA"
     },
     {
-        "name": "Michigan",
-        "abbreviation": "MI"
+      "name": "Michigan",
+      "abbreviation": "MI"
     },
     {
-        "name": "Minnesota",
-        "abbreviation": "MN"
+      "name": "Minnesota",
+      "abbreviation": "MN"
     },
     {
-        "name": "Mississippi",
-        "abbreviation": "MS"
+      "name": "Mississippi",
+      "abbreviation": "MS"
     },
     {
-        "name": "Missouri",
-        "abbreviation": "MO"
+      "name": "Missouri",
+      "abbreviation": "MO"
     },
     {
-        "name": "Montana",
-        "abbreviation": "MT"
+      "name": "Montana",
+      "abbreviation": "MT"
     },
     {
-        "name": "Nebraska",
-        "abbreviation": "NE"
+      "name": "Nebraska",
+      "abbreviation": "NE"
     },
     {
-        "name": "Nevada",
-        "abbreviation": "NV"
+      "name": "Nevada",
+      "abbreviation": "NV"
     },
     {
-        "name": "New Hampshire",
-        "abbreviation": "NH"
+      "name": "New Hampshire",
+      "abbreviation": "NH"
     },
     {
-        "name": "New Jersey",
-        "abbreviation": "NJ"
+      "name": "New Jersey",
+      "abbreviation": "NJ"
     },
     {
-        "name": "New Mexico",
-        "abbreviation": "NM"
+      "name": "New Mexico",
+      "abbreviation": "NM"
     },
     {
-        "name": "New York",
-        "abbreviation": "NY"
+      "name": "New York",
+      "abbreviation": "NY"
     },
     {
-        "name": "North Carolina",
-        "abbreviation": "NC"
+      "name": "North Carolina",
+      "abbreviation": "NC"
     },
     {
-        "name": "North Dakota",
-        "abbreviation": "ND"
+      "name": "North Dakota",
+      "abbreviation": "ND"
     },
     {
-        "name": "Ohio",
-        "abbreviation": "OH"
+      "name": "Ohio",
+      "abbreviation": "OH"
     },
     {
-        "name": "Oklahoma",
-        "abbreviation": "OK"
+      "name": "Oklahoma",
+      "abbreviation": "OK"
     },
     {
-        "name": "Oregon",
-        "abbreviation": "OR"
+      "name": "Oregon",
+      "abbreviation": "OR"
     },
     {
-        "name": "Pennsylvania",
-        "abbreviation": "PA"
+      "name": "Pennsylvania",
+      "abbreviation": "PA"
     },
     {
-        "name": "Puerto Rico",
-        "abbreviation": "PR"
+      "name": "Puerto Rico",
+      "abbreviation": "PR"
     },
     {
-        "name": "Rhode Island",
-        "abbreviation": "RI"
+      "name": "Rhode Island",
+      "abbreviation": "RI"
     },
     {
-        "name": "South Carolina",
-        "abbreviation": "SC"
+      "name": "South Carolina",
+      "abbreviation": "SC"
     },
     {
-        "name": "South Dakota",
-        "abbreviation": "SD"
+      "name": "South Dakota",
+      "abbreviation": "SD"
     },
     {
-        "name": "Tennessee",
-        "abbreviation": "TN"
+      "name": "Tennessee",
+      "abbreviation": "TN"
     },
     {
-        "name": "Texas",
-        "abbreviation": "TX"
+      "name": "Texas",
+      "abbreviation": "TX"
     },
     {
-        "name": "Utah",
-        "abbreviation": "UT"
+      "name": "Utah",
+      "abbreviation": "UT"
     },
     {
-        "name": "Vermont",
-        "abbreviation": "VT"
+      "name": "Vermont",
+      "abbreviation": "VT"
     },
     {
-        "name": "Virginia",
-        "abbreviation": "VA"
+      "name": "Virginia",
+      "abbreviation": "VA"
     },
     {
-        "name": "Washington",
-        "abbreviation": "WA"
+      "name": "Washington",
+      "abbreviation": "WA"
     },
     {
-        "name": "West Virginia",
-        "abbreviation": "WV"
+      "name": "West Virginia",
+      "abbreviation": "WV"
     },
     {
-        "name": "Wisconsin",
-        "abbreviation": "WI"
+      "name": "Wisconsin",
+      "abbreviation": "WI"
     },
     {
-        "name": "Wyoming",
-        "abbreviation": "WY"
+      "name": "Wyoming",
+      "abbreviation": "WY"
     }
-];
+  ];

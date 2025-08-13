@@ -53,8 +53,8 @@ function PricingFeature({
       id: "plus",
       name: "Thrive Everywhere",
       description: "",
-      monthlyPrice: "$19.99",
-      yearlyPrice: "$200",
+      monthlyPrice: "$24.99",
+      yearlyPrice: "$245",
       features: [
         // { text: "Up to 5 team members" },
         { text: "Listing in our directory" },
@@ -108,7 +108,7 @@ function PricingFeature({
           <h1 className="head-text">
             <span className="curve-underline relative">{heading}</span>
           </h1>
-          {description && <p className="text-muted-foreground lg:text-xl">{description}</p>}
+          {description && <p className="lg:text-xl">{description}</p>}
           <div className="flex items-center gap-3 text-lg">
             Monthly
             <Switch
@@ -127,13 +127,13 @@ function PricingFeature({
                   <CardTitle>
                     <p>{plan.name}</p>
                   </CardTitle>
-                  {plan.description && <p className="text-sm text-muted-foreground">
+                  {plan.description && <p className="text-sm">
                     {plan.description}
                   </p>}
                   <span className="text-4xl font-bold">
                     {isYearly ? plan.yearlyPrice : plan.monthlyPrice}
                   </span>
-                  <p className="text-muted-foreground">
+                  <p className="">
                     Billed{" "}
                     {isYearly
                       ? `$${Number(plan.yearlyPrice.slice(1))} annually - 2 free months!`
