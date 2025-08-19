@@ -8,7 +8,7 @@ export default function Footer() {
         <footer className="bg-gray-900 text-white py-6">
             <div className="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
                 <div className="col-md-6 col-lg-4 col-xl-4 px-5 px-md-5 text-center text-md-start">
-                    <p>Thrive Anywhere, Inc.<br />25 Glen Ed Professional Park<br />Glen Carbon, IL 62034</p>
+                    <p>Thrive Everywhere, Inc.<br />25 Glen Ed Professional Park<br />Glen Carbon, IL 62034</p>
                     <a className="email-link d-block fw-semibold" href="/about#contact">Contact Us</a>
                     <p className="text-sm">&copy; {new Date().getFullYear()} Thrive. All rights reserved.</p>
                 </div>

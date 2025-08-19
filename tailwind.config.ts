@@ -192,6 +192,8 @@ module.exports = {
         "gray-1": "#697C89",
         "gray-2": "#CCCCCC",
         glassmorphism: "rgba(16, 16, 18, 0.60)",
+        "": "",             'selected-tab-bg': 'hsl(var(--selected-tab-background))', // Custom variable
+
       },
       boxShadow: {
         "count-badge": "0px 0px 6px 2px rgba(219, 188, 159, 0.30)",

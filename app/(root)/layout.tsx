@@ -15,8 +15,8 @@ import Footer from "../components/shared/Footer";
 const quick = Quicksand({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Thrive Anywhere",
-  description: "Thrive Anywhere",
+  title: "Thrive Everywhere",
+  description: "Thrive Everywhere",
 };
 
 export default function RootLayout({
