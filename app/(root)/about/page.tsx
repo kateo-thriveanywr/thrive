@@ -12,6 +12,8 @@ async function About() {
         <p className="text-left">
           Thrive Everywhere also has the support of many mentors, and we would like to acknowledge
           that we would not be here today without their support.</p>
+        <p className="text-left">Brandon Rochon is the Chief Creative Officer at <a href="https://notorious111.com/" target="_blank">Notorious 111</a>, where he leads the creative vision behind the agency&apos;s branding, design, and cultural strategy. With a background in anthropology-informed audience mapping and persona development, he transforms cultural insights into powerful brand narratives. Brandon plays a key role in shaping “Vision + Vibe”—Notorious 111’s signature approach to building bespoke brand worlds that resonate deeply and authentically. His leadership brings together design, storytelling, and strategic thinking in a zero-ego, impact-driven environment.</p>
+
         <p className="text-left">
           Chris O&#39;Dell has been an advisor to this project. Chris graduated from William Jewell College
           with a degree in Business Information Systems. He currently serves as the President and co-
@@ -41,8 +43,7 @@ async function About() {
           on the technology sector. He has extensive prior experience in public and private investing as a
           Partner at Whale Rock Capital Partners.
         </p>
-        <p className="text-left">Brandon Rochon is the Chief Creative Officer at <a href="https://notorious111.com/" target="_blank">Notorious 111</a>, where he leads the creative vision behind the agency&apos;s branding, design, and cultural strategy. With a background in anthropology-informed audience mapping and persona development, he transforms cultural insights into powerful brand narratives. Brandon plays a key role in shaping “Vision + Vibe”—Notorious 111’s signature approach to building bespoke brand worlds that resonate deeply and authentically. His leadership brings together design, storytelling, and strategic thinking in a zero-ego, impact-driven environment.
-        </p>
+
       </section >
 
 

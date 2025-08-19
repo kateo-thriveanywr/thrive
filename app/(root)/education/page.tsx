@@ -12,20 +12,20 @@ import {
   TabsTrigger,
 } from "@/components/ui/tabs"
 import { Card, CardContent } from "@/app/components/ui/card";
+import { Button } from "@/app/components/ui/button";
 
 async function Education() {
   return (
     <div className="flex w-full max-w-xl flex-col gap-6">
       <Tabs defaultValue="navigate">
-        <TabsList className="h-20 bg-slate-200">
-          <TabsTrigger value="impact">Impact Healthshare Information</TabsTrigger>
-          <TabsTrigger value="navigate">How to Navigate Your Health Insurance</TabsTrigger>
-          <TabsTrigger value="start">How to Start Your Own Private Practice</TabsTrigger>
+        <TabsList className="h-20 bg-none bg-color-none">
+          <TabsTrigger value="impact"><Button>Impact Healthshare Information</Button></TabsTrigger>
+          <TabsTrigger value="navigate"><Button>How to Navigate Your Health Insurance</Button></TabsTrigger>
+          <TabsTrigger value="start"><Button>How to Start Your Own Private Practice</Button></TabsTrigger>
         </TabsList>
         <TabsContent value="impact">The Impact Content</TabsContent>
         <TabsContent value="navigate"><h1 className="head-text">You have <span className="curve-underline relative">questions</span>, we have answers.</h1>
           <p className="fs-17">Find the answers for the most frequently asked questions below</p>
-
           <section className="mt-9 flex flex-col gap-10">
             <Accordion type="single" collapsible className="w-full">
               {education.map((faq) => (

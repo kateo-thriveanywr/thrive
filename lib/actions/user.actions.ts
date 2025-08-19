@@ -80,7 +80,7 @@ export const subscribeAsProvider = async (userId: string, price: number, isYearl
           price_data: {
             currency: "USD",
             product_data: {
-              name: "Thrive Anywhere",
+              name: "Thrive Everywhere",
               description: "Thrive Provider Subscription",
             },
             unit_amount: unitAmount,

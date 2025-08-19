@@ -12,23 +12,24 @@ async function BecomeAProvider() {
   return (
     <>
       <h1 className="head-text">Join us as a <span className="curve-underline relative">provider</span>!</h1>
-      <p>Welcome to Thrive Everyone. We hope we can support you on your journey of private practice.
-We want to make sure to give you all the necessary information up front so that you can make
-the best-informed decision about utilizing our services. We want to disrupt the healthcare
-system by empowering both clients AND providers to live their best lives. We are so glad you
-are considering using our platform to advertise your private practice, and we are believe that
-our patent pending search filters will help your future clients find you, their ideal practitioner.</p>
-      <p className="py-2">At this time, we are offering 6 months of free services to the first 5 providers that are registered
-in the same zip code. After 6 months of free services, you will be automatically billed the
-standard monthly rate of $19.99. Once your schedule is full you may freeze your account for up
-to 3 months at no charge, but then there will be a standard processing fee of $4.99 per month
-until you re-initiate our services.</p>
-      <p>To get started, please complete your onboarding process. Please make sure to be thorough
-with checking the search filters that apply to your practice. Some of them seem redundant, but
-we want to make sure that clients are able to find EXACTLY what they are looking for.</p>
-      
+      <h2 className="text-heading2-bold py-2">Welcome to Thrive Everywhere!</h2>
+      <p>We are honored to support you on your journey of private practice. Our mission is to disrupt the
+        healthcare system by empowering both clients and providers to live their best lives. With our
+        patent-pending search filters, your ideal clients will be able to find you with ease.</p>
+      <h2 className="text-heading2-bold py-2">Transparent Pricing</h2>
 
-
+      <p>We believe in giving you all the details upfront so you can make the best decision for your practice.</p>
+      <ul>
+        <li><span className="text-base-semibold">Founding Provider Offer:</span> The first <span className="text-base-semibold">5 providers in each zip code</span> will receive <span className="text-base-semibold">3 months of services completely free.</span></li>
+        <li><span className="text-base-semibold">Introductory Rate:</span> After your free trial, your subscription will continue at just <span className="text-base-semibold">$24.99 / month.</span></li>
+        <li><span className="text-base-semibold">Account Flexibility:</span> If you ever need to pause your subscription, simply reach out —  we&apos;ll work with you to find the best solution.</li>
+      </ul>
+      <h2 className="text-heading2-bold py-2">Getting Started</h2>
+      <p>To begin, complete your onboarding process and carefully select the search filters that describe
+        your practice.While some may appear similar, each one is designed to help your future clients
+        find exactly what they&apos;re looking for.</p>
+      <p>We&apos;re so glad you&apos;re considering Thrive to showcase your private practice, and we look forward
+        to helping you grow!</p>
       <PricingFeature userId={userInfo?._id} />
       <SignupSteps />
     </>
