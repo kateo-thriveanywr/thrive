@@ -19,9 +19,9 @@ async function Education() {
     <div className="flex w-full max-w-xl flex-col gap-6">
       <Tabs defaultValue="navigate">
         <TabsList className="h-20 bg-none bg-color-none">
-          <TabsTrigger value="impact"><Button>Impact Healthshare Information</Button></TabsTrigger>
           <TabsTrigger value="navigate"><Button>How to Navigate Your Health Insurance</Button></TabsTrigger>
           <TabsTrigger value="start"><Button>How to Start Your Own Private Practice</Button></TabsTrigger>
+          <TabsTrigger value="impact"><Button>Impact Healthshare Information</Button></TabsTrigger>
         </TabsList>
         <TabsContent value="impact">The Impact Content</TabsContent>
         <TabsContent value="navigate"><h1 className="head-text">You have <span className="curve-underline relative">questions</span>, we have answers.</h1>
