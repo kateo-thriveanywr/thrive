@@ -128,7 +128,7 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
                     width={96}
                     height={96}
                     priority
-                    className="rounded-full object-contain"
+                    className="object-contain"
                   />
                 ) : (
                   <Image

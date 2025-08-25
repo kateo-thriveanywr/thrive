@@ -46,7 +46,7 @@ function ProviderCard({ provider, showView = true }: Props) {
             src={image}
             alt={`${providerName}_logo`}
             fill
-            className="rounded-full object-cover shadow-2xl"
+            className="object-cover shadow-2xl"
           />
         </div>)}
 

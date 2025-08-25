@@ -185,6 +185,14 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
         className="flex flex-col justify-start gap-10"
         onSubmit={form.handleSubmit(onSubmit)}
       >
+        <Button
+          type="submit"
+          size="lg"
+          disabled={form.formState.isSubmitting}
+          className="button col-span-2 w-full bg-primary-500"
+        >
+          {form.formState.isSubmitting ? "Submitting..." : btnTitle}
+        </Button>
         <FormField
           control={form.control}
           name="image"
@@ -201,7 +209,7 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
                     width={96}
                     height={96}
                     priority
-                    className="rounded-full object-contain"
+                    className="object-contain"
                   />
                 ) : (
                   <Image
@@ -491,7 +499,7 @@ const ProviderEdit = ({ userId, provider, btnTitle }: ProviderEditProps) => {
           render={({ field }) => (
             <FormItem className="flex w-full flex-col gap-3">
               <FormLabel className="text-base-semibold">
-                Keywords
+                Keywords (separate them with a space)
               </FormLabel>
               <FormControl>
                 <Input

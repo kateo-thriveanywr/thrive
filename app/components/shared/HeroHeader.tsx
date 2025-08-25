@@ -42,7 +42,7 @@ export default function HeroHeader() {
           />
           <Button className="ml-1" onClick={handleSearch}><Search size={16} /></Button>
         </div>
-        <p className="fs-17 font-semibold">You can search by diagnosis, symptoms, or services you’re looking for.</p>
+        <p className="fs-17 font-semibold">You can search by diagnosis, symptoms, or services you&apos;re looking for.</p>
       </div>
     </section>
   );

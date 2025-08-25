@@ -24,7 +24,7 @@ const EditProvider = async ({ params }: { params: { id: string } }) => {
   return (
     <>
       <h1 className='head-text'>Edit Clinic</h1>
-      <p className='mt-3 text-base-regular'>Make any changes to your clinic information.</p>
+      <p className='mt-3 text-base-regular'>Make any changes to your clinic information then click the 'Edit Provider' button to save your changes.</p>
       <section className='mt-12'>
         <ProviderEdit
           userId={userInfo._id}
