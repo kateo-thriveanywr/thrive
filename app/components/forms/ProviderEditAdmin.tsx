@@ -55,7 +55,6 @@ const ProviderEditAdmin = ({ provider }: ProviderEditAdminProps) => {
             licenseInfo: provider.licenseInfo || "",
             licenseVerified: provider.licenseVerified || false,
             approved: provider.approved || false,
-            backgroundCheck: provider.backgroundCheck || false,
         },
     });
 
@@ -190,28 +189,6 @@ const ProviderEditAdmin = ({ provider }: ProviderEditAdminProps) => {
                         </FormItem>
                     )}
                 />
-
-                <FormField
-                    control={form.control}
-                    name={'backgroundCheck'}
-                    render={({ field }) => (
-                        <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm">
-                            <div className="space-y-0.5">
-                                <FormLabel>Background Check</FormLabel>
-                                <FormDescription>
-                                    This provider has a completed background check.
-                                </FormDescription>
-                            </div>
-                            <FormControl>
-                                <Switch
-                                    checked={field.value}
-                                    onCheckedChange={field.onChange}
-                                />
-                            </FormControl>
-                        </FormItem>
-                    )}
-                />
-
 
                 <Button
                     type="submit"
