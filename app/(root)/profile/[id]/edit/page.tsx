@@ -13,10 +13,10 @@ async function Page({ params }: { params: { id: string } }) {
   return (
     <>
       <h1 className='head-text'>Edit Profile</h1>
-      <p className='mt-3 text-base-regular'>Make any changes</p>
+      <p className='mt-3 text-base-regular'>Make any changes to your profile and then click the 'Edit Profile' button to save your changes.</p>
 
       <section className='mt-12'>
-        <AccountProfile user={userInfo} btnTitle='Continue' />
+        <AccountProfile user={userInfo} btnTitle='Edit Profile' />
       </section>
     </>
   );

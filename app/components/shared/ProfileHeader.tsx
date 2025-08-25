@@ -19,7 +19,7 @@ function ProfileHeader({ authUserId, profile }: Props) {
             src={image}
             alt='profile image'
             fill
-            className='rounded-full object-cover shadow-2xl'
+            className='object-cover shadow-2xl'
           />
         </div>}
 

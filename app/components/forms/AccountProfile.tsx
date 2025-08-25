@@ -112,6 +112,14 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
         className="flex flex-col justify-start gap-10"
         onSubmit={form.handleSubmit(onSubmit)}
       >
+        <Button
+          type="submit"
+          size="lg"
+          disabled={form.formState.isSubmitting}
+          className="button col-span-2 w-full bg-primary-500"
+        >
+          {form.formState.isSubmitting ? "Submitting..." : btnTitle}
+        </Button>
         <FormField
           control={form.control}
           name="image"

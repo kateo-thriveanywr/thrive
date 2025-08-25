@@ -35,7 +35,7 @@ function ProviderHeader({ authUserId, provider }: Props) {
               src={image}
               alt="logo"
               fill
-              className="rounded-full object-cover shadow-2xl"
+              className="object-cover shadow-2xl"
             />
           </div>
 
