@@ -22,8 +22,10 @@ async function Education() {
           <TabsTrigger value="navigate"><Button>How to Navigate Your Health Insurance</Button></TabsTrigger>
           <TabsTrigger value="start"><Button>How to Start Your Own Private Practice</Button></TabsTrigger>
           <TabsTrigger value="impact"><Button>Impact Healthshare Information</Button></TabsTrigger>
+          <TabsTrigger value="products"><Button>Healthful Products</Button></TabsTrigger>
         </TabsList>
         <TabsContent value="impact">The Impact Content</TabsContent>
+        <TabsContent value="products">Products Coming Soon!</TabsContent>
         <TabsContent value="navigate"><h1 className="head-text">You have <span className="curve-underline relative">questions</span>, we have answers.</h1>
           <p className="fs-17">Find the answers for the most frequently asked questions below</p>
           <section className="mt-9 flex flex-col gap-10">

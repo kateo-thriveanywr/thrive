@@ -33,7 +33,6 @@ function ProviderCard({ provider, showView = true }: Props) {
     licenseInfo,
     website,
     image,
-    backgroundCheck,
   } = provider;
 
   const showRating = false;
@@ -67,18 +66,7 @@ function ProviderCard({ provider, showView = true }: Props) {
               License: {licenseState} {licenseInfo}
             </p>
           )}
-          {backgroundCheck && (
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <h4 className="flex text-base-semibold">Background <FontAwesomeIcon icon={faCheckSquare} className="mx-1 px-1 w-8 h-8" /></h4>
-                </TooltipTrigger>
-                <TooltipContent>
-                  {providerName} has completed a background check.
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
-          )}
+
           {showRating && <p className="text-small-medium text-gray-1">
             Rating:
             <SignedIn>4/5</SignedIn>
