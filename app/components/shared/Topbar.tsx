@@ -82,6 +82,7 @@ function Topbar() {
           <li className="nav-item"><a className="nav-link" href="/education">Education</a></li>
           <li className="nav-item"><a className="nav-link" href="/about">About Us</a></li>
           <li className="nav-item"><a className="nav-link" href="/podcast">Podcast</a></li>
+          <li className="nav-item"><a className="nav-link" href="/products">Healthful Products</a></li>
           <li className="nav-item"><a className="nav-link" href="/provider">Join as a Provider</a></li>
         </ul>
       </nav>

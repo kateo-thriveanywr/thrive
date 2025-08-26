@@ -15,6 +15,7 @@ export default authMiddleware({
     "/education",
     "/about",
     "/podcast",
+    "/products",
     "/provider",
     "/provider/:id",
   ],
