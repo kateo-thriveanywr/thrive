@@ -47,14 +47,14 @@ interface PricingFeatureProps {
 function PricingFeature({
   userId = "",
   heading = "Pricing",
-  description = "Check out our affordable pricing plans.",
+  description = "Check out our introductory pricing plans.",
   plans = [
     {
       id: "plus",
       name: "Thrive Everywhere",
       description: "",
-      monthlyPrice: "$24.99",
-      yearlyPrice: "$245",
+      monthlyPrice: "$29.99",
+      yearlyPrice: "$299.99",
       features: [
         // { text: "Up to 5 team members" },
         { text: "Listing in our directory" },
