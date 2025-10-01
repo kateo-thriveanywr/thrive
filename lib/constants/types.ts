@@ -9,6 +9,7 @@ export interface AuthUser {
   role: UserRole;
   fullName?: string;
   email?: string;
+  termsAgreed?: boolean;
   postal: string;
   bio?: string;
   image: string;

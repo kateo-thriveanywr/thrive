@@ -19,7 +19,11 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";
-
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { useUploadThing } from "@/lib/uploadthing";
 import { isBase64Image } from "@/lib/utils";
 import { AuthUser } from "@/lib/constants/types";
@@ -27,7 +31,8 @@ import { AuthUser } from "@/lib/constants/types";
 import { UserValidation } from "@/lib/validations/user";
 import { updateUser } from "@/lib/actions/user.actions";
 import { getLocationFromPostal } from "@/lib/location";
-
+import { Switch } from "@/components/ui/switch";
+import { termsAndConditions } from "constants/termsandConditions";
 interface Props {
   user: AuthUser;
   btnTitle: string;
@@ -48,6 +53,7 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
       fullName: user?.fullName || "",
       bio: user?.bio || "",
       postal: user?.postal || "",
+      termsAgreed: user?.termsAgreed || false,
     },
   });
 
@@ -214,6 +220,33 @@ const AccountProfile = ({ user, btnTitle }: Props) => {
                   rows={10}
                   className="account-form_input no-focus"
                   {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="termsAgreed"
+          render={({ field }) => (
+            <FormItem className="flex w-full flex-col gap-3">
+              <FormLabel className="text-base-semibold">
+                I agree to the&nbsp;
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button variant="outline">Terms and Conditions</Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-80">
+                    <div className="content" dangerouslySetInnerHTML={{__html: termsAndConditions}}></div>
+                  </PopoverContent>
+                </Popover>
+              </FormLabel>
+              <FormControl>
+                <Switch
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
                 />
               </FormControl>
               <FormMessage />

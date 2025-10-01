@@ -11,6 +11,7 @@ export const UserValidation = z.object({
     .min(3, { message: "Minimum 3 characters." })
     .max(1000, { message: "Maximum 1000 characters." }),
   postal: z.string(),
+  termsAgreed: z.boolean(),
   lat: z.number().optional(),
   lon: z.number().optional(),
 });

@@ -27,6 +27,10 @@ const UserSchema = new Schema<IUser>(
       type: Boolean,
       default: false,
     },
+    termsAgreed: {
+      type: Boolean,
+      default: false,
+    },
     banned: {
       type: Boolean,
       default: false,
@@ -59,6 +63,7 @@ export interface IUser extends Document {
   fullName: string;
   email: string;
   emailVerified: boolean;
+  termsAgreed: boolean;
   banned: boolean;
   resetPasswordToken: string;
   image: string;
