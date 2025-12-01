@@ -1,0 +1,23 @@
+fetch("https://app.personifyhealth.com/api/diaries", {
+  "headers": {
+    "accept": "application/json, text/plain, */*",
+    "accept-language": "en-US,en;q=0.9",
+    "authorization": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJvSk5SMWI4cjFYYk5aX0FRaTE3Q2lXYVlpN0o4dHZKMjFXZk5jZkFtNW5zIn0.eyJleHAiOjE3NjA0NjQ2NzYsImlhdCI6MTc2MDQ2NDM3NiwiYXV0aF90aW1lIjoxNzYwNDYzNjcxLCJqdGkiOiI3OTc2M2NkMy05ZjRmLTQ1MWYtYTQyMi1lZDhhZWU3ZjBjZTkiLCJpc3MiOiJodHRwczovL2xvZ2luLnBlcnNvbmlmeWhlYWx0aC5jb20vYXV0aC9yZWFsbXMvcGxhdGZvcm0iLCJzdWIiOiJlZDBmYzBkZC0xNThiLTQxNDktYjMxYy1iNzIzNTJhYWQ3ZWIiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJwbGF0Zm9ybS11aSIsIm5vbmNlIjoiNDlkYWVhNTAtY2IzYi00NGJmLTgzOWYtZTUwNzczNDM4MzllIiwic2Vzc2lvbl9zdGF0ZSI6IjE3OWM0YWZjLTc4ZGEtNDIxMy05ZmIwLTcyMzM1Y2NmOTc3MiIsImFsbG93ZWQtb3JpZ2lucyI6WyJodHRwczovL3Nob3BldS5tZW1iZXIucGVyc29uaWZ5aGVhbHRoLmNvbSIsImh0dHBzOi8vY29tcGFzc2lvbi5va3RhLmNvbSIsImh0dHBzOi8vaG9tZS53ZWIucm9ja2V0LmNvbSIsImh0dHBzOi8vYWFycHNoYXJleC5zaGFyZXBvaW50LmNvbSIsImh0dHBzOi8vaGVhbHRoLmFldG5hLmNvbSIsImh0dHBzOi8vbWVtYmVyLmFldG5hLmNvbSIsImh0dHBzOi8vaGVhbHRobm90ZXMucGVyc29uaWZ5aGVhbHRoLmNvbSIsImh0dHBzOi8vYXBwLnBlcnNvbmlmeWhlYWx0aC5jb20iLCJodHRwczovL2Vucm9sbC52aXJnaW5wdWxzZS5ldSIsImh0dHBzOi8vc2hvcC5tZW1iZXIucGVyc29uaWZ5aGVhbHRoLmNvbSIsImh0dHBzOi8vbG9naW4ucGVyc29uaWZ5aGVhbHRoLmNvbSIsImh0dHBzOi8vZW5yb2xsLnZpcmdpbnB1bHNlLmNvbSIsImh0dHBzOi8vbXljaGFydC5teXF1YWRtZWRpY2FsLmNvbSIsImh0dHBzOi8vZ28ubXlkYnMubmV0IiwiaHR0cHM6Ly9lbnJvbGwucGVyc29uaWZ5aGVhbHRoLmNvbSIsImh0dHBzOi8vaG9tZS5jYXRob2xpY2hlYWx0aC5uZXQiLCJodHRwczovL3NoZWxsLWFwcC5wZXJzb25pZnloZWFsdGguY29tIiwiaHR0cHM6Ly9lbnJvbGwucGVyc29uaWZ5aGVhbHRoLmV1Il0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJiaW9tZXRyaWNzIiwicHVibGljIiwiYWN0aXZpdGllcyIsIm9mZmxpbmVfYWNjZXNzIiwibWVtYmVyX3Jld2FyZHNfcmVkZWVtIiwiZXZlbnRzIl19LCJzY29wZSI6Im9wZW5pZCIsInNpZCI6IjE3OWM0YWZjLTc4ZGEtNDIxMy05ZmIwLTcyMzM1Y2NmOTc3MiIsIm1lbWJlcl9pZCI6OTcyNzUwMywiYXV0aF9tZXRob2QiOiJvcGVuaWQtY29ubmVjdCIsImxlZ2FjeV9tZW1iZXJfaWQiOjEyMTczMDM1LCJ0aW1lem9uZSI6IkFtZXJpY2EvRWRtb250b24iLCJwcm9maWxlX2lkIjoiMTAzNTQ2ODAyMTU2MzkwNjEiLCJhdmFpbGFibGVfcHJvZmlsZV91c2VybmFtZXMiOlsiNGtqalprN0gxalY0SzVxM3RINjhINnFXcTMiXSwiZXh0ZXJuYWxfbWVtYmVyX2lkIjoiODIyNWNiMjRhNGIxNDMyOGIxODVmYTJkZTNmYmVlODEiLCJsYW5ndWFnZSI6ImVuX3VzIiwicmVnaW9uIjoiVVMxIiwic3BvbnNvcl9pZCI6NDc5NSwic2VnbWVudHMiOlsyOCw1NzksNzcyLDgwNSwzOTA4LDM5NDEsNDAyNyw1OTUzLDcyMTgsNzM0Nyw3MzQ5LDkxMDEsOTEwMiw5MTAzLDkxMDQsOTEwNSw5MTA2LDkzODAsOTg3Nyw5ODgwLDk4ODMsMTM3ODMsMTgzODMsMTg4MTUsMjQzNzQsMjQzNzksMjY1OTIsMjc1NjZdLCJwZXJzb25faWQiOiIxMDM1NDY4MDIxNTU3MzUyNSJ9.DWJKVqjA6XPwA4MjTWcJZV_hWnTZMfJoF5MZkvC4vn1Qmmb0ppF-1qidtVCv7Yn4E9aNwmOkZNaEf7htSDA1fW70DdlHiPVZS0Ntw_eP_3x9Aq75yJxZm4ulZBRVUOoW4NtO4Ne3XOlT0768dZRJVMsxWyxmT1OJDtgzYq227dokWAk1iuMF7rcQyvjdNIPtC3jtEVlIBDxK97bDZD_DayCtFxVfW30gB-3CpopGXA9eyCgkh127onbFmz3CNg0Bz1fVn17a-9NZ7enQ3k1oBAoneteqT4POszahO8h3OQu-e40M_cjZLKJr-Hr_E6yAB_yShXpCGZbvDavH8yTOkTGJiFx1aggkdBsZnGnKXa98yV7ceO6a7QkjKy0AJCC5mldLdO0wg5QjXxGqeSBz7m0-goj0Y1gNYRbYJgPE6kiahhayotokqOwuIZdC5jS9hsojdmwENOFnJIVHjRvKkKQCXKtPpb0dR_xuvk0pq5npAkEqfvugTO9ktnoSjtMDGiZXipUnkpjYHZdFtp3gx9bHOyJWzkomxSYfcF_uzR3BmhhjX3QmajaxOHd_4jUxr1h6Kw00ZhLnEJ4Ig-_GT6iE_DSXkOv55OQQMrYfwT54m96WB9kgf_zE9XYboyHU7y7jY06PNr6tz-uZWv7O5iMXwe-4Ol3vzIvRrGfh9aU",
+    "content-type": "application/json; charset=UTF-8",
+    "newrelic": "eyJ2IjpbMCwxXSwiZCI6eyJ0eSI6IkJyb3dzZXIiLCJhYyI6IjMxMDU0OCIsImFwIjoiNjAxNDE3OTQwIiwiaWQiOiJmYTI0ZGQ2MjcxZGIxM2QxIiwidHIiOiIwZjBkMGNiM2U2NDFmNzQ1YmEyOTE0ZGU1OGRiYjNkNCIsInRpIjoxNzYwNDY0NDQwNzUyfX0=",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Not=A?Brand\";v=\"24\", \"Chromium\";v=\"140\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-origin",
+    "traceparent": "00-0f0d0cb3e641f745ba2914de58dbb3d4-fa24dd6271db13d1-01",
+    "tracestate": "310548@nr=0-1-310548-601417940-fa24dd6271db13d1----1760464440752"
+  },
+  "referrer": "https://app.personifyhealth.com/",
+  "body": "{\"duration\":\"30\",\"memberId\":9727503,\"activityDescription\":\"StateOfZen\",\"activityType\":\"MindfulMinutes\",\"memberDate\":\"2025-01-03\",\"activityDate\":\"2025-01-03T19:00:00.000\"}",
+  "method": "POST",
+  "mode": "cors",
+  "credentials": "include"
+});
