@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { SignedIn, SignedOut } from "@clerk/nextjs";
 import Tiplist from "../shared/Tiplist";
 import Badgelist from "../shared/Badgelist";
+import { ensureHttp } from "@/lib/utils";
 
 interface Props {
   provider: any;
@@ -53,7 +54,7 @@ function ProviderCard({ provider, showView = true }: Props) {
             {city} {province} {postal}
           </p>
           {website && (
-            <p className="text-small-medium text-gray-1">{website}</p>
+            <p className="text-small-medium text-gray-1"><a href={ensureHttp(website)} target="_blank">{website}</a></p>
           )}
           {licenseInfo && (
             <p className="text-small-medium text-gray-1">

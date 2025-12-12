@@ -18,10 +18,25 @@ async function Education() {
   return (
     <div className="flex w-full max-w-xl flex-col gap-6">
       <Tabs defaultValue="navigate">
-        <TabsList className="h-20 bg-none bg-color-none">
-          <TabsTrigger value="navigate"><Button>How to Navigate Your Health Insurance</Button></TabsTrigger>
-          <TabsTrigger value="start"><Button>How to Start Your Own Private Practice</Button></TabsTrigger>
-          <TabsTrigger value="impact"><Button>Impact Healthshare Information</Button></TabsTrigger>
+        <TabsList className="h-20 bg-transparent p-1 rounded-md flex gap-2 justify-normal">
+          <TabsTrigger
+            value="navigate"
+            className="inline-flex items-center justify-center px-4 py-2 rounded-md text-sm font-medium transition-colors outline focus:outline-none focus:ring-black-500 hover:bg-gray-100 dark:hover:bg-gray-800 data-[state=active]:bg-gray-600 data-[state=active]:text-white data-[state=active]:shadow-sm"
+          >
+            How to Navigate Your Health Insurance
+          </TabsTrigger>
+          <TabsTrigger
+            value="start"
+            className="inline-flex items-center justify-center px-4 py-2 rounded-md text-sm font-medium transition-colors outline focus:outline-none focus:ring-black-500 hover:bg-gray-100 dark:hover:bg-gray-800 data-[state=active]:bg-gray-600 data-[state=active]:text-white data-[state=active]:shadow-sm"
+          >
+            How to Start Your Own Private Practice
+          </TabsTrigger>
+          <TabsTrigger
+            value="impact"
+            className="inline-flex items-center justify-center px-4 py-2 rounded-md text-sm font-medium transition-colors outline focus:outline-none focus:ring-black-500 hover:bg-gray-100 dark:hover:bg-gray-800 data-[state=active]:bg-gray-600 data-[state=active]:text-white data-[state=active]:shadow-sm"
+          >
+            Impact Healthshare Information
+          </TabsTrigger>
         </TabsList>
         <TabsContent value="impact">The Impact Content</TabsContent>
         <TabsContent value="navigate"><h1 className="head-text">You have <span className="curve-underline relative">questions</span>, we have answers.</h1>

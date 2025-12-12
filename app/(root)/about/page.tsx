@@ -22,13 +22,6 @@ async function About() {
           the Kansas City Missouri Police Department, and the Kansas City National Security Campus.
         </p>
         <p className="text-left">
-          Chris R. Carroll has been legal counsel, and he is a shareholder and patent attorney at The Small
-          Patent Law Group LLC, specializing in preparing and prosecuting U.S. and international patent
-          applications in software, mechanical, and electrical technologies. Mr. Carroll was selected to
-          Missouri Super Lawyers 2022–2024 and advises startups on IP strategy, portfolio development,
-          and clearance.
-        </p>
-        <p className="text-left">
           Lewis Sheats is the Executive Director for the Chaifetz Center for Entrepreneurship at Saint
           Louis University. He has mentored Kate in the art of business ever since they met a few years
           ago.

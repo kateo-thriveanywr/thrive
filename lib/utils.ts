@@ -62,3 +62,36 @@ export const stripe = new Stripe(process.env.STRIPE_API_KEY!, {
   apiVersion: '2024-04-10',
   typescript: true,
 });
+
+export const ensureHttp = (url: string) => {
+  // if (!/^https?:\/\//i.test(url)) {
+  //   return `http://${url}`;
+  // }
+
+  // Use a regular expression to test if the string starts with http:// or https://
+  const protocolRegex = /^(https?:\/\/)/i;
+  
+  if (!protocolRegex.test(url)) {
+    // If no protocol is found, prepend http://
+    return 'http://' + url;
+  }
+  return url;
+}
+
+// function ensureUrlHasHttp(url) {
+//   // Check if the URL is a non-empty string
+//   if (typeof url !== 'string' || url.trim() === '') {
+//     return ''; // Or return the original input, depending on desired error handling
+//   }
+
+//   // Use a regular expression to test if the string starts with http:// or https://
+//   const protocolRegex = /^(https?:\/\/)/i;
+
+//   if (!protocolRegex.test(url)) {
+//     // If no protocol is found, prepend https://
+//     return 'http://' + url;
+//   }
+
+//   // If a protocol is already present, return the original URL
+//   return url;
+// }
