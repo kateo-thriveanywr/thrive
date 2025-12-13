@@ -12,7 +12,8 @@ async function About() {
         <p className="text-left">
           Thrive Everywhere also has the support of many mentors, and we would like to acknowledge
           that we would not be here today without their support.</p>
-        <p className="text-left">Brandon Rochon is the Chief Creative Officer at <a href="https://notorious111.com/" target="_blank">Notorious 111</a>, where he leads the creative vision behind the agency&apos;s branding, design, and cultural strategy. With a background in anthropology-informed audience mapping and persona development, he transforms cultural insights into powerful brand narratives. Brandon plays a key role in shaping “Vision + Vibe”—Notorious 111’s signature approach to building bespoke brand worlds that resonate deeply and authentically. His leadership brings together design, storytelling, and strategic thinking in a zero-ego, impact-driven environment.</p>
+        <p className="text-left">Brandon Rochon is the Chief Creative Officer at <a href="https://notorious111.com/" target="_blank">Notorious 111</a>
+         and the Founder of The Fluent Group in Los Angeles. A master at turning cultural insights into brand stories, he leads with Notorious 111’s signature “Vision + Vibe” approach to building authentic, resonant brand worlds. Through The Fluent Group, he helps brands speak the language of culture with fluency and impact. Brandon’s zero-ego, impact-driven philosophy inspires teams and clients alike, blending creativity and strategy into work that leaves a lasting mark on both business and culture.</p>
 
         <p className="text-left">
           Chris O&#39;Dell has been an advisor to this project. Chris graduated from William Jewell College
