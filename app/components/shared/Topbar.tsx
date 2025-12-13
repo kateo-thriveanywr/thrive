@@ -26,8 +26,19 @@ import { faArrowRightFromBracket } from "@fortawesome/free-solid-svg-icons";
 
 function Topbar() {
   const router = useRouter();
-
+  const pathname = usePathname();
   const { user, provider, admin } = useUser();
+
+  const items = [
+    { href: "/", label: "Home" },
+    { href: "/search", label: "Directory" },
+    { href: "/education", label: "Education" },
+    { href: "/about", label: "About Us" },
+    { href: "/podcast", label: "Podcast" },
+    //{ href: "/products", label: "Healthful Products" },
+    { href: "/provider", label: "Join as a Provider" },
+  ];
+
 
   return (
     <>
@@ -35,6 +46,28 @@ function Topbar() {
         <Link href="/" className="flex items-center gap-4">
           <Image src="/thrive-logo.png" alt="logo" width={92} height={40} />
         </Link>
+
+        {items.map((it) => {
+          const isActive = pathname === it.href;
+          return (
+            <Link
+              key={it.href}
+              href={it.href}
+              className={
+                "inline-flex items-center px-3 py-2 rounded-md transition-colors " +
+                (isActive
+                  ? "bg-gray-300 text-white"                 // selected background + text
+                  : "text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800") // hover darker bg
+              }
+              aria-current={isActive ? "page" : undefined}
+              prefetch={false}
+            >
+              <span className={isActive ? "curve-underline relative" : "relative"}>
+                {it.label}
+              </span>
+            </Link>
+          );
+        })}
 
         <div className="flex items-center gap-1">
           <SignedIn>
@@ -74,17 +107,6 @@ function Topbar() {
           />
         </div>
 
-      </nav>
-      <nav className="menubar">
-        <ul className="menubar-nav">
-          <li className="nav-item"><a className="nav-link active" style={{ paddingLeft: 0 }} href="/">Home</a></li>
-          <li className="nav-item"><a className="nav-link" href="/search">Directory</a></li>
-          <li className="nav-item"><a className="nav-link" href="/education">Education</a></li>
-          <li className="nav-item"><a className="nav-link" href="/about">About Us</a></li>
-          <li className="nav-item"><a className="nav-link" href="/podcast">Podcast</a></li>
-          <li className="nav-item"><a className="nav-link" href="/products">Healthful Products</a></li>
-          <li className="nav-item"><a className="nav-link" href="/provider">Join as a Provider</a></li>
-        </ul>
       </nav>
     </>
   );
