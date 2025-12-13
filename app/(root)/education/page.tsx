@@ -85,7 +85,7 @@ async function Education() {
                       </a>.
                     </li>
                     <li>Consult your CPA about tax setup, EIN, and payment structuring.</li>
-                    <li>Research and obtain malpractice insurance.</li>
+                    <li>Register and obtain an NPI number at <a href="https://nppes.cms.hhs.gov/login" target="_blank" className="text-blue-600 underline ml-1">https://nppes.cms.hhs.gov/login</a></li>
                     <li>Research and obtain liability insurance.</li>
                     <li>
                       Create a space for your practice. If from home, check HOA regulations. Look for existing professionals leasing space.

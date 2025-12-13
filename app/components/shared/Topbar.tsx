@@ -44,7 +44,7 @@ function Topbar() {
     <>
       <nav className="topbar px-12">
         <Link href="/" className="flex items-center gap-4">
-          <Image src="/thrive-logo.png" alt="logo" width={92} height={40} />
+          <Image src="/ThriveEverywhereLogo-noBG.png" alt="logo" width={92} height={92} />
         </Link>
 
         {items.map((it) => {

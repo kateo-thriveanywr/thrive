@@ -251,7 +251,7 @@ export const education: readonly FAQ[] = [
     slug: "superbill-reimbursement",
     question: "How does superbill reimbursement work?",
     answer:
-      "With a Superbill, however, you're paid by your insurance company as reimbursement for services you've already paid to the therapist or psychiatrist. You must submit your superbill to your insurance company in attempt to get reimbursed.",
+      "With a Superbill, however, you're paid by your insurance company as reimbursement for services you've already paid to the provider. You must submit your superbill to your insurance company in an attempt to get reimbursed.",
   },
   {
     slug: "clinical-licensed",
@@ -271,6 +271,11 @@ export const education: readonly FAQ[] = [
     answer:
       "This often depends on your health insurance policy. It is recommended that you contact your health insurance to ask if they require a referral. Also, some states allow direct access to providers without a referral, but this depends on the services and the state. Even if a state offers direct access to a service, your insurance may require a referral in order to reimburse you or the provider.",
   },
+  {
+    slug: "health-share",
+    question: "What is a health share?",
+    answer: "A healthshare is a nonprofit, faith- or community-based organization where members agree to contribute money each month to help pay for each other’s medical expenses. Instead of paying premiums to an insurance company, members make a monthly “share” payment into the community pool. Healthshares are not legally classified as health insurance, so they don’t guarantee payment of claims, and they’re not subject to state insurance regulations.",
+  }
 ];
 
 export const insurance: readonly Option[] = [
