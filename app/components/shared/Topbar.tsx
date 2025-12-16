@@ -94,7 +94,7 @@ function Topbar() {
             <SignInButton>
               <button className="login_btn ms-2 ms-xl-0">
                 <FontAwesomeIcon icon={faArrowRightFromBracket} />
-                <span className="ms-2 d-none d-sm-inline-block">Login / Signup</span>
+                <span className="ms-2 d-none d-sm-inline-block">Provider Login</span>
               </button>
             </SignInButton>
           </SignedOut>

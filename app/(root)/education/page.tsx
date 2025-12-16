@@ -17,6 +17,7 @@ import { Button } from "@/app/components/ui/button";
 async function Education() {
   return (
     <div className="flex w-full max-w-xl flex-col gap-6">
+      <h1 className="head-text">You have <span className="curve-underline relative">questions</span>, we have answers.</h1>
       <Tabs defaultValue="navigate">
         <TabsList className="h-20 bg-transparent p-1 rounded-md flex gap-2 justify-normal">
           <TabsTrigger
@@ -39,7 +40,7 @@ async function Education() {
           </TabsTrigger>
         </TabsList>
         <TabsContent value="impact">The Impact Content</TabsContent>
-        <TabsContent value="navigate"><h1 className="head-text">You have <span className="curve-underline relative">questions</span>, we have answers.</h1>
+        <TabsContent value="navigate">
           <p className="fs-17">Find the answers for the most frequently asked questions below</p>
           <section className="mt-9 flex flex-col gap-10">
             <Accordion type="single" collapsible className="w-full">

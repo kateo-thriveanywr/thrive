@@ -9,12 +9,12 @@ const steps = [
   },
   {
     title: "Step 2: Choose Plan and Pay",
-    description: "",
+    description: "All of our plans are extrememly affordable, and you can cancel anytime.",
     icon: <ShieldCheck className="w-8 h-8" />,
   },
   {
     title: "Step 3: Create Provider Profile",
-    description: "You will need your basic business information (Name, Address, Phone Number, Professional License number, etc). If you don't have the optional information, you can always come back and easily edit your profile.",
+    description: "You will need your basic business information.You can always come back and easily edit your profile.",
     icon: <CheckCircle className="w-8 h-8" />,
   },
 ];
@@ -28,7 +28,7 @@ export default function SignupSteps() {
             {step.icon}
             <CardTitle>{step.title}</CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="flex-1">
             <p className="text-gray-600">{step.description}</p>
           </CardContent>
         </Card>
