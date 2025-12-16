@@ -1,3 +1,4 @@
+"use client";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -5,6 +6,8 @@ import { SignedIn, SignedOut } from "@clerk/nextjs";
 import Tiplist from "../shared/Tiplist";
 import Badgelist from "../shared/Badgelist";
 import { ensureHttp } from "@/lib/utils";
+import { useRouter } from "next/navigation";
+import { use } from "react";
 
 interface Props {
   provider: any;
@@ -30,19 +33,38 @@ function ProviderCard({ provider, showView = true }: Props) {
     image,
   } = provider;
 
+  const router = useRouter();
+
+  const handleNavigate = () => {
+    router.push(`/provider/${_id}`);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      handleNavigate();
+    }
+  };
+
   const showRating = false;
 
   return (
-    <article className="user-card">
+    <article
+      className="user-card cursor-pointer"
+      role="link"
+      tabIndex={0}
+      onClick={handleNavigate}
+      onKeyDown={handleKeyDown}
+    >
       <div className="user-card_avatar">
-        {image && (<div className='relative h-20 w-20 object-cover'>
+        <div className='relative h-20 w-20 object-cover'>
           <Image
             src={image}
             alt={`${providerName}_logo`}
             fill
             className="object-cover shadow-2xl"
           />
-        </div>)}
+        </div>
 
         <div className="flex-1 text-ellipsis">
           <h4 className="text-base-semibold text-dark-1">{providerName}</h4>
@@ -54,7 +76,16 @@ function ProviderCard({ provider, showView = true }: Props) {
             {city} {province} {postal}
           </p>
           {website && (
-            <p className="text-small-medium text-gray-1"><a href={ensureHttp(website)} target="_blank">{website}</a></p>
+            <p className="text-small-medium text-gray-1">
+              <a
+                href={ensureHttp(website)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {website}
+              </a>
+            </p>
           )}
           {licenseInfo && (
             <p className="text-small-medium text-gray-1">
@@ -81,11 +112,10 @@ function ProviderCard({ provider, showView = true }: Props) {
           </>}
         </div>
       </div>
-
       {showView && (
-        <Link href={`/provider/${_id}`}>
-          <Button className="user-card_btn">View</Button>
-        </Link>
+        <Button type="button" onClick={(e) => { e.stopPropagation(); handleNavigate(); }} className="user-card_btn">
+          View
+        </Button>
       )}
     </article>
   );
