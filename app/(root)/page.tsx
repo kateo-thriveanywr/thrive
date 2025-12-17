@@ -9,8 +9,6 @@ async function Home({
 
   return (
     <>
-      <HeroHeader />
-
       <section className="pt-12">
         <h1 className="head-text">Welcome to <span className="curve-underline relative">Thrive Everywhere</span></h1>
 
@@ -18,6 +16,8 @@ async function Home({
           At Thrive Everywhere, we’re dedicated to empowering individuals to take control of their healthcare journey. Navigating today’s medical landscape can be frustrating for both patients and clinicians — and we’re here to change that.
         </p>
       </section>
+
+      <HeroHeader />
 
       <section className="pt-12">
         <h2 className="text-2xl font-semibold mb-4">Our <span className="curve-underline relative">Mission</span></h2>

@@ -5,11 +5,11 @@ export const UserValidation = z.object({
   fullName: z
     .string()
     .min(3, { message: "Minimum 3 characters." })
-    .max(30, { message: "Maximum 30 characters." }),
+    .max(70, { message: "Maximum 70 characters." }),
   bio: z
     .string()
     .min(3, { message: "Minimum 3 characters." })
-    .max(1000, { message: "Maximum 1000 characters." }),
+    .max(2000, { message: "Maximum 2000 characters." }),
   postal: z.string(),
   termsAgreed: z.boolean(),
   lat: z.number().optional(),
