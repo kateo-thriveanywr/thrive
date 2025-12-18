@@ -47,6 +47,8 @@ function ProviderCard({ provider, showView = true }: Props) {
   };
 
   const showRating = false;
+  const imageSrc = image ? image : '/assets/img/placeholderdoc.png';
+
 
   return (
     <article
@@ -59,7 +61,7 @@ function ProviderCard({ provider, showView = true }: Props) {
       <div className="user-card_avatar">
         <div className='relative h-20 w-20 object-cover'>
           <Image
-            src={image}
+            src={imageSrc}
             alt={`${providerName}_logo`}
             fill
             className="object-cover shadow-2xl"
