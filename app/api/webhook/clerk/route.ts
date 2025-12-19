@@ -49,14 +49,20 @@ export const POST = async (request: Request, response: Response) => {
   const eventType: EventType = evnt?.type!;
   if (eventType === "user.created") {
     const { id, first_name, last_name, email_addresses } = evnt?.data ?? {};
+    const firstName = first_name ? first_name : "";
+    const lastName = last_name ? last_name : "";
+    console.log('Creating user from clerk webhook');
+    console.log(evnt?.data);
+    console.log('First Name:', firstName);
+    console.log('Last Name:', lastName);
+    const fullName = (firstName.trim() + " " + lastName.trim()).trim();
     const user = {
       clerkId: id,
-      fullName: first_name + " " + last_name,
+      fullName: fullName,
       email: email_addresses[0].email_address,
     };
     try {
       const newUser = await createUser(user);
-
       if (newUser) {
         await clerkClient.users.updateUserMetadata(id, {
           publicMetadata: {
