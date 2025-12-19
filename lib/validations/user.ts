@@ -4,8 +4,9 @@ export const UserValidation = z.object({
   image: z.string().optional(),
   fullName: z
     .string()
-    .min(3, { message: "Minimum 3 characters." })
-    .max(70, { message: "Maximum 70 characters." }),
+    .optional(),
+    //.min(3, { message: "Minimum 3 characters." })
+    //.max(70, { message: "Maximum 70 characters." }),
   bio: z
     .string()
     .min(3, { message: "Minimum 3 characters." })
