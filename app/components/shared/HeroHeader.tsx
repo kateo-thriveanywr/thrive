@@ -26,7 +26,6 @@ export default function HeroHeader() {
 
   return (
     <section className="align-items-center hero-header position-relative flex">
-      <div className="absolute absolute bg-cover bg-center oblique hero-header-inset" style={{ opacity: '35%', backgroundImage: "url('/assets/img/header/05.jpg')" }}></div>
       <div className="relative z-10 p-2 text-left">
         <p className="fs-17 font-semibold">Find Private Practices offer more personalized care.</p>
         <div className="relative flex py-2">
